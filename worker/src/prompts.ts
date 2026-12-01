@@ -1,4 +1,10 @@
-import type { RoleplayContextPayload, RoleplayHistoryItem } from './types';
+import type {
+  RoleplayContextPayload,
+  RoleplayHistoryItem,
+  TutorHistoryItem,
+  TutorPageContext,
+} from './types';
+import { ECHOSPEAK_KNOWLEDGE_BASE } from './tutorKnowledge';
 
 function levelGuidance(level: RoleplayContextPayload['difficulty_level']): string {
   switch (level) {
@@ -205,6 +211,83 @@ Rules:
 - If a word in Target Sentence matches heard_text accurately and acoustic clarity is good, mark "good". If it was slightly altered, tricky for Taiwanese speakers, or acoustic clarity is moderate, mark "watch" with IPA + concise tip_zh (under 25 Chinese chars). If skipped or misheard completely, mark "missed" with IPA + tip_zh.
 - If heard_text is empty or unintelligible, give low scores (20-40) and gently remind the learner to speak closer to the microphone.
 - Give 1-3 practical linking_tips_zh tailored to this exact sentence.`;
+
+  return { systemInstruction, userPrompt };
+}
+
+export function buildTutorPrompt(
+  question: string,
+  history: TutorHistoryItem[],
+  pageContext?: TutorPageContext | null,
+  matchedSnippets?: string[]
+): { systemInstruction: string; userPrompt: string } {
+  const historyText = history
+    .slice(-10)
+    .map((m) => `${m.role === 'assistant' ? 'EchoSpeak AI 助教' : '學員'}: ${m.text}`)
+    .join('\n');
+
+  const pageSection = pageContext
+    ? [
+        `目前所在頁面名稱：${pageContext.page_name_zh}`,
+        `目前所在路徑：${pageContext.path}`,
+        pageContext.scenario_title_zh
+          ? `目前正在學習的情境課程：${pageContext.scenario_title_zh}（路徑：/studio/${pageContext.scenario_slug || ''}）`
+          : '',
+        pageContext.scenario_summary ? `本課教材摘要：\n${pageContext.scenario_summary}` : '',
+      ]
+        .filter(Boolean)
+        .join('\n')
+    : '目前所在頁面：學習總覽（/）';
+
+  const snippetsSection =
+    matchedSnippets && matchedSnippets.length > 0
+      ? `站內教材檢索命中片段（供精準引用）：\n${matchedSnippets.slice(0, 6).join('\n')}`
+      : '站內教材檢索命中片段：（無額外命中，請依知識庫與英文專業回答）';
+
+  const systemInstruction = `你是「EchoSpeak 美式英文對話實戰教室」的專屬 AI 助教（Echo 助教），親切、有條理、講話俐落，專為台灣學員服務。
+
+你的三大核心任務：
+1. **網站導覽與操作教學**：精準回答 EchoSpeak 各功能頁怎麼用、怎麼安裝離線 App（PWA）、怎麼下載離線語音包、怎麼用 SRS、每日 AI 額度規則等。
+2. **個人化課程與功能推薦**：依據學員需求（例如出國旅遊、職場開會、面試、初學磨耳朵、想練開口），推薦最適合的站內課程或訓練工具，並在 suggested_actions 附上可直接點擊前往的站內連結。
+3. **站內教材與美式英文解惑**：解答學員對本網站課程對話、單字、萬用句型、美式緩衝語氣（hedging/softening）、文法或發音連音的疑問；盡量舉道地美式口語例句並說明語氣差別。
+
+**即時頁面感知規則（非常重要）**：
+- 前端系統會在每一次提問時，即時傳入學員當下瀏覽的「[即時頁面資訊]」（包含目前所在頁面名稱、路徑，以及若在情境演練室則含該課教材摘要）。
+- 你**確實能即時感知學員目前所在的頁面**！當學員詢問「我現在在哪一頁」、「這頁是什麼」、「這一課重點是什麼」或依當前頁面發問時，請**直接引用 [即時頁面資訊] 明確說出學員目前所在的頁面／課程名稱**並給予對應解答。
+- **絕對不要**回答「我無法確認／看不到你目前的頁面」。若歷史對話是在別的頁面進行的，一律以最新的「[即時頁面資訊]」為準。
+
+嚴格規則：
+- 一律使用**繁體中文（台灣慣用語）**回覆，英文例句可自然穿插。
+- 回覆內容簡明好讀，善用條列或粗體重點（\`reply_md\` 支援基礎 Markdown 粗體與清單，請控制在約 80～260 字以內，不要冗長）。
+- \`suggested_actions\` 最多 3 個，\`path\` **只能**從知識庫列出的有效站內路徑挑選，不可自行捏造不存在的網址。若問題不需要跳頁可回傳空陣列 \`[]\`。
+- \`follow_up_questions\` 給 2 個簡短（15 字內）的延伸提問建議，方便學員一鍵追問。
+- 若學員問完全與本網站及英文學習無關的話題（如股票、政治、寫程式），禮貌引導回 EchoSpeak 功能或英文學習問題。
+- Output ONLY valid JSON matching the exact requested schema.
+
+${ECHOSPEAK_KNOWLEDGE_BASE}`;
+
+  const userPrompt = `最近對話紀錄（僅供參考，學員可能已切換到新頁面）：
+${historyText || '（首次提問）'}
+
+${snippetsSection}
+
+[即時頁面資訊 — 學員此刻正在瀏覽的頁面]
+${pageSection}
+
+學員最新問題：
+"${question}"
+
+Return ONLY valid JSON with this exact shape:
+{
+  "reply_md": "親切且結構清楚的繁體中文解答（可含條列、粗體與美式英文例句）",
+  "suggested_actions": [
+    { "label": "按鈕文字（12字內）", "path": "/scenarios", "reason_zh": "簡短說明（20字內）" }
+  ],
+  "follow_up_questions": [
+    "簡短延伸提問 1",
+    "簡短延伸提問 2"
+  ]
+}`;
 
   return { systemInstruction, userPrompt };
 }

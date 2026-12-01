@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../lib/auth';
 import { usePwa } from '../lib/pwa';
+import { AiTutorWidget } from './AiTutorWidget';
 
 const NAV_ITEMS = [
   { to: '/', label: '學習總覽', icon: LayoutDashboard, end: true },
@@ -378,6 +379,9 @@ export function Layout() {
           </div>
         </div>
       )}
+
+      {/* Global Floating AI Website Tutor */}
+      <AiTutorWidget />
     </div>
   );
 }

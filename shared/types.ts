@@ -358,6 +358,40 @@ export interface UserGamification {
   updated_at: string;
 }
 
+/* ===== AI Website Tutor Assistant ===== */
+
+export interface AiTutorPageContext {
+  path: string;
+  page_name_zh: string;
+  scenario_slug?: string | null;
+  scenario_title_zh?: string | null;
+  scenario_summary?: string | null;
+}
+
+export interface AiTutorActionLink {
+  label: string;
+  path: string;
+  reason_zh?: string | null;
+}
+
+export interface AiTutorMessage {
+  id: string;
+  role: 'assistant' | 'user';
+  text: string;
+  used_audio?: boolean;
+  actions?: AiTutorActionLink[];
+  follow_ups?: string[];
+  created_at: string;
+}
+
+export interface AiTutorChatResponse {
+  transcript: string;
+  reply_md: string;
+  suggested_actions: AiTutorActionLink[];
+  follow_up_questions: string[];
+  quota: AiQuotaStatus;
+}
+
 export interface PlaybackStep {
   track: 'audio_normal_url' | 'audio_slow_url' | 'audio_zh_url';
   repeat: number;

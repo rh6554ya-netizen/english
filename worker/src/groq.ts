@@ -118,7 +118,8 @@ function pickBestModel(available: string[], preferred: string, priorityList: str
 export async function transcribeAudioWithGroq(
   env: Env,
   audioBase64: string,
-  audioMimeType: string
+  audioMimeType: string,
+  options?: { language?: string | null; prompt?: string | null }
 ): Promise<GroqTranscriptionResult> {
   if (!env.GROQ_API_KEY) {
     throw new Error('Server misconfigured: GROQ_API_KEY secret is not set on Cloudflare Worker');
@@ -128,13 +129,20 @@ export async function transcribeAudioWithGroq(
   const primaryModel = cachedWorkingSttModel || configuredStt;
   const bytes = base64ToUint8Array(audioBase64);
   const ext = mimeToExt(audioMimeType);
+  const language = options && 'language' in options ? options.language : 'en';
+  const prompt = options?.prompt || null;
 
   const attemptTranscribe = async (model: string) => {
     const blob = new Blob([bytes], { type: audioMimeType });
     const form = new FormData();
     form.append('file', blob, `recording.${ext}`);
     form.append('model', model);
-    form.append('language', 'en');
+    if (language) {
+      form.append('language', language);
+    }
+    if (prompt) {
+      form.append('prompt', prompt);
+    }
     form.append('response_format', 'verbose_json');
     form.append('temperature', '0');
 

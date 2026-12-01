@@ -5,8 +5,10 @@ import {
   buildPronunciationPrompt,
   buildStartPrompt,
   buildTurnPrompt,
+  buildTutorPrompt,
 } from './prompts';
 import { consumeQuota, getQuotaStatus } from './rateLimit';
+import { sanitizeTutorActions } from './tutorKnowledge';
 import type {
   Env,
   PronunciationAssessResponse,
@@ -16,6 +18,9 @@ import type {
   RoleplayHistoryItem,
   RoleplayStartResponse,
   RoleplayTurnResponse,
+  TutorChatResponse,
+  TutorHistoryItem,
+  TutorPageContext,
 } from './types';
 
 const MAX_AUDIO_BASE64_LEN = 3_500_000; // ~2.6 MB raw audio
@@ -367,6 +372,133 @@ export default {
             word_feedback: Array.isArray(result.word_feedback) ? result.word_feedback : [],
             linking_tips_zh: Array.isArray(result.linking_tips_zh) ? result.linking_tips_zh : [],
             encouragement_zh: result.encouragement_zh || '發音很清晰，多練幾次連音會更道地！',
+            quota,
+          },
+          200,
+          cors,
+          quota
+        );
+      }
+
+      // 5. AI Website Tutor Assistant (Text or Bilingual Voice via Groq Whisper + Llama 3.3)
+      if (path === '/api/ai/tutor/chat') {
+        const history = Array.isArray(payload.history)
+          ? (payload.history as TutorHistoryItem[])
+              .filter(
+                (item) =>
+                  item &&
+                  (item.role === 'assistant' || item.role === 'user') &&
+                  typeof item.text === 'string' &&
+                  item.text.trim().length > 0
+              )
+              .slice(-10)
+              .map((item) => ({ role: item.role, text: item.text.trim().slice(0, 600) }))
+          : [];
+
+        const rawUserText =
+          typeof payload.userText === 'string' ? payload.userText.trim().slice(0, 800) : '';
+        const audioBase64 =
+          typeof payload.audioBase64 === 'string' ? payload.audioBase64.trim() : null;
+        const audioMimeType = normalizeMimeType(
+          typeof payload.audioMimeType === 'string' ? payload.audioMimeType : null
+        );
+
+        const rawPageCtx =
+          payload.pageContext && typeof payload.pageContext === 'object'
+            ? (payload.pageContext as Record<string, unknown>)
+            : null;
+        const pageContext: TutorPageContext | null = rawPageCtx
+          ? {
+              path: typeof rawPageCtx.path === 'string' ? rawPageCtx.path.slice(0, 120) : '/',
+              page_name_zh:
+                typeof rawPageCtx.page_name_zh === 'string'
+                  ? rawPageCtx.page_name_zh.slice(0, 60)
+                  : 'EchoSpeak 頁面',
+              scenario_slug:
+                typeof rawPageCtx.scenario_slug === 'string'
+                  ? rawPageCtx.scenario_slug.slice(0, 80)
+                  : null,
+              scenario_title_zh:
+                typeof rawPageCtx.scenario_title_zh === 'string'
+                  ? rawPageCtx.scenario_title_zh.slice(0, 80)
+                  : null,
+              scenario_summary:
+                typeof rawPageCtx.scenario_summary === 'string'
+                  ? rawPageCtx.scenario_summary.slice(0, 1200)
+                  : null,
+            }
+          : null;
+
+        const matchedSnippets = Array.isArray(payload.matchedSnippets)
+          ? payload.matchedSnippets
+              .filter((s): s is string => typeof s === 'string' && s.trim().length > 0)
+              .slice(0, 6)
+              .map((s) => s.trim().slice(0, 260))
+          : [];
+
+        if (!rawUserText && !audioBase64) {
+          return jsonResponse({ error: '請輸入問題或錄製語音提問' }, 400, cors, quota);
+        }
+
+        let questionText = rawUserText;
+        if (audioBase64) {
+          if (audioBase64.length > MAX_AUDIO_BASE64_LEN) {
+            return jsonResponse(
+              { error: '錄音檔案過大，請將語音提問控制在 45 秒內' },
+              413,
+              cors,
+              quota
+            );
+          }
+          if (!audioMimeType) {
+            return jsonResponse({ error: '不支援的音訊格式' }, 400, cors, quota);
+          }
+
+          const stt = await transcribeAudioWithGroq(env, audioBase64, audioMimeType, {
+            language: null,
+            prompt:
+              '這是台灣學員對 EchoSpeak 英文學習網站 AI 助教的繁體中文與英文混合提問，可能提到情境課程、磨耳朵、3秒反應訓練、SRS 複習庫、PWA 離線、AI 口說實戰、美式句型或英文單字。',
+          });
+          questionText = stt.text || rawUserText;
+          if (!questionText) {
+            return jsonResponse(
+              { error: '沒有辨識到語音內容，請靠近麥克風再清楚問一次！' },
+              400,
+              cors,
+              quota
+            );
+          }
+        }
+
+        const { systemInstruction, userPrompt } = buildTutorPrompt(
+          questionText,
+          history,
+          pageContext,
+          matchedSnippets
+        );
+        const result = await callGroqJson<Omit<TutorChatResponse, 'transcript' | 'quota'>>(env, {
+          systemInstruction,
+          userPrompt,
+          temperature: 0.45,
+        });
+
+        const safeActions = sanitizeTutorActions(result.suggested_actions);
+        const safeFollowUps = Array.isArray(result.follow_up_questions)
+          ? result.follow_up_questions
+              .filter((q): q is string => typeof q === 'string' && q.trim().length > 0)
+              .slice(0, 3)
+              .map((q) => q.trim().slice(0, 40))
+          : [];
+
+        return jsonResponse(
+          {
+            transcript: questionText,
+            reply_md:
+              typeof result.reply_md === 'string' && result.reply_md.trim()
+                ? result.reply_md.trim()
+                : '我收到你的問題了！你可以告訴我你想了解哪個網站功能或英文句型，我馬上幫你整理。',
+            suggested_actions: safeActions,
+            follow_up_questions: safeFollowUps,
             quota,
           },
           200,

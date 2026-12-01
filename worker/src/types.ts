@@ -106,3 +106,30 @@ export interface PronunciationAssessResponse {
   encouragement_zh: string;
   quota: QuotaStatus;
 }
+
+export interface TutorHistoryItem {
+  role: 'assistant' | 'user';
+  text: string;
+}
+
+export interface TutorPageContext {
+  path: string;
+  page_name_zh: string;
+  scenario_slug?: string | null;
+  scenario_title_zh?: string | null;
+  scenario_summary?: string | null;
+}
+
+export interface TutorActionLink {
+  label: string;
+  path: string;
+  reason_zh?: string | null;
+}
+
+export interface TutorChatResponse {
+  transcript: string;
+  reply_md: string;
+  suggested_actions: TutorActionLink[];
+  follow_up_questions: string[];
+  quota: QuotaStatus;
+}

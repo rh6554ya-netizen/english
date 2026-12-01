@@ -4,6 +4,8 @@ import type {
   AiRescueHint,
   AiSessionReport,
   AiTurnFeedback,
+  AiTutorChatResponse,
+  AiTutorPageContext,
   DifficultyLevel,
   PronunciationAssessment,
 } from '../../../shared/types';
@@ -126,4 +128,13 @@ export const aiApi = {
     audioMimeType: string;
     scenarioTitle?: string;
   }) => aiRequest<PronunciationAssessResult>('/api/ai/pronunciation/assess', payload),
+
+  askTutor: (payload: {
+    history: { role: 'assistant' | 'user'; text: string }[];
+    userText?: string | null;
+    audioBase64?: string | null;
+    audioMimeType?: string | null;
+    pageContext?: AiTutorPageContext | null;
+    matchedSnippets?: string[];
+  }) => aiRequest<AiTutorChatResponse>('/api/ai/tutor/chat', payload),
 };
