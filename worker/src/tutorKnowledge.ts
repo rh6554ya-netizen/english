@@ -1,4 +1,4 @@
-import type { TutorActionLink } from './types';
+import type { TutorActionLink, TutorCommand, TutorCommandParams, TutorCommandType } from './types';
 
 export const VALID_TUTOR_ROUTES = new Set<string>([
   '/',
@@ -26,6 +26,42 @@ export const VALID_TUTOR_ROUTES = new Set<string>([
   '/studio/project-progress-deadlines',
   '/studio/scheduling-rescheduling-followup',
   '/studio/job-interview-self-intro',
+]);
+
+export const VALID_CATEGORY_SLUGS = new Set<string>([
+  'all',
+  'travel',
+  'daily',
+  'shopping',
+  'social',
+  'business-workplace',
+]);
+
+export const VALID_DIFFICULTIES = new Set<'zero_basis' | 'beginner' | 'intermediate'>([
+  'zero_basis',
+  'beginner',
+  'intermediate',
+]);
+
+export const VALID_PLAYLIST_IDS = new Set<string>([
+  'pl-3s-qa',
+  'pl-travel-survival',
+  'pl-american-smalltalk',
+  'pl-travel-hotel-taxi',
+  'pl-daily-health-weekend',
+  'pl-workplace-pro',
+]);
+
+const VALID_COMMAND_TYPES = new Set<TutorCommandType>([
+  'navigate',
+  'studio_step',
+  'studio_play',
+  'loop_control',
+  'quick_drill_start',
+  'scroll',
+  'go_back',
+  'stop_audio',
+  'minimize_tutor',
 ]);
 
 export const ECHOSPEAK_KNOWLEDGE_BASE = `
@@ -75,6 +111,18 @@ export const ECHOSPEAK_KNOWLEDGE_BASE = `
 - \`/studio/scheduling-rescheduling-followup\` 約會議時間、行程撞期改期與 Email 確認（beginner）
 - \`/studio/job-interview-self-intro\` 英文面試自我介紹、職涯轉折與個人優勢（intermediate）
 
+## 情境課程館篩選代碼（供 /scenarios 篩選）
+- 領域 \`category\`：\`travel\`（旅遊出行）、\`daily\`（居家生活）、\`shopping\`（逛街購物）、\`social\`（社交閒聊）、\`business-workplace\`（職場商務）
+- 難度 \`difficulty\`：\`zero_basis\`（零基礎）、\`beginner\`（初級實戰）、\`intermediate\`（道地進階）
+
+## 磨耳朵系統歌單代碼（供 /loop-player 切歌單）
+- \`pl-travel-survival\`：出國旅遊：機場過海關與餐廳點餐實戰
+- \`pl-travel-hotel-taxi\`：飯店 Check-in、計程車與問路精選
+- \`pl-workplace-pro\`：職場商務實戰：開會、專案、改期與面試磨耳朵
+- \`pl-american-smalltalk\`：美國人公園閒聊與職場電話沉浸聽
+- \`pl-daily-health-weekend\`：咖啡點餐、看電影與下班放鬆磨耳朵
+- \`pl-3s-qa\`：睡前 12 組美式高頻 3 秒 Q&A 磨耳朵
+
 ## 常見使用與帳號／離線問題 FAQ
 - 訪客模式 vs. Google 登入：未登入即可免費使用所有靜態教材、語音播放與本機學習紀錄；登入 Google 帳號後可開啟 Firestore 跨裝置雲端同步，並解鎖「AI 口說實戰」、「Step 3 AI 發音評測」與「AI 網站助教」。
 - AI 每日額度：AI 助教、AI 口說實戰與 Step 3 發音評測共用每日免費額度（一般學員 30 次/日、管理員 300 次/日），於每日 UTC 00:00（台灣時間早上 08:00）自動重置。
@@ -106,4 +154,145 @@ export function sanitizeTutorActions(raw: unknown): TutorActionLink[] {
   }
 
   return valid;
+}
+
+export function sanitizeTutorCommands(raw: unknown): TutorCommand[] {
+  if (!Array.isArray(raw)) return [];
+  const valid: TutorCommand[] = [];
+
+  for (const item of raw) {
+    if (!item || typeof item !== 'object') continue;
+    const obj = item as Record<string, unknown>;
+    const type = typeof obj.type === 'string' ? (obj.type.trim() as TutorCommandType) : null;
+    if (!type || !VALID_COMMAND_TYPES.has(type)) continue;
+
+    const rawLabel = typeof obj.label === 'string' ? obj.label.trim() : '';
+    const rawPath = typeof obj.path === 'string' ? obj.path.trim() : '';
+    const cleanPath = rawPath.startsWith('/') ? rawPath.replace(/\/+$/, '') || '/' : '';
+    const rawParams =
+      obj.params && typeof obj.params === 'object'
+        ? (obj.params as Record<string, unknown>)
+        : null;
+
+    const params: TutorCommandParams = {};
+    if (rawParams) {
+      const stepNum = Number(rawParams.step);
+      if (stepNum === 1 || stepNum === 2 || stepNum === 3 || stepNum === 4) {
+        params.step = stepNum;
+      }
+      if (typeof rawParams.category === 'string' && VALID_CATEGORY_SLUGS.has(rawParams.category.trim())) {
+        params.category = rawParams.category.trim();
+      }
+      if (
+        typeof rawParams.difficulty === 'string' &&
+        VALID_DIFFICULTIES.has(rawParams.difficulty.trim() as 'zero_basis' | 'beginner' | 'intermediate')
+      ) {
+        params.difficulty = rawParams.difficulty.trim() as 'zero_basis' | 'beginner' | 'intermediate';
+      }
+      if (typeof rawParams.playlist_id === 'string' && VALID_PLAYLIST_IDS.has(rawParams.playlist_id.trim())) {
+        params.playlist_id = rawParams.playlist_id.trim();
+      }
+      if (typeof rawParams.auto_play === 'boolean') {
+        params.auto_play = rawParams.auto_play;
+      }
+      if (rawParams.action === 'play' || rawParams.action === 'stop') {
+        params.action = rawParams.action;
+      }
+      if (rawParams.direction === 'up' || rawParams.direction === 'down' || rawParams.direction === 'top') {
+        params.direction = rawParams.direction;
+      }
+    }
+
+    const hasParams = Object.keys(params).length > 0;
+
+    if (type === 'navigate') {
+      if (!cleanPath || !VALID_TUTOR_ROUTES.has(cleanPath)) continue;
+      valid.push({
+        type,
+        path: cleanPath,
+        label: (rawLabel || `前往 ${cleanPath}`).slice(0, 32),
+        params: hasParams ? params : null,
+      });
+    } else if (type === 'studio_step') {
+      if (!params.step) continue;
+      valid.push({
+        type,
+        path: cleanPath && VALID_TUTOR_ROUTES.has(cleanPath) ? cleanPath : null,
+        label: (rawLabel || `切換至步驟 ${params.step}`).slice(0, 32),
+        params,
+      });
+    } else if (type === 'studio_play') {
+      const action = params.action || 'play';
+      valid.push({
+        type,
+        path: cleanPath && VALID_TUTOR_ROUTES.has(cleanPath) ? cleanPath : null,
+        label: (rawLabel || (action === 'stop' ? '停止本課播放' : '播放本課對話')).slice(0, 32),
+        params: { ...params, action },
+      });
+    } else if (type === 'loop_control') {
+      valid.push({
+        type,
+        path: '/loop-player',
+        label: (rawLabel || '操作磨耳朵播放器').slice(0, 32),
+        params: hasParams ? params : { action: 'play' },
+      });
+    } else if (type === 'quick_drill_start') {
+      valid.push({
+        type,
+        path: '/quick-drill',
+        label: (rawLabel || '開始 3 秒反應訓練').slice(0, 32),
+        params: { auto_play: true },
+      });
+    } else if (type === 'scroll') {
+      const direction = params.direction || 'down';
+      valid.push({
+        type,
+        path: null,
+        label: (
+          rawLabel ||
+          (direction === 'top' ? '回到頁面頂部' : direction === 'up' ? '向上捲動頁面' : '向下捲動頁面')
+        ).slice(0, 32),
+        params: { direction },
+      });
+    } else if (type === 'go_back') {
+      valid.push({
+        type,
+        path: null,
+        label: (rawLabel || '返回上一頁').slice(0, 32),
+        params: null,
+      });
+    } else if (type === 'stop_audio') {
+      valid.push({
+        type,
+        path: null,
+        label: (rawLabel || '停止語音播放').slice(0, 32),
+        params: null,
+      });
+    } else if (type === 'minimize_tutor') {
+      valid.push({
+        type,
+        path: null,
+        label: (rawLabel || '縮小助教視窗').slice(0, 32),
+        params: null,
+      });
+    }
+
+    if (valid.length >= 2) break;
+  }
+
+  return valid;
+}
+
+export function stripMarkdownForSpeech(md: string): string {
+  return md
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/\*([^*]+)\*/g, '$1')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/\/(?:studio|scenarios|loop-player|quick-drill|patterns|survival|challenges|srs|ai-roleplay|admin)[a-z0-9/-]*/gi, '')
+    .replace(/^[\s\-*•]+/gm, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 260);
 }

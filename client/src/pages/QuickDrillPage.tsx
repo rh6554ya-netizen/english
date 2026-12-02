@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { CheckCircle2, Play, RotateCcw, Shuffle, Volume2, Zap } from 'lucide-react';
 import { api } from '../lib/api';
 import { playAudio, stopAllAudio } from '../lib/audio';
+import { subscribeTutorCommand } from '../lib/tutorCommandBus';
 import type { Exercise } from '../../../shared/types';
 
 type Phase = 'idle' | 'listening_q' | 'countdown' | 'revealed' | 'finished';
@@ -16,6 +18,7 @@ function shuffleArray<T>(items: T[]): T[] {
 }
 
 export function QuickDrillPage() {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [allDrills, setAllDrills] = useState<Exercise[]>([]);
   const [sessionDrills, setSessionDrills] = useState<Exercise[]>([]);
   const [selectedTag, setSelectedTag] = useState<string>('all');
@@ -95,6 +98,25 @@ export function QuickDrillPage() {
     setMissedIds([]);
     startQuestion(0, picked);
   };
+
+  const startRef = useRef({ startNewSession, poolLen: filteredPool.length });
+  startRef.current = { startNewSession, poolLen: filteredPool.length };
+
+  useEffect(() => {
+    if (searchParams.get('autoplay') !== '1' || filteredPool.length === 0) return;
+    const next = new URLSearchParams(searchParams);
+    next.delete('autoplay');
+    setSearchParams(next, { replace: true });
+    startRef.current.startNewSession();
+  }, [searchParams, filteredPool.length, setSearchParams]);
+
+  useEffect(() => {
+    return subscribeTutorCommand((cmd) => {
+      if (cmd.type === 'quick_drill_start' && startRef.current.poolLen > 0) {
+        startRef.current.startNewSession();
+      }
+    });
+  }, []);
 
   const revealAnswer = async (item: Exercise) => {
     if (timerRef.current) clearInterval(timerRef.current);

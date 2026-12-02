@@ -126,10 +126,40 @@ export interface TutorActionLink {
   reason_zh?: string | null;
 }
 
+export type TutorCommandType =
+  | 'navigate'
+  | 'studio_step'
+  | 'studio_play'
+  | 'loop_control'
+  | 'quick_drill_start'
+  | 'scroll'
+  | 'go_back'
+  | 'stop_audio'
+  | 'minimize_tutor';
+
+export interface TutorCommandParams {
+  step?: 1 | 2 | 3 | 4;
+  category?: string;
+  difficulty?: 'zero_basis' | 'beginner' | 'intermediate';
+  playlist_id?: string;
+  auto_play?: boolean;
+  action?: 'play' | 'stop';
+  direction?: 'up' | 'down' | 'top';
+}
+
+export interface TutorCommand {
+  type: TutorCommandType;
+  label: string;
+  path?: string | null;
+  params?: TutorCommandParams | null;
+}
+
 export interface TutorChatResponse {
   transcript: string;
   reply_md: string;
+  spoken_reply: string;
   suggested_actions: TutorActionLink[];
+  client_commands: TutorCommand[];
   follow_up_questions: string[];
   quota: QuotaStatus;
 }

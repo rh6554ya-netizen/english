@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { CheckCircle2, Columns2, Search, ShieldAlert, Volume2 } from 'lucide-react';
 import { api, type ScenarioListItem } from '../lib/api';
 import { playAudio } from '../lib/audio';
@@ -24,15 +24,27 @@ const TRAVEL_LABELS: Record<string, string> = {
 };
 
 export function ScenariosPage() {
+  const [searchParams] = useSearchParams();
   const [categories, setCategories] = useState<(Category & { scenario_count: number })[]>([]);
   const [scenarios, setScenarios] = useState<ScenarioListItem[]>([]);
   const [patterns, setPatterns] = useState<SentencePattern[]>([]);
-  const [selectedCat, setSelectedCat] = useState('all');
-  const [difficulty, setDifficulty] = useState('all');
+  const [selectedCat, setSelectedCat] = useState(() => searchParams.get('category') || 'all');
+  const [difficulty, setDifficulty] = useState(() => searchParams.get('difficulty') || 'all');
   const [travelMode, setTravelMode] = useState('all');
   const [search, setSearch] = useState('');
   const [roleSplitOpen, setRoleSplitOpen] = useState(false);
   const [cachedAudioSet, setCachedAudioSet] = useState<Set<string>>(new Set());
+
+  // Apply URL query filters when AI tutor navigates here with category/difficulty
+  useEffect(() => {
+    const catParam = searchParams.get('category');
+    const diffParam = searchParams.get('difficulty');
+    setSelectedCat(catParam || 'all');
+    setDifficulty(diffParam || 'all');
+    if (catParam || diffParam) {
+      setRoleSplitOpen(false);
+    }
+  }, [searchParams]);
 
   useEffect(() => {
     api.getCategories().then((r) => setCategories(r.categories));

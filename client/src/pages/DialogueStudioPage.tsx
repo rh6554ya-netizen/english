@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import {
   ArrowLeft,
   BookmarkPlus,
@@ -21,6 +21,7 @@ import { PronunciationCoachCard } from '../components/PronunciationCoachCard';
 import { ROLEPLAY_PRESETS } from '../data/roleplayPresets';
 import { api, type HydratedTurn, type ScenarioDetailResponse } from '../lib/api';
 import { playAudio, sleep, stopAllAudio } from '../lib/audio';
+import { subscribeTutorCommand } from '../lib/tutorCommandBus';
 import { VoiceRecorder } from '../lib/recorder';
 import {
   cacheAudioPaths,
@@ -44,8 +45,12 @@ function normalizeAnswer(s: string) {
 
 export function DialogueStudioPage() {
   const { slug } = useParams<{ slug: string }>();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [detail, setDetail] = useState<ScenarioDetailResponse | null>(null);
-  const [step, setStep] = useState<Step>(1);
+  const [step, setStep] = useState<Step>(() => {
+    const raw = Number(searchParams.get('step'));
+    return raw === 1 || raw === 2 || raw === 3 || raw === 4 ? raw : 1;
+  });
   const [loading, setLoading] = useState(true);
 
   // Playback state
@@ -86,6 +91,8 @@ export function DialogueStudioPage() {
 
   useEffect(() => {
     if (!slug) return;
+    const rawStep = Number(searchParams.get('step'));
+    setStep(rawStep === 1 || rawStep === 2 || rawStep === 3 || rawStep === 4 ? rawStep : 1);
     setLoading(true);
     api
       .getScenarioDetail(slug)
@@ -176,6 +183,60 @@ export function DialogueStudioPage() {
       }
     }
   };
+
+  // Sync step from URL ?step=1..4 when AI tutor navigates with step param
+  useEffect(() => {
+    const raw = Number(searchParams.get('step'));
+    if (raw === 1 || raw === 2 || raw === 3 || raw === 4) {
+      setStep(raw);
+    }
+  }, [searchParams]);
+
+  // Auto-play dialogue once if ?autoplay=1 is provided after scenario loads
+  const playActionRef = useRef({
+    playSequence,
+    stopPlayback,
+    step,
+    isPlayingAll,
+    hasTurns: turns.length > 0,
+  });
+  playActionRef.current = {
+    playSequence,
+    stopPlayback,
+    step,
+    isPlayingAll,
+    hasTurns: turns.length > 0,
+  };
+
+  useEffect(() => {
+    if (loading || !detail || searchParams.get('autoplay') !== '1') return;
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.delete('autoplay');
+    setSearchParams(nextParams, { replace: true });
+    if (!playActionRef.current.isPlayingAll && playActionRef.current.hasTurns) {
+      void playActionRef.current.playSequence(playActionRef.current.step === 3);
+    }
+  }, [loading, detail, searchParams, setSearchParams]);
+
+  // Subscribe to live AI tutor commands while already on DialogueStudioPage
+  useEffect(() => {
+    return subscribeTutorCommand((cmd) => {
+      if (cmd.type === 'studio_step' && cmd.params?.step) {
+        const nextStep = cmd.params.step;
+        playActionRef.current.stopPlayback();
+        setStep(nextStep);
+        showToast(`🤖 AI 助教已切換至 Step ${nextStep}`);
+      } else if (cmd.type === 'studio_play') {
+        if (cmd.params?.action === 'stop') {
+          playActionRef.current.stopPlayback();
+          showToast('🤖 AI 助教已停止對話播放');
+        } else if (!playActionRef.current.isPlayingAll && playActionRef.current.hasTurns) {
+          void playActionRef.current.playSequence(playActionRef.current.step === 3);
+          showToast('🤖 AI 助教已開始播放本課對話');
+        }
+      }
+    });
+  }, []);
 
   const playSingleTurn = async (turn: HydratedTurn, mode: 'normal' | 'slow' | 'zh') => {
     stopPlayback();

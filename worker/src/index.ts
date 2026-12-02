@@ -8,7 +8,7 @@ import {
   buildTutorPrompt,
 } from './prompts';
 import { consumeQuota, getQuotaStatus } from './rateLimit';
-import { sanitizeTutorActions } from './tutorKnowledge';
+import { sanitizeTutorActions, sanitizeTutorCommands, stripMarkdownForSpeech } from './tutorKnowledge';
 import type {
   Env,
   PronunciationAssessResponse,
@@ -483,6 +483,7 @@ export default {
         });
 
         const safeActions = sanitizeTutorActions(result.suggested_actions);
+        const safeCommands = sanitizeTutorCommands(result.client_commands);
         const safeFollowUps = Array.isArray(result.follow_up_questions)
           ? result.follow_up_questions
               .filter((q): q is string => typeof q === 'string' && q.trim().length > 0)
@@ -490,14 +491,23 @@ export default {
               .map((q) => q.trim().slice(0, 40))
           : [];
 
+        const replyMd =
+          typeof result.reply_md === 'string' && result.reply_md.trim()
+            ? result.reply_md.trim()
+            : '我收到你的問題了！你可以告訴我你想了解哪個網站功能或英文句型，我馬上幫你整理。';
+
+        const spokenReply =
+          typeof result.spoken_reply === 'string' && result.spoken_reply.trim()
+            ? stripMarkdownForSpeech(result.spoken_reply.trim())
+            : stripMarkdownForSpeech(replyMd);
+
         return jsonResponse(
           {
             transcript: questionText,
-            reply_md:
-              typeof result.reply_md === 'string' && result.reply_md.trim()
-                ? result.reply_md.trim()
-                : '我收到你的問題了！你可以告訴我你想了解哪個網站功能或英文句型，我馬上幫你整理。',
+            reply_md: replyMd,
+            spoken_reply: spokenReply,
             suggested_actions: safeActions,
+            client_commands: safeCommands,
             follow_up_questions: safeFollowUps,
             quota,
           },

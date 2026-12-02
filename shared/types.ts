@@ -374,12 +374,42 @@ export interface AiTutorActionLink {
   reason_zh?: string | null;
 }
 
+export type AiTutorCommandType =
+  | 'navigate'
+  | 'studio_step'
+  | 'studio_play'
+  | 'loop_control'
+  | 'quick_drill_start'
+  | 'scroll'
+  | 'go_back'
+  | 'stop_audio'
+  | 'minimize_tutor';
+
+export interface AiTutorCommandParams {
+  step?: 1 | 2 | 3 | 4;
+  category?: string;
+  difficulty?: DifficultyLevel;
+  playlist_id?: string;
+  auto_play?: boolean;
+  action?: 'play' | 'stop';
+  direction?: 'up' | 'down' | 'top';
+}
+
+export interface AiTutorCommand {
+  type: AiTutorCommandType;
+  label: string;
+  path?: string | null;
+  params?: AiTutorCommandParams | null;
+}
+
 export interface AiTutorMessage {
   id: string;
   role: 'assistant' | 'user';
   text: string;
+  spoken_reply?: string;
   used_audio?: boolean;
   actions?: AiTutorActionLink[];
+  executed_commands?: AiTutorCommand[];
   follow_ups?: string[];
   created_at: string;
 }
@@ -387,7 +417,9 @@ export interface AiTutorMessage {
 export interface AiTutorChatResponse {
   transcript: string;
   reply_md: string;
+  spoken_reply: string;
   suggested_actions: AiTutorActionLink[];
+  client_commands: AiTutorCommand[];
   follow_up_questions: string[];
   quota: AiQuotaStatus;
 }

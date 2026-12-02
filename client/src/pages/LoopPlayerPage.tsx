@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import {
   BookmarkPlus,
   Headphones,
@@ -11,6 +12,7 @@ import {
 } from 'lucide-react';
 import { api, type HydratedPlaylist, type HydratedPlaylistTrack } from '../lib/api';
 import { playAudio, sleep, stopAllAudio } from '../lib/audio';
+import { subscribeTutorCommand } from '../lib/tutorCommandBus';
 
 type RecipePreset = 'classic' | 'repeat4' | 'blind_en';
 
@@ -21,8 +23,9 @@ const PRESETS: { id: RecipePreset; name: string; desc: string }[] = [
 ];
 
 export function LoopPlayerPage() {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [playlists, setPlaylists] = useState<HydratedPlaylist[]>([]);
-  const [selectedId, setSelectedId] = useState<string>('');
+  const [selectedId, setSelectedId] = useState<string>(() => searchParams.get('playlist') || '');
   const [recipe, setRecipe] = useState<RecipePreset>('classic');
   const [isPlaying, setIsPlaying] = useState(false);
   const [trackIndex, setTrackIndex] = useState(0);
@@ -33,11 +36,20 @@ export function LoopPlayerPage() {
 
   const stopRef = useRef(false);
   const sessionStartRef = useRef<number | null>(null);
+  const pendingAutoPlayRef = useRef(false);
 
   useEffect(() => {
     api.getPlaylists().then((r) => {
       setPlaylists(r.playlists);
-      if (r.playlists[0]) setSelectedId(r.playlists[0].id);
+      const paramId = searchParams.get('playlist');
+      if (paramId && r.playlists.some((p) => p.id === paramId)) {
+        setSelectedId(paramId);
+      } else if (r.playlists[0]) {
+        setSelectedId((prev) => (prev && r.playlists.some((p) => p.id === prev) ? prev : r.playlists[0].id));
+      }
+      if (searchParams.get('autoplay') === '1') {
+        pendingAutoPlayRef.current = true;
+      }
     });
     return () => {
       stopRef.current = true;
@@ -150,6 +162,69 @@ export function LoopPlayerPage() {
       runLoopFrom(trackIndex);
     }
   };
+
+  const loopActionRef = useRef({ playlists, isPlaying, runLoopFrom, handleStop, tracksLength: tracks.length });
+  loopActionRef.current = { playlists, isPlaying, runLoopFrom, handleStop, tracksLength: tracks.length };
+
+  // Handle query param updates (?playlist=...&autoplay=1)
+  useEffect(() => {
+    const paramId = searchParams.get('playlist');
+    const auto = searchParams.get('autoplay') === '1';
+    if (paramId && playlists.some((p) => p.id === paramId) && selectedId !== paramId) {
+      handleStop();
+      setSelectedId(paramId);
+      setTrackIndex(0);
+    }
+    if (auto) {
+      pendingAutoPlayRef.current = true;
+      const next = new URLSearchParams(searchParams);
+      next.delete('autoplay');
+      setSearchParams(next, { replace: true });
+    }
+  }, [searchParams, playlists]);
+
+  useEffect(() => {
+    if (!pendingAutoPlayRef.current || tracks.length === 0) return;
+    pendingAutoPlayRef.current = false;
+    // Slight delay so AI tutor voice confirmation can settle or user hears transition cleanly
+    const t = window.setTimeout(() => {
+      if (!loopActionRef.current.isPlaying) {
+        void loopActionRef.current.runLoopFrom(0);
+      }
+    }, 350);
+    return () => window.clearTimeout(t);
+  }, [selectedId, tracks.length]);
+
+  // Subscribe to live AI tutor commands on LoopPlayerPage
+  useEffect(() => {
+    return subscribeTutorCommand((cmd) => {
+      if (cmd.type !== 'loop_control') return;
+      const pid = cmd.params?.playlist_id;
+      const action = cmd.params?.action;
+      if (action === 'stop') {
+        loopActionRef.current.handleStop();
+        setToast('🤖 AI 助教已暫停磨耳朵播放');
+        setTimeout(() => setToast(null), 2600);
+        return;
+      }
+      if (pid && loopActionRef.current.playlists.some((p) => p.id === pid)) {
+        loopActionRef.current.handleStop();
+        setSelectedId(pid);
+        setTrackIndex(0);
+        if (cmd.params?.auto_play !== false) {
+          pendingAutoPlayRef.current = true;
+        }
+        setToast('🤖 AI 助教已切換磨耳朵歌單');
+        setTimeout(() => setToast(null), 2600);
+      } else if (action === 'play' || cmd.params?.auto_play) {
+        if (!loopActionRef.current.isPlaying && loopActionRef.current.tracksLength > 0) {
+          void loopActionRef.current.runLoopFrom(0);
+          setToast('🤖 AI 助教已開始播放磨耳朵');
+          setTimeout(() => setToast(null), 2600);
+        }
+      }
+    });
+  }, []);
 
   const jumpTrack = (nextIdx: number) => {
     const safeIdx = (nextIdx + tracks.length) % tracks.length;
