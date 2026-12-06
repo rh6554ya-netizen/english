@@ -38,6 +38,15 @@ import { api } from '../lib/api';
 import { playAudio, stopAllAudio } from '../lib/audio';
 import { useAuth } from '../lib/auth';
 import {
+  CLOUD_TTS_VOICE_OPTIONS,
+  getRoleplayVoicePref,
+  pickRoleplayVoice,
+  playCloudTts,
+  setRoleplayVoicePref,
+  unlockCloudAudio,
+  type VoicePreference,
+} from '../lib/cloudTts';
+import {
   blobToBase64,
   createSpeechRecognition,
   isAudioRecordingSupported,
@@ -117,6 +126,8 @@ export function AiRoleplayPage() {
   const [showZhMap, setShowZhMap] = useState<Record<string, boolean>>({});
   const [expandedFeedback, setExpandedFeedback] = useState<Record<string, boolean>>({});
   const [autoSpeak, setAutoSpeak] = useState(true);
+  const [voicePref, setVoicePref] = useState<VoicePreference>(() => getRoleplayVoicePref());
+  const [speakingCloud, setSpeakingCloud] = useState(false);
   const [shouldWrapUp, setShouldWrapUp] = useState(false);
   const [sessionStartMs, setSessionStartMs] = useState<number>(Date.now());
   const [activeSessionId, setActiveSessionId] = useState<string | null>(null);
@@ -184,9 +195,30 @@ export function AiRoleplayPage() {
     return ROLEPLAY_PRESETS.filter((p) => p.category_tag === categoryFilter);
   }, [categoryFilter]);
 
-  const speakAi = (text: string, slow = false) => {
-    const rate = slow ? 0.75 : difficulty === 'zero_basis' ? 0.88 : 1.0;
-    void playAudio({ fallbackText: text, lang: 'en-US', rate });
+  const resolvedVoiceForContext = (ctx?: RoleplayContextPayload | null) => {
+    const target = ctx ?? activeContext;
+    if (voicePref === 'browser') return 'browser' as const;
+    if (voicePref === 'auto') {
+      return pickRoleplayVoice(target?.ai_role, target?.scenario_id);
+    }
+    return voicePref;
+  };
+
+  const speakAi = (text: string, slow = false, ctxOverride?: RoleplayContextPayload | null) => {
+    unlockCloudAudio();
+    const rate = slow ? 0.78 : difficulty === 'zero_basis' ? 0.9 : 1.0;
+    const chosen = resolvedVoiceForContext(ctxOverride);
+    if (chosen === 'browser') {
+      setSpeakingCloud(false);
+      void playAudio({ fallbackText: text, lang: 'en-US', rate });
+      return;
+    }
+    setSpeakingCloud(true);
+    void playCloudTts(text, {
+      voice: chosen,
+      rate,
+      onEnd: () => setSpeakingCloud(false),
+    });
   };
 
   const handleSaveWorkerUrl = () => {
@@ -208,6 +240,7 @@ export function AiRoleplayPage() {
       return;
     }
 
+    unlockCloudAudio();
     stopAllAudio();
     setBusy(true);
     setBusyLabel('AI 角色進入情境中...');
@@ -234,7 +267,7 @@ export function AiRoleplayPage() {
       };
       setMessages([openingMsg]);
       setRescueHints(res.rescue_hints || []);
-      if (autoSpeak) speakAi(res.ai_reply_en);
+      if (autoSpeak) speakAi(res.ai_reply_en, false, ctx);
     } catch (err) {
       setError((err as Error).message);
       setView('lobby');
@@ -289,6 +322,7 @@ export function AiRoleplayPage() {
   }) => {
     if (!activeContext || busy) return;
     setError(null);
+    unlockCloudAudio();
     stopAllAudio();
     setBusy(true);
     setBusyLabel(opts.audioBase64 ? 'AI 正在聆聽你的語音並生成美式回饋...' : 'AI 思考回覆與自然度分析中...');
@@ -429,6 +463,7 @@ export function AiRoleplayPage() {
     }
 
     setError(null);
+    unlockCloudAudio();
     stopAllAudio();
     setBusy(true);
     setBusyLabel('AI 教練正在整理你的道地美式總評報告...');
@@ -901,6 +936,17 @@ export function AiRoleplayPage() {
                   <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">
                     對方：{activeContext.ai_role}
                   </span>
+                  {voicePref !== 'browser' && (
+                    <span
+                      className={`text-[11px] font-bold px-2 py-0.5 rounded-full transition ${
+                        speakingCloud
+                          ? 'bg-amber-100 text-amber-800 ring-1 ring-amber-300'
+                          : 'bg-amber-50 text-amber-700'
+                      }`}
+                    >
+                      ✨ 雲端音色：{resolvedVoiceForContext().replace(/^[a-z]/, (c) => c.toUpperCase())}
+                    </span>
+                  )}
                 </div>
                 <div className="text-xs text-slate-500 mt-0.5 flex flex-wrap items-center gap-3">
                   <span>
@@ -912,6 +958,29 @@ export function AiRoleplayPage() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
+              <select
+                aria-label="選擇 AI 語音音色"
+                value={voicePref}
+                onChange={(e) => {
+                  const next = e.target.value as VoicePreference;
+                  setVoicePref(next);
+                  setRoleplayVoicePref(next);
+                  showToast(
+                    next === 'browser'
+                      ? '已切換為瀏覽器內建語音'
+                      : `已切換雲端音色：${
+                          CLOUD_TTS_VOICE_OPTIONS.find((o) => o.value === next)?.shortLabel || next
+                        }`
+                  );
+                }}
+                className="px-2.5 py-1.5 rounded-xl text-xs font-bold border border-indigo-200 bg-indigo-50/70 text-indigo-800 hover:bg-indigo-50 focus:outline-none focus:ring-2 focus:ring-indigo-400 cursor-pointer"
+              >
+                {CLOUD_TTS_VOICE_OPTIONS.map((opt) => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
               <button
                 onClick={() => setAutoSpeak((v) => !v)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition ${

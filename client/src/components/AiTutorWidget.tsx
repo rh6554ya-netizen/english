@@ -30,6 +30,7 @@ import type {
 import { aiApi, isAiApiConfigured } from '../lib/aiApi';
 import { stopAllAudio } from '../lib/audio';
 import { useAuth } from '../lib/auth';
+import { getTutorCloudVoiceEnabled, setTutorCloudVoiceEnabled } from '../lib/cloudTts';
 import { usePwa } from '../lib/pwa';
 import { blobToBase64, isAudioRecordingSupported, VoiceRecorder } from '../lib/recorder';
 import { buildCommandRouteUrl, dispatchTutorCommand } from '../lib/tutorCommandBus';
@@ -53,6 +54,8 @@ import {
 const SESSION_STORAGE_PREFIX = 'echospeak_ai_tutor_msgs_v1_';
 const PREF_AUTO_SPEAK_KEY = 'echospeak_ai_tutor_auto_speak_v1';
 const PREF_WAKE_WORD_KEY = 'echospeak_ai_tutor_wake_word_v1';
+const PREF_ZH_RATE_KEY = 'echospeak_ai_tutor_zh_rate_v1';
+const ZH_RATE_PRESETS = [1.05, 1.25, 1.45] as const;
 
 function makeId(): string {
   return `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
@@ -153,6 +156,12 @@ export function AiTutorWidget() {
   // Voice assistant settings & live state
   const [autoSpeak, setAutoSpeak] = useState<boolean>(() => readBoolPref(PREF_AUTO_SPEAK_KEY, true));
   const [wakeWordOnly, setWakeWordOnly] = useState<boolean>(() => readBoolPref(PREF_WAKE_WORD_KEY, false));
+  const [cloudVoiceEnabled, setCloudVoiceEnabled] = useState<boolean>(() => getTutorCloudVoiceEnabled());
+  const [zhSpeechRate, setZhSpeechRate] = useState<number>(() => {
+    if (typeof window === 'undefined') return 1.25;
+    const saved = Number(localStorage.getItem(PREF_ZH_RATE_KEY));
+    return ZH_RATE_PRESETS.includes(saved as (typeof ZH_RATE_PRESETS)[number]) ? saved : 1.25;
+  });
   const [alwaysListen, setAlwaysListen] = useState(false);
   const [isListeningLive, setIsListeningLive] = useState(false);
   const [liveTranscript, setLiveTranscript] = useState('');
@@ -193,6 +202,8 @@ export function AiTutorWidget() {
     apiConfigured,
     alwaysListen,
     autoSpeak,
+    cloudVoiceEnabled,
+    zhSpeechRate,
     wakeWordOnly,
     pageContext,
     messages,
@@ -204,6 +215,8 @@ export function AiTutorWidget() {
     apiConfigured,
     alwaysListen,
     autoSpeak,
+    cloudVoiceEnabled,
+    zhSpeechRate,
     wakeWordOnly,
     pageContext,
     messages,
@@ -446,8 +459,14 @@ export function AiTutorWidget() {
     setSpeakingMsgId(msgId);
     setSpeakingPreview(clean);
 
+    const currentZhRate = stateRef.current.zhSpeechRate;
     void speakTutorReply(clean, {
-      rate: 1.04,
+      zhRate: currentZhRate,
+      enRate: currentZhRate >= 1.4 ? 1.1 : currentZhRate <= 1.05 ? 0.95 : 1.0,
+      useCloudEnglish: stateRef.current.cloudVoiceEnabled,
+      useCloudChinese: stateRef.current.cloudVoiceEnabled,
+      englishVoice: 'thalia',
+      chineseVoice: 'cmn-TW-Wavenet-A',
       onEnd: () => {
         setSpeakingMsgId((curr) => (curr === msgId ? null : curr));
         setSpeakingPreview('');
@@ -1019,6 +1038,59 @@ export function AiTutorWidget() {
                 >
                   {autoSpeak ? <Volume2 className="w-3 h-3" /> : <VolumeX className="w-3 h-3" />}
                   {autoSpeak ? '語音回覆：開' : '語音回覆：關'}
+                </button>
+              )}
+
+              {canSpeak && apiConfigured && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    unlockTutorSpeech();
+                    setCloudVoiceEnabled((v) => {
+                      const next = !v;
+                      setTutorCloudVoiceEnabled(next);
+                      showActionBanner(
+                        next
+                          ? '✨ 已啟用中英雙語雲端神經真人語音'
+                          : '🔊 已切換為瀏覽器內建語音'
+                      );
+                      return next;
+                    });
+                  }}
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold transition ${
+                    cloudVoiceEnabled
+                      ? 'bg-amber-300/95 text-slate-950 shadow-sm'
+                      : 'bg-white/15 hover:bg-white/25 text-indigo-100'
+                  }`}
+                  title="中英雙語皆使用雲端神經真人語音朗讀（台灣女聲 + 美式英文）"
+                >
+                  <Sparkles className="w-3 h-3" />
+                  {cloudVoiceEnabled ? '雲端語音：開' : '內建語音'}
+                </button>
+              )}
+
+              {canSpeak && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setZhSpeechRate((curr) => {
+                      const nextIdx =
+                        (ZH_RATE_PRESETS.indexOf(curr as (typeof ZH_RATE_PRESETS)[number]) + 1) %
+                        ZH_RATE_PRESETS.length;
+                      const next = ZH_RATE_PRESETS[nextIdx];
+                      try {
+                        localStorage.setItem(PREF_ZH_RATE_KEY, String(next));
+                      } catch {
+                        // ignore
+                      }
+                      showActionBanner(`⚡ 中文語速已切換為 ${next}x`);
+                      return next;
+                    });
+                  }}
+                  className="inline-flex items-center gap-1 px-2 py-1 rounded-full text-[11px] font-bold bg-white/15 hover:bg-white/25 text-white transition"
+                  title="點擊切換中文朗讀速度（1.05x / 1.25x / 1.45x）"
+                >
+                  {zhSpeechRate}x
                 </button>
               )}
 

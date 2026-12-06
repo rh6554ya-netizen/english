@@ -1,7 +1,18 @@
+import {
+  canUseCloudTts,
+  playCloudTts,
+  prefetchCloudTts,
+  stopCloudTts,
+  unlockCloudAudio,
+  type CloudTtsVoice,
+  type CloudZhTtsVoice,
+} from './cloudTts';
+
 /**
  * Bilingual Speech Synthesis engine for Echo AI Tutor.
- * Splits mixed Traditional Chinese & English replies into natural segments so
- * Chinese parts use a zh-TW voice and English phrases use a natural en-US voice.
+ * Splits mixed Traditional Chinese & English replies into natural segments:
+ * - Chinese parts use Google Cloud WaveNet Taiwanese Mandarin (`cmn-TW-Wavenet-A`) with browser fallback
+ * - English phrases use Cloudflare Workers AI Deepgram Aura-2 (`thalia`) with browser fallback
  */
 
 interface SpeechSegment {
@@ -25,6 +36,7 @@ export function isTutorSpeaking(): boolean {
  * Unlock browser SpeechSynthesis inside a user gesture (especially important for iOS Safari).
  */
 export function unlockTutorSpeech(): void {
+  unlockCloudAudio();
   if (!isTutorSpeechSupported()) return;
   try {
     window.speechSynthesis.getVoices();
@@ -48,8 +60,11 @@ export function cleanTextForSpeech(raw: string): string {
       /\/(?:studio|scenarios|loop-player|quick-drill|patterns|survival|challenges|srs|ai-roleplay|admin)[a-z0-9/-]*/gi,
       ''
     )
+    // Strip emojis, variation selectors, and decorative UI symbols that cause weird TTS pauses
+    .replace(/[\p{Extended_Pictographic}\uFE0E\uFE0F\u200D]/gu, ' ')
+    .replace(/[➜→➔▶►｜|•·★☆✨⚡🎙🔊🔇💼🎯📅🗣️📊]/g, ' ')
     .replace(/^[\s\-*•]+/gm, '')
-    .replace(/[「」『』【】]/g, ' ')
+    .replace(/[「」『』【】]/g, '')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -77,10 +92,12 @@ function segmentBilingualText(text: string): SpeechSegment[] {
       rawSegments.push({ text: before, lang: 'zh-TW' });
     }
 
-    // Check if English segment is meaningful enough to switch voice
+    // Keep short abbreviations or EchoSpeak UI terms inside Chinese flow to avoid jarring voice switches
     const wordCount = matchedText.split(/\s+/).filter(Boolean).length;
-    const isShortAcronym = wordCount === 1 && matchedText.length <= 4 && /^[A-Z0-9-]+$/.test(matchedText);
-    if (isShortAcronym && rawSegments.length > 0 && rawSegments[rawSegments.length - 1].lang === 'zh-TW') {
+    const isShortOrBrand =
+      (wordCount === 1 && matchedText.length <= 4 && /^[A-Z0-9-]+$/.test(matchedText)) ||
+      /^(EchoSpeak|Echo|Step\s*[1-4]|Google|Chrome|Safari|Edge|Email|Check-in)$/i.test(matchedText);
+    if (isShortOrBrand && rawSegments.length > 0 && rawSegments[rawSegments.length - 1].lang === 'zh-TW') {
       rawSegments[rawSegments.length - 1].text += ` ${matchedText}`;
     } else {
       rawSegments.push({ text: matchedText, lang: 'en-US' });
@@ -124,6 +141,48 @@ function segmentBilingualText(text: string): SpeechSegment[] {
   return finalSegments;
 }
 
+function ensureVoicesLoaded(timeoutMs = 350): Promise<SpeechSynthesisVoice[]> {
+  if (!isTutorSpeechSupported()) return Promise.resolve([]);
+  const existing = window.speechSynthesis.getVoices();
+  if (existing.length > 0) return Promise.resolve(existing);
+
+  return new Promise((resolve) => {
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      window.speechSynthesis.removeEventListener?.('voiceschanged', onChanged);
+      resolve(window.speechSynthesis.getVoices());
+    };
+    const onChanged = () => finish();
+    window.speechSynthesis.addEventListener?.('voiceschanged', onChanged);
+    window.setTimeout(finish, timeoutMs);
+  });
+}
+
+function scoreZhTwVoice(v: SpeechSynthesisVoice): number {
+  const lang = v.lang.toLowerCase().replace('_', '-');
+  const name = v.name.toLowerCase();
+  if (!lang.startsWith('zh')) return -1000;
+
+  let score = 0;
+  if (lang === 'zh-tw') score += 50;
+  else if (lang.startsWith('zh-hant')) score += 35;
+  else if (lang === 'zh-hk') score += 10;
+  else score += 5;
+
+  if (/hsiaochen|hsiaoyu|yunjhe/.test(name)) score += 110;
+  if (/google.*(國語|台灣|臺灣|zh-tw|mandarin)/i.test(v.name)) score += 105;
+  if (/meijia|mei-jia/.test(name)) score += 95;
+  if (/natural|neural|online|enhanced|premium/.test(name)) score += 30;
+  if (/chrome os.*(台灣|臺灣|國語)/i.test(v.name)) score += 45;
+  if (!v.localService) score += 10;
+
+  // Strongly penalize robotic fallback synthesizers
+  if (/espeak|festival|compact|pico|eloquence/.test(name)) score -= 200;
+  return score;
+}
+
 function pickVoice(lang: 'zh-TW' | 'en-US'): SpeechSynthesisVoice | null {
   if (!isTutorSpeechSupported()) return null;
   const voices = window.speechSynthesis.getVoices();
@@ -133,17 +192,10 @@ function pickVoice(lang: 'zh-TW' | 'en-US'): SpeechSynthesisVoice | null {
   const normalized = (v: SpeechSynthesisVoice) => v.lang.toLowerCase().replace('_', '-');
 
   if (lang === 'zh-TW') {
-    return (
-      voices.find(
-        (v) =>
-          normalized(v) === 'zh-tw' &&
-          /hsiaochen|yuny|meijia|google 國語|google 台灣|natural|online|enhanced/i.test(v.name)
-      ) ||
-      voices.find((v) => normalized(v) === 'zh-tw') ||
-      voices.find((v) => normalized(v).startsWith('zh-hant')) ||
-      voices.find((v) => normalized(v).startsWith('zh')) ||
-      null
-    );
+    const zhVoices = voices.filter((v) => normalized(v).startsWith('zh'));
+    if (!zhVoices.length) return null;
+    zhVoices.sort((a, b) => scoreZhTwVoice(b) - scoreZhTwVoice(a));
+    return zhVoices[0];
   }
 
   return (
@@ -165,6 +217,7 @@ export function stopTutorSpeech(): void {
     activeTimer = null;
   }
   speakingNow = false;
+  stopCloudTts();
   if (isTutorSpeechSupported()) {
     try {
       window.speechSynthesis.cancel();
@@ -176,6 +229,12 @@ export function stopTutorSpeech(): void {
 
 export interface SpeakTutorOptions {
   rate?: number;
+  zhRate?: number;
+  enRate?: number;
+  useCloudEnglish?: boolean;
+  useCloudChinese?: boolean;
+  englishVoice?: CloudTtsVoice;
+  chineseVoice?: CloudZhTtsVoice;
   onStart?: () => void;
   onEnd?: () => void;
 }
@@ -183,7 +242,15 @@ export interface SpeakTutorOptions {
 export function speakTutorReply(text: string, opts: SpeakTutorOptions = {}): Promise<void> {
   stopTutorSpeech();
 
-  if (!isTutorSpeechSupported()) {
+  const useCloudEnglish = opts.useCloudEnglish ?? true;
+  const useCloudChinese = opts.useCloudChinese ?? useCloudEnglish;
+  const englishVoice: CloudTtsVoice = opts.englishVoice ?? 'thalia';
+  const chineseVoice: CloudZhTtsVoice = opts.chineseVoice ?? 'cmn-TW-Wavenet-A';
+  const browserSupported = isTutorSpeechSupported();
+  const cloudEnReady = useCloudEnglish && canUseCloudTts('en-US');
+  const cloudZhReady = useCloudChinese && canUseCloudTts('zh-TW');
+
+  if (!browserSupported && !cloudEnReady && !cloudZhReady) {
     opts.onEnd?.();
     return Promise.resolve();
   }
@@ -194,8 +261,20 @@ export function speakTutorReply(text: string, opts: SpeakTutorOptions = {}): Pro
     return Promise.resolve();
   }
 
+  // Prefetch all Cloud TTS segments in parallel so transitions have 0ms pause
+  for (const seg of segments) {
+    if (seg.lang === 'en-US' && cloudEnReady) {
+      prefetchCloudTts(seg.text, englishVoice, 'en-US');
+    } else if (seg.lang === 'zh-TW' && cloudZhReady) {
+      prefetchCloudTts(seg.text, chineseVoice, 'zh-TW');
+    }
+  }
+
   const runId = ++activeRunId;
-  const baseRate = opts.rate ?? 1.05;
+  const zhRate = opts.zhRate ?? opts.rate ?? 1.25;
+  // Google WaveNet cmn-TW-Wavenet-A is synthesized at speakingRate 1.12; map user speed gently
+  const cloudZhPlaybackRate = zhRate >= 1.4 ? 1.15 : zhRate <= 1.05 ? 0.92 : 1.02;
+  const enRate = opts.enRate ?? 1.0;
   speakingNow = true;
   opts.onStart?.();
 
@@ -225,9 +304,53 @@ export function speakTutorReply(text: string, opts: SpeakTutorOptions = {}): Pro
       }
 
       const seg = segments[idx++];
+
+      // High-quality Cloud Neural TTS for English segments (Workers AI Deepgram Aura-2)
+      if (seg.lang === 'en-US' && useCloudEnglish && canUseCloudTts('en-US')) {
+        void playCloudTts(seg.text, {
+          lang: 'en-US',
+          voice: englishVoice,
+          rate: enRate,
+          fallbackRate: enRate,
+          stopExisting: false,
+          allowFallback: browserSupported,
+        }).then(() => {
+          if (runId !== activeRunId) {
+            finish();
+            return;
+          }
+          speakNext();
+        });
+        return;
+      }
+
+      // High-quality Cloud Neural TTS for Chinese segments (Google Cloud WaveNet cmn-TW-Wavenet-A)
+      if (seg.lang === 'zh-TW' && useCloudChinese && canUseCloudTts('zh-TW')) {
+        void playCloudTts(seg.text, {
+          lang: 'zh-TW',
+          voice: chineseVoice,
+          rate: cloudZhPlaybackRate,
+          fallbackRate: zhRate,
+          stopExisting: false,
+          allowFallback: browserSupported,
+        }).then(() => {
+          if (runId !== activeRunId) {
+            finish();
+            return;
+          }
+          speakNext();
+        });
+        return;
+      }
+
+      if (!browserSupported) {
+        speakNext();
+        return;
+      }
+
       const utter = new SpeechSynthesisUtterance(seg.text);
       utter.lang = seg.lang;
-      utter.rate = seg.lang === 'en-US' ? Math.max(0.85, baseRate - 0.08) : baseRate;
+      utter.rate = seg.lang === 'en-US' ? enRate : zhRate;
       const voice = pickVoice(seg.lang);
       if (voice) utter.voice = voice;
 
@@ -246,7 +369,7 @@ export function speakTutorReply(text: string, opts: SpeakTutorOptions = {}): Pro
       utter.onerror = advance;
 
       // Watchdog timeout in case browser speechSynthesis drops onend
-      const estMs = Math.max(4500, seg.text.length * (seg.lang === 'zh-TW' ? 320 : 140));
+      const estMs = Math.max(4500, seg.text.length * (seg.lang === 'zh-TW' ? 300 : 140));
       activeTimer = window.setTimeout(advance, Math.min(estMs, 24000));
 
       try {
@@ -256,7 +379,13 @@ export function speakTutorReply(text: string, opts: SpeakTutorOptions = {}): Pro
       }
     };
 
-    // Tiny delay after cancel() avoids Chrome dropping the first utterance
-    activeTimer = window.setTimeout(speakNext, 40);
+    // Wait briefly for browser voices list to be ready so zh-TW picks the highest-quality voice
+    void ensureVoicesLoaded(350).then(() => {
+      if (runId !== activeRunId) {
+        finish();
+        return;
+      }
+      activeTimer = window.setTimeout(speakNext, 40);
+    });
   });
 }

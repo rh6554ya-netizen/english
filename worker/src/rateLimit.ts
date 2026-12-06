@@ -77,3 +77,58 @@ export async function consumeQuota(
     },
   };
 }
+
+function getTtsDailyLimit(env: Env, user: VerifiedUser): number {
+  const raw = user.isAdmin ? env.TTS_DAILY_LIMIT_ADMIN : env.TTS_DAILY_LIMIT_LEARNER;
+  const parsed = Number.parseInt(raw || '', 10);
+  if (Number.isFinite(parsed) && parsed > 0) return parsed;
+  return user.isAdmin ? 1000 : 150;
+}
+
+export async function consumeTtsQuota(
+  env: Env,
+  user: VerifiedUser
+): Promise<{ allowed: boolean; quota: QuotaStatus }> {
+  const { dayKey, resetAt } = getUtcDayInfo();
+  const limit = getTtsDailyLimit(env, user);
+  const key = `tts_quota:${user.uid}:${dayKey}`;
+
+  let used = 0;
+  if (env.QUOTA_KV) {
+    const raw = await env.QUOTA_KV.get(key);
+    used = raw ? Number.parseInt(raw, 10) || 0 : 0;
+  } else {
+    used = memoryQuota.get(key) || 0;
+  }
+
+  if (used >= limit) {
+    return {
+      allowed: false,
+      quota: {
+        used,
+        limit,
+        remaining: 0,
+        reset_at: resetAt,
+        storage: env.QUOTA_KV ? 'kv' : 'memory',
+      },
+    };
+  }
+
+  const nextUsed = used + 1;
+  if (env.QUOTA_KV) {
+    await env.QUOTA_KV.put(key, String(nextUsed), { expirationTtl: 172800 });
+  } else {
+    memoryQuota.set(key, nextUsed);
+  }
+
+  return {
+    allowed: true,
+    quota: {
+      used: nextUsed,
+      limit,
+      remaining: Math.max(0, limit - nextUsed),
+      reset_at: resetAt,
+      storage: env.QUOTA_KV ? 'kv' : 'memory',
+    },
+  };
+}

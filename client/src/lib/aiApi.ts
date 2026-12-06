@@ -137,4 +137,49 @@ export const aiApi = {
     pageContext?: AiTutorPageContext | null;
     matchedSnippets?: string[];
   }) => aiRequest<AiTutorChatResponse>('/api/ai/tutor/chat', payload),
+
+  synthesizeSpeech: async (payload: {
+    text: string;
+    lang?: 'en-US' | 'zh-TW';
+    voice?: string;
+    speakingRate?: number;
+    signal?: AbortSignal;
+  }): Promise<{ blob: Blob; status: number }> => {
+    const base = getAiApiBase();
+    if (!base) throw new Error('AI API base not configured');
+    if (typeof navigator !== 'undefined' && !navigator.onLine) {
+      throw new Error('Offline');
+    }
+    const currentUser = auth?.currentUser;
+    if (!currentUser) throw new Error('Not authenticated');
+
+    const idToken = await currentUser.getIdToken();
+    const lang = payload.lang || 'en-US';
+    const res = await fetch(`${base}/api/ai/tts`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${idToken}`,
+      },
+      body: JSON.stringify({
+        text: payload.text,
+        lang,
+        voice: payload.voice || (lang === 'zh-TW' ? 'cmn-TW-Wavenet-A' : 'thalia'),
+        speakingRate: payload.speakingRate,
+      }),
+      signal: payload.signal,
+    });
+
+    if (!res.ok) {
+      const err = new Error(`Cloud TTS HTTP ${res.status}`) as Error & { status?: number };
+      err.status = res.status;
+      throw err;
+    }
+
+    const blob = await res.blob();
+    if (!blob || blob.size < 64) {
+      throw new Error('Cloud TTS returned empty audio');
+    }
+    return { blob, status: res.status };
+  },
 };

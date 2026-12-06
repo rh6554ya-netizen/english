@@ -6,6 +6,12 @@
 
 let currentAudio: HTMLAudioElement | null = null;
 let currentCancel: (() => void) | null = null;
+const externalStopHooks = new Set<() => void>();
+
+export function registerAudioStopHook(fn: () => void): () => void {
+  externalStopHooks.add(fn);
+  return () => externalStopHooks.delete(fn);
+}
 
 export function resolveAudioUrl(url: string): string {
   if (/^https?:\/\//i.test(url)) return url;
@@ -17,6 +23,13 @@ export function resolveAudioUrl(url: string): string {
 }
 
 export function stopAllAudio() {
+  for (const hook of externalStopHooks) {
+    try {
+      hook();
+    } catch {
+      // ignore
+    }
+  }
   if (currentAudio) {
     currentAudio.pause();
     currentAudio.currentTime = 0;

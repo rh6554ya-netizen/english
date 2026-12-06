@@ -1,12 +1,24 @@
+export interface WorkersAiBinding {
+  run(
+    model: string,
+    inputs: Record<string, unknown>,
+    options?: { returnRawResponse?: boolean }
+  ): Promise<Response | ReadableStream | ArrayBuffer | Uint8Array | Record<string, unknown>>;
+}
+
 export interface Env {
   GROQ_API_KEY: string;
+  GOOGLE_TTS_API_KEY?: string;
   FIREBASE_PROJECT_ID: string;
   GROQ_CHAT_MODEL?: string;
   GROQ_STT_MODEL?: string;
   DAILY_LIMIT_LEARNER?: string;
   DAILY_LIMIT_ADMIN?: string;
+  TTS_DAILY_LIMIT_LEARNER?: string;
+  TTS_DAILY_LIMIT_ADMIN?: string;
   ALLOWED_ORIGINS?: string;
   QUOTA_KV?: KVNamespace;
+  AI?: WorkersAiBinding;
 }
 
 export interface VerifiedUser {

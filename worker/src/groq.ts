@@ -4,6 +4,7 @@ interface GroqChatOptions {
   systemInstruction: string;
   userPrompt: string;
   temperature?: number;
+  maxTokens?: number;
 }
 
 export interface GroqTranscriptionResult {
@@ -16,11 +17,11 @@ export interface GroqTranscriptionResult {
 const CHAT_MODEL_PRIORITY = [
   'llama-3.3-70b-versatile',
   'meta-llama/llama-4-scout-17b-16e-instruct',
-  'meta-llama/llama-4-maverick-17b-128e-instruct',
   'llama-3.1-8b-instant',
-  'openai/gpt-oss-120b',
-  'openai/gpt-oss-20b',
+  'meta-llama/llama-4-maverick-17b-128e-instruct',
   'qwen/qwen3-32b',
+  'openai/gpt-oss-20b',
+  'openai/gpt-oss-120b',
   'gemma2-9b-it',
 ];
 
@@ -31,6 +32,8 @@ const EXCLUDED_CHAT_RE = /whisper|guard|tts|playai|orpheus|safeguard|embed|visio
 // Module-level cache per Worker isolate so we don't re-query /models on every turn
 let cachedWorkingChatModel: string | null = null;
 let cachedWorkingSttModel: string | null = null;
+let cachedAvailableModels: string[] = [];
+let cachedModelsFetchedAt = 0;
 
 function base64ToUint8Array(base64: string): Uint8Array {
   const binary = atob(base64);
@@ -75,17 +78,22 @@ function extractJsonObject(raw: string): string {
 
 export async function listAvailableGroqModels(env: Env): Promise<string[]> {
   if (!env.GROQ_API_KEY) return [];
+  if (cachedAvailableModels.length > 0 && Date.now() - cachedModelsFetchedAt < 10 * 60 * 1000) {
+    return cachedAvailableModels;
+  }
   const res = await fetch('https://api.groq.com/openai/v1/models', {
     headers: { Authorization: `Bearer ${env.GROQ_API_KEY}` },
   });
-  if (!res.ok) return [];
+  if (!res.ok) return cachedAvailableModels;
   const data = (await res.json().catch(() => null)) as {
     data?: { id?: string; active?: boolean }[];
   } | null;
-  if (!Array.isArray(data?.data)) return [];
-  return data.data
+  if (!Array.isArray(data?.data)) return cachedAvailableModels;
+  cachedAvailableModels = data.data
     .filter((m) => m.id && m.active !== false)
     .map((m) => m.id as string);
+  cachedModelsFetchedAt = Date.now();
+  return cachedAvailableModels;
 }
 
 function pickBestModel(available: string[], preferred: string, priorityList: string[], isStt: boolean): string[] {
@@ -228,6 +236,42 @@ export async function transcribeAudioWithGroq(
   };
 }
 
+async function callWorkersAiFallbackJson<T>(env: Env, opts: GroqChatOptions): Promise<T | null> {
+  if (!env.AI) return null;
+  const cfModels = [
+    '@cf/meta/llama-3.3-70b-instruct-fp8-fast',
+    '@cf/meta/llama-3.1-8b-instruct',
+  ];
+
+  for (const model of cfModels) {
+    try {
+      const result = (await env.AI.run(model, {
+        messages: [
+          { role: 'system', content: opts.systemInstruction },
+          { role: 'user', content: opts.userPrompt },
+        ],
+        temperature: opts.temperature ?? 0.6,
+        max_tokens: opts.maxTokens ?? 1024,
+      })) as Record<string, unknown> | null;
+
+      const rawText =
+        typeof result?.response === 'string'
+          ? result.response
+          : typeof (result?.choices as { message?: { content?: string } }[] | undefined)?.[0]
+              ?.message?.content === 'string'
+          ? ((result?.choices as { message?: { content?: string } }[])[0].message?.content as string)
+          : '';
+
+      if (!rawText) continue;
+      const clean = extractJsonObject(rawText);
+      return JSON.parse(clean) as T;
+    } catch {
+      // try next Cloudflare Workers AI model
+    }
+  }
+  return null;
+}
+
 export async function callGroqJson<T>(env: Env, opts: GroqChatOptions): Promise<T> {
   if (!env.GROQ_API_KEY) {
     throw new Error('Server misconfigured: GROQ_API_KEY secret is not set on Cloudflare Worker');
@@ -235,11 +279,13 @@ export async function callGroqJson<T>(env: Env, opts: GroqChatOptions): Promise<
 
   const configuredModel = env.GROQ_CHAT_MODEL || 'llama-3.3-70b-versatile';
   const primaryModel = cachedWorkingChatModel || configuredModel;
+  const maxTokens = opts.maxTokens ?? 1024;
 
   const attemptChat = async (model: string, useJsonMode: boolean) => {
     const body: Record<string, unknown> = {
       model,
       temperature: opts.temperature ?? 0.6,
+      max_tokens: maxTokens,
       messages: [
         { role: 'system', content: opts.systemInstruction },
         { role: 'user', content: opts.userPrompt },
@@ -260,56 +306,76 @@ export async function callGroqJson<T>(env: Env, opts: GroqChatOptions): Promise<
 
   let res = await attemptChat(primaryModel, true);
   let usedModel = primaryModel;
+  let permanentFailure = false;
 
   if (!res.ok) {
     const errText = await res.text().catch(() => '');
-    const isModelError =
-      res.status === 404 ||
-      /model_not_found|does not exist|decommissioned|not supported/i.test(errText);
+    const isJsonFormatError =
+      res.status === 400 && /response_format|json_validate_failed/i.test(errText);
 
-    if (isModelError) {
-      const available = await listAvailableGroqModels(env);
-      const candidates = pickBestModel(available, configuredModel, CHAT_MODEL_PRIORITY, false).filter(
-        (m) => m !== primaryModel
-      );
-      let succeeded = false;
-      let lastErr = errText;
-
-      for (const cand of candidates.slice(0, 5)) {
-        let retry = await attemptChat(cand, true);
-        if (!retry.ok && retry.status === 400) {
-          // Some models reject response_format: json_object — retry without it
-          retry = await attemptChat(cand, false);
-        }
-        if (retry.ok) {
-          res = retry;
-          usedModel = cand;
-          succeeded = true;
-          break;
-        }
-        lastErr = await retry.text().catch(() => lastErr);
+    if (isJsonFormatError) {
+      const retryNoJson = await attemptChat(primaryModel, false);
+      if (retryNoJson.ok) {
+        res = retryNoJson;
       }
+    }
 
-      if (!succeeded) {
-        throw new Error(
-          `Groq Chat API error (HTTP ${res.status}): ${lastErr.slice(0, 220)} | Available models on your Groq key: ${
-            available.slice(0, 12).join(', ') || 'none'
-          }`
+    if (!res.ok) {
+      const retryErrText = isJsonFormatError ? await res.text().catch(() => errText) : errText;
+      permanentFailure =
+        res.status === 404 ||
+        /model_not_found|does not exist|decommissioned|not supported/i.test(retryErrText);
+      const isFallbackWorthy =
+        permanentFailure ||
+        res.status === 429 ||
+        res.status === 413 ||
+        res.status >= 500 ||
+        /rate_limit|tokens per minute|too large/i.test(retryErrText);
+
+      if (isFallbackWorthy) {
+        const available = await listAvailableGroqModels(env);
+        const candidates = pickBestModel(available, configuredModel, CHAT_MODEL_PRIORITY, false).filter(
+          (m) => m !== primaryModel
         );
+        let succeeded = false;
+        let lastErr = retryErrText;
+
+        for (const cand of candidates.slice(0, 6)) {
+          let retry = await attemptChat(cand, true);
+          if (!retry.ok && retry.status === 400) {
+            retry = await attemptChat(cand, false);
+          }
+          if (retry.ok) {
+            res = retry;
+            usedModel = cand;
+            succeeded = true;
+            break;
+          }
+          lastErr = await retry.text().catch(() => lastErr);
+        }
+
+        if (!succeeded) {
+          // Ultimate safety net: fail over to Cloudflare Workers AI LLM so 429 never breaks UX
+          const cfFallback = await callWorkersAiFallbackJson<T>(env, opts);
+          if (cfFallback) {
+            return cfFallback;
+          }
+          throw new Error(
+            `Groq Chat API error (HTTP ${res.status}): ${lastErr.slice(0, 220)} | Tried models: ${
+              [primaryModel, ...candidates.slice(0, 6)].join(', ') || 'none'
+            }`
+          );
+        }
+      } else {
+        throw new Error(`Groq Chat API error (HTTP ${res.status}): ${retryErrText.slice(0, 260)}`);
       }
-    } else if (res.status === 400 && /response_format|json_validate_failed/i.test(errText)) {
-      const retry = await attemptChat(primaryModel, false);
-      if (!retry.ok) {
-        const retryErr = await retry.text().catch(() => '');
-        throw new Error(`Groq Chat API error (HTTP ${retry.status}): ${retryErr.slice(0, 260)}`);
-      }
-      res = retry;
-    } else {
-      throw new Error(`Groq Chat API error (HTTP ${res.status}): ${errText.slice(0, 260)}`);
     }
   }
 
-  cachedWorkingChatModel = usedModel;
+  // Only permanently switch cachedWorkingChatModel if primary had a permanent model error
+  if (permanentFailure || !cachedWorkingChatModel) {
+    cachedWorkingChatModel = usedModel;
+  }
 
   const data = (await res.json()) as {
     choices?: { message?: { content?: string } }[];
@@ -324,6 +390,11 @@ export async function callGroqJson<T>(env: Env, opts: GroqChatOptions): Promise<
   try {
     return JSON.parse(clean) as T;
   } catch {
+    // If Groq returned malformed JSON, try Workers AI fallback once before failing
+    const cfFallback = await callWorkersAiFallbackJson<T>(env, opts);
+    if (cfFallback) {
+      return cfFallback;
+    }
     throw new Error(`Groq (${usedModel}) returned non-JSON content: ${clean.slice(0, 180)}`);
   }
 }
