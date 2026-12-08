@@ -192,7 +192,7 @@ export function ScenariosPage() {
               <input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="搜尋情境關鍵字（如：開會、面試、改期、機場、過敏）..."
+                placeholder="搜尋情境關鍵字（如：租車、換匯、退稅、就醫、開會、機場）..."
                 className="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
               />
             </div>

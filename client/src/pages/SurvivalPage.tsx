@@ -90,7 +90,7 @@ export function SurvivalPage() {
                   <Download className="w-4 h-4" />
                   {downloadingSurvival
                     ? '下載急救語音中...'
-                    : `離線下載急救語音（${cachedSurvivalCount}/${survivalPaths.length}・0.8 MB）`}
+                    : `離線下載急救語音（${cachedSurvivalCount}/${survivalPaths.length}・1.1 MB）`}
                 </button>
               )}
 

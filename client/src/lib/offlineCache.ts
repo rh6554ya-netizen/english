@@ -23,14 +23,20 @@ export interface DownloadProgress {
 }
 
 export interface OfflinePackDefinition {
-  id: 'survival' | 'essential_scenarios' | 'business_pack' | 'quick_drill' | 'all';
+  id:
+    | 'survival'
+    | 'essential_scenarios'
+    | 'travel_advanced_pack'
+    | 'business_pack'
+    | 'quick_drill'
+    | 'all';
   title: string;
   subtitle: string;
   approxMb: string;
   urls: string[];
 }
 
-const SURVIVAL_AUDIO_PATHS: string[] = Array.from({ length: 11 }, (_, idx) => {
+const SURVIVAL_AUDIO_PATHS: string[] = Array.from({ length: 15 }, (_, idx) => {
   const n = idx + 1;
   return [`/audio/survival/surv-${n}_normal.mp3`, `/audio/survival/surv-${n}_slow.mp3`];
 }).flat();
@@ -88,6 +94,21 @@ export function getEssentialScenariosAudioPaths(): string[] {
   ]);
 }
 
+export function getTravelAdvancedPackAudioPaths(): string[] {
+  const travelAdvIds = ['scn-car-rental', 'scn-tickets', 'scn-currency', 'scn-clinic'];
+  const travelAdvGroupIds = new Set(
+    typedSeed.expression_groups
+      .filter((g) => g.scenario_id && travelAdvIds.includes(g.scenario_id))
+      .map((g) => g.id)
+  );
+  const travelAdvExprs = typedSeed.expressions.filter((e) => travelAdvGroupIds.has(e.group_id));
+  return dedupeAudioPaths([
+    ...SURVIVAL_AUDIO_PATHS,
+    ...travelAdvIds.flatMap((id) => getScenarioAudioPaths(id)),
+    ...travelAdvExprs.flatMap((e) => [e.audio_normal_url, e.audio_slow_url]),
+  ]);
+}
+
 export function getBusinessPackAudioPaths(): string[] {
   const businessIds = [
     'scn-meeting',
@@ -134,6 +155,7 @@ export function getAllAudioPaths(): string[] {
 export function getOfflinePacks(): OfflinePackDefinition[] {
   const survivalUrls = getSurvivalAudioPaths();
   const essentialUrls = getEssentialScenariosAudioPaths();
+  const travelAdvUrls = getTravelAdvancedPackAudioPaths();
   const businessUrls = getBusinessPackAudioPaths();
   const quickDrillUrls = getQuickDrillAudioPaths();
   const allUrls = getAllAudioPaths();
@@ -146,15 +168,22 @@ export function getOfflinePacks(): OfflinePackDefinition[] {
     {
       id: 'survival',
       title: '隨身急救卡語音包',
-      subtitle: '海關、過敏、護照遺失、就醫、報警與購物 11 句常速＋慢速語音（安裝後預設自動快取）',
-      approxMb: '0.8 MB',
+      subtitle: '海關、過敏、護照遺失、租車、刷卡退稅、就醫理賠與報警 15 句常速＋慢速語音（安裝後自動快取）',
+      approxMb: '1.1 MB',
       urls: survivalUrls,
     },
     {
+      id: 'travel_advanced_pack',
+      title: '🧳 出國旅遊進階自救包',
+      subtitle: '租車保險、景點購票、換匯退稅、海外診所理賠 4 大進階課＋16 題快問快答＋全部 15 句急救卡',
+      approxMb: '8.8 MB',
+      urls: travelAdvUrls,
+    },
+    {
       id: 'essential_scenarios',
-      title: '出國旅遊必備情境包',
-      subtitle: '急救卡＋機場入境、飯店入住、餐廳點餐、藥局就醫、購物與問路等高頻旅遊情境全部音檔',
-      approxMb: '7.5 MB',
+      title: '出國旅遊完整必備包',
+      subtitle: '急救卡＋機場、飯店、餐廳、問路、購物、藥局與進階自救 10 大必備旅遊情境全部音檔',
+      approxMb: '17.5 MB',
       urls: essentialUrls,
     },
     {
@@ -167,15 +196,15 @@ export function getOfflinePacks(): OfflinePackDefinition[] {
     {
       id: 'quick_drill',
       title: `3 秒直覺反應 ${totalQuickDrills} 題包`,
-      subtitle: `全部 ${totalQuickDrills} 組生活與職場高頻 Q&A 提問與美式標準回覆音檔，搭機或通勤離線刷題`,
-      approxMb: '5.9 MB',
+      subtitle: `全部 ${totalQuickDrills} 組生活、旅遊與職場高頻 Q&A 提問與美式標準回覆音檔，搭機或通勤離線刷題`,
+      approxMb: '7.3 MB',
       urls: quickDrillUrls,
     },
     {
       id: 'all',
       title: '完整離線教材包（全站）',
       subtitle: `一次下載全站 ${totalScenarios} 大情境、${totalQuickDrills} 組問答、單字、萬用句型、美式升級表達與急救卡`,
-      approxMb: '24.4 MB',
+      approxMb: '32.5 MB',
       urls: allUrls,
     },
   ];

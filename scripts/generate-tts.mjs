@@ -26,6 +26,10 @@ const SURVIVAL_EXTRA = [
   { id: 'surv-9', text: 'Can I try this on? Where is the fitting room?' },
   { id: 'surv-10', text: 'How much is this, and is there any discount?' },
   { id: 'surv-11', text: "Do you take credit cards, and can I return or exchange this if it doesn't fit?" },
+  { id: 'surv-12', text: "I'll stick with the car I booked. Please note these existing scratches on the inspection sheet." },
+  { id: 'surv-13', text: 'Please charge me in the local currency, and could I get a VAT tax refund form?' },
+  { id: 'surv-14', text: "I don't have local health insurance, so I'll pay out of pocket. I am allergic to penicillin and aspirin." },
+  { id: 'surv-15', text: "Could I please get an itemized receipt and a doctor's note for my travel insurance claim?" },
 ];
 
 function ensureDir(filePath) {

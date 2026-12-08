@@ -296,6 +296,42 @@
       "name_en": "Interviews & Career",
       "icon": "🎯",
       "sort_order": 54
+    },
+    {
+      "id": "cat-travel-car",
+      "parent_id": "cat-travel",
+      "slug": "travel-car-rental",
+      "name_zh": "租車取車與保險",
+      "name_en": "Car Rental & Insurance",
+      "icon": "🚗",
+      "sort_order": 15
+    },
+    {
+      "id": "cat-travel-tickets",
+      "parent_id": "cat-travel",
+      "slug": "travel-tickets",
+      "name_zh": "觀光購票與導覽",
+      "name_en": "Sightseeing & Tickets",
+      "icon": "🎟️",
+      "sort_order": 16
+    },
+    {
+      "id": "cat-travel-money",
+      "parent_id": "cat-travel",
+      "slug": "travel-currency",
+      "name_zh": "換匯、刷卡與退稅",
+      "name_en": "Currency Exchange & Tax Refund",
+      "icon": "💱",
+      "sort_order": 17
+    },
+    {
+      "id": "cat-travel-clinic",
+      "parent_id": "cat-travel",
+      "slug": "travel-clinic",
+      "name_zh": "診所就醫與旅遊險",
+      "name_en": "Clinic Visit & Travel Insurance",
+      "icon": "🏥",
+      "sort_order": 18
     }
   ],
   "scenarios": [
@@ -538,6 +574,70 @@
       "is_published": true,
       "sort_order": 15,
       "created_at": "2026-11-25T11:00:00.000Z"
+    },
+    {
+      "id": "scn-car-rental",
+      "category_id": "cat-travel-car",
+      "slug": "car-rental-pickup-insurance",
+      "title_zh": "機場租車取車、保險加購與車況檢查",
+      "title_en": "Car Rental Pickup, Insurance & Vehicle Inspection",
+      "difficulty_level": "beginner",
+      "travel_mode": "solo_travel",
+      "story_background": "自駕遊抵達機場租車櫃檯！學會報預約資料、聽懂碰撞險（CDW）與自負額（deductible）、禮貌婉拒不必要的車型升級推銷，並確認滿油取還規則與記錄原有車身刮痕。",
+      "cover_image_url": null,
+      "estimated_minutes": 9,
+      "is_survival_essential": true,
+      "is_published": true,
+      "sort_order": 16,
+      "created_at": "2026-12-08T05:00:00.000Z"
+    },
+    {
+      "id": "scn-tickets",
+      "category_id": "cat-travel-tickets",
+      "slug": "sightseeing-tickets-audio-guide",
+      "title_zh": "景點購票、快速通關與語音導覽租借",
+      "title_en": "Sightseeing Tickets, Fast-Track & Audio Guide",
+      "difficulty_level": "beginner",
+      "travel_mode": "general",
+      "story_background": "來到熱門歐美博物館與觀景台售票口！練習購買成人與學生優惠票、詢問快速通關與最後入場時間、租借中文語音導覽，並確認館內拍照與寄物規定。",
+      "cover_image_url": null,
+      "estimated_minutes": 8,
+      "is_survival_essential": true,
+      "is_published": true,
+      "sort_order": 17,
+      "created_at": "2026-12-08T05:00:00.000Z"
+    },
+    {
+      "id": "scn-currency",
+      "category_id": "cat-travel-money",
+      "slug": "currency-exchange-tax-refund",
+      "title_zh": "外幣兌換、匯率手續費與機場退稅",
+      "title_en": "Currency Exchange, Fees & VAT Tax Refund",
+      "difficulty_level": "beginner",
+      "travel_mode": "solo_travel",
+      "story_background": "出國換錢、刷卡和退稅最容易踩匯差雷！學會問清匯率與手續費（commission）、要求換小額面鈔、刷卡堅定選擇當地貨幣（local currency）避開 DCC，以及向店員索取退稅單。",
+      "cover_image_url": null,
+      "estimated_minutes": 9,
+      "is_survival_essential": true,
+      "is_published": true,
+      "sort_order": 18,
+      "created_at": "2026-12-08T05:00:00.000Z"
+    },
+    {
+      "id": "scn-clinic",
+      "category_id": "cat-travel-clinic",
+      "slug": "urgent-care-clinic-insurance",
+      "title_zh": "海外診所掛號、症狀詳述與保險理賠單據",
+      "title_en": "Urgent Care Clinic, Symptoms & Insurance Receipt",
+      "difficulty_level": "intermediate",
+      "travel_mode": "solo_travel",
+      "story_background": "旅途中突然發燒腹痛，走進美國社區急診診所（Urgent Care）！學會說明無當地健保但有旅平險、精準向醫師描述症狀天數與藥物過敏史，並在結帳時索取診斷證明與明細收據以便回國申請理賠。",
+      "cover_image_url": null,
+      "estimated_minutes": 10,
+      "is_survival_essential": true,
+      "is_published": true,
+      "sort_order": 19,
+      "created_at": "2026-12-08T05:00:00.000Z"
     }
   ],
   "dialogues": [
@@ -732,6 +832,58 @@
       "title_zh": "外商面試實戰：自我介紹、轉職契機與核心優勢",
       "title_en": "Behavioral Interview: Background, Career Move & Reliability",
       "context_note": "避開死板背稿，用自然流暢的美式職場語氣展現務實自信（not the best, but solid）與跨團隊協作價值。",
+      "illustration_url": null,
+      "full_audio_url": null,
+      "sort_order": 1
+    },
+    {
+      "id": "dlg-car-1",
+      "scenario_id": "scn-car-rental",
+      "source_id": "src-prepedu-travel",
+      "source_ref": "出國旅遊進階自救包・自駕租車篇",
+      "dialogue_type": "roleplay_script",
+      "title_zh": "機場租車櫃檯：保險確認、婉拒升級與車況註記",
+      "title_en": "Rental Counter: Insurance, Upgrades & Pre-existing Scratches",
+      "context_note": "租車櫃檯常會語速很快地推銷升級車型或額外保險，先穩住節奏說清楚需求，並在開出停車場前務必請專員標註既有刮痕。",
+      "illustration_url": null,
+      "full_audio_url": null,
+      "sort_order": 1
+    },
+    {
+      "id": "dlg-tkt-1",
+      "scenario_id": "scn-tickets",
+      "source_id": "src-tutorabc-travel",
+      "source_ref": "出國旅遊進階自救包・觀光購票篇",
+      "dialogue_type": "roleplay_script",
+      "title_zh": "博物館售票口：購票、快速通關與中文語音導覽",
+      "title_en": "Museum Box Office: Tickets, Skip-the-Line & Audio Guides",
+      "context_note": "重點練習詢問套票折扣、最後入場時間、中文導覽機，以及館內是否禁止閃光燈與寄放背包規定。",
+      "illustration_url": null,
+      "full_audio_url": null,
+      "sort_order": 1
+    },
+    {
+      "id": "dlg-cur-1",
+      "scenario_id": "scn-currency",
+      "source_id": "src-prepedu-travel",
+      "source_ref": "出國旅遊進階自救包・換匯退稅篇",
+      "dialogue_type": "roleplay_script",
+      "title_zh": "換匯櫃檯與退稅結帳：匯率、小鈔與當地貨幣刷卡",
+      "title_en": "Money Exchange & Tax-Free Checkout Counter",
+      "context_note": "涵蓋出國最常見的金錢情境：先問實際拿回金額與手續費，要求搭配小額面鈔，以及刷卡避開高匯差 DCC 與辦理退稅。",
+      "illustration_url": null,
+      "full_audio_url": null,
+      "sort_order": 1
+    },
+    {
+      "id": "dlg-cln-1",
+      "scenario_id": "scn-clinic",
+      "source_id": "src-prepedu-travel",
+      "source_ref": "出國旅遊進階自救包・海外就醫理賠篇",
+      "dialogue_type": "roleplay_script",
+      "title_zh": "美國 Urgent Care 診所：描述症狀、過敏史與索取理賠單據",
+      "title_en": "Urgent Care Visit: Symptoms, Allergies & Insurance Claim Docs",
+      "context_note": "海外看診最怕漏拿單據！除了清楚說出症狀持續天數與過敏藥名，離場前一定要補問 itemized receipt 與 doctor's note。",
       "illustration_url": null,
       "full_audio_url": null,
       "sort_order": 1
@@ -2658,6 +2810,550 @@
       "timestamp_start_sec": null,
       "timestamp_end_sec": null,
       "default_loop_count": 3
+    },
+    {
+      "id": "turn-car-1",
+      "dialogue_id": "dlg-car-1",
+      "turn_order": 1,
+      "speaker_role": "Rental Agent",
+      "speaker_side": "left",
+      "is_learner_role": false,
+      "text_en": "Welcome to Horizon Car Rental! May I see your confirmation number, driver's license, and credit card?",
+      "text_en_alt_locale": null,
+      "text_zh": "歡迎來到 Horizon 租車！可以看一下您的預約編號、駕照和信用卡嗎？",
+      "audio_normal_url": "/audio/turns/turn-car-1_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-car-1_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-car-1_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-car-2",
+      "dialogue_id": "dlg-car-1",
+      "turn_order": 2,
+      "speaker_role": "Traveler",
+      "speaker_side": "right",
+      "is_learner_role": true,
+      "text_en": "Here you go. I also brought my international driving permit. Does my booking already include collision damage waiver?",
+      "text_en_alt_locale": null,
+      "text_zh": "給您。我也帶了國際駕照。請問我的訂單已經包含車體碰撞免責險了嗎？",
+      "audio_normal_url": "/audio/turns/turn-car-2_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-car-2_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-car-2_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-car-3",
+      "dialogue_id": "dlg-car-1",
+      "turn_order": 3,
+      "speaker_role": "Rental Agent",
+      "speaker_side": "left",
+      "is_learner_role": false,
+      "text_en": "You have basic coverage with a five-hundred-dollar deductible. Would you like to upgrade to an SUV or add zero-deductible protection?",
+      "text_en_alt_locale": null,
+      "text_zh": "您目前是含五百美元自負額的基本保障。想升級休旅車，或加購零自負額全險嗎？",
+      "audio_normal_url": "/audio/turns/turn-car-3_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-car-3_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-car-3_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-car-4",
+      "dialogue_id": "dlg-car-1",
+      "turn_order": 4,
+      "speaker_role": "Traveler",
+      "speaker_side": "right",
+      "is_learner_role": true,
+      "text_en": "I'll stick with the compact car I booked, thanks. But I'd like to add the zero-deductible coverage just to be on the safe side.",
+      "text_en_alt_locale": null,
+      "text_zh": "車型維持我原本訂的小型車就好，謝謝。但為了保險起見，我想加購零自負額方案。",
+      "audio_normal_url": "/audio/turns/turn-car-4_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-car-4_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-car-4_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-car-5",
+      "dialogue_id": "dlg-car-1",
+      "turn_order": 5,
+      "speaker_role": "Rental Agent",
+      "speaker_side": "left",
+      "is_learner_role": false,
+      "text_en": "No problem at all. Our fuel policy is full-to-full, and there is an electronic toll pass mounted on the windshield if you use toll roads.",
+      "text_en_alt_locale": null,
+      "text_zh": "完全沒問題。我們的油資規定是滿油取還，而且擋風玻璃上有電子過路費感應器，若走收費道路就能直接感應。",
+      "audio_normal_url": "/audio/turns/turn-car-5_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-car-5_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-car-5_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-car-6",
+      "dialogue_id": "dlg-car-1",
+      "turn_order": 6,
+      "speaker_role": "Traveler",
+      "speaker_side": "right",
+      "is_learner_role": true,
+      "text_en": "Got it. Does the toll pass charge a daily fee even on days I do not use toll roads?",
+      "text_en_alt_locale": null,
+      "text_zh": "了解。請問就算當天沒走收費道路，電子過路費感應器也會收每日租借費嗎？",
+      "audio_normal_url": "/audio/turns/turn-car-6_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-car-6_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-car-6_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-car-7",
+      "dialogue_id": "dlg-car-1",
+      "turn_order": 7,
+      "speaker_role": "Rental Agent",
+      "speaker_side": "left",
+      "is_learner_role": false,
+      "text_en": "Only on the days it gets triggered. Your car is parked in stall B14—please look it over before driving out.",
+      "text_en_alt_locale": null,
+      "text_zh": "只有實際感應扣款的那幾天才會收費。您的車停在 B14 車格——開出場前請先檢查一下車況。",
+      "audio_normal_url": "/audio/turns/turn-car-7_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-car-7_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-car-7_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-car-8",
+      "dialogue_id": "dlg-car-1",
+      "turn_order": 8,
+      "speaker_role": "Traveler",
+      "speaker_side": "right",
+      "is_learner_role": true,
+      "text_en": "Will do! If I spot any existing scratches or dents, can the lot attendant mark them on the inspection sheet?",
+      "text_en_alt_locale": null,
+      "text_zh": "沒問題！如果我發現原本就有刮痕或凹痕，可以請停車場人員標記在車況檢查單上嗎？",
+      "audio_normal_url": "/audio/turns/turn-car-8_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-car-8_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-car-8_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-tkt-1",
+      "dialogue_id": "dlg-tkt-1",
+      "turn_order": 1,
+      "speaker_role": "Ticket Staff",
+      "speaker_side": "left",
+      "is_learner_role": false,
+      "text_en": "Hi there! Welcome to the Metropolitan Art Museum. How many tickets can I get for you today?",
+      "text_en_alt_locale": null,
+      "text_zh": "您好！歡迎來到大都會美術館。今天請問需要幾張門票？",
+      "audio_normal_url": "/audio/turns/turn-tkt-1_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-tkt-1_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-tkt-1_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-tkt-2",
+      "dialogue_id": "dlg-tkt-1",
+      "turn_order": 2,
+      "speaker_role": "Traveler",
+      "speaker_side": "right",
+      "is_learner_role": true,
+      "text_en": "Two adult tickets and one student ticket, please. Does this pass also cover the special rooftop exhibition?",
+      "text_en_alt_locale": null,
+      "text_zh": "請給我兩張成人票和一張學生票。這張票也有包含頂樓的特展嗎？",
+      "audio_normal_url": "/audio/turns/turn-tkt-2_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-tkt-2_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-tkt-2_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-tkt-3",
+      "dialogue_id": "dlg-tkt-1",
+      "turn_order": 3,
+      "speaker_role": "Ticket Staff",
+      "speaker_side": "left",
+      "is_learner_role": false,
+      "text_en": "Yes, it includes everything, though the rooftop has a forty-minute wait unless you grab a skip-the-line upgrade for eight dollars.",
+      "text_en_alt_locale": null,
+      "text_zh": "是的，全館都包含在內，不過頂樓目前要排四十分鐘，除非加價八美元升級快速通關。",
+      "audio_normal_url": "/audio/turns/turn-tkt-3_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-tkt-3_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-tkt-3_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-tkt-4",
+      "dialogue_id": "dlg-tkt-1",
+      "turn_order": 4,
+      "speaker_role": "Traveler",
+      "speaker_side": "right",
+      "is_learner_role": true,
+      "text_en": "Let's go with the regular tickets—we have plenty of time. By the way, what time is last admission for the rooftop?",
+      "text_en_alt_locale": null,
+      "text_zh": "那我們買一般票就好，我們時間還很充裕。順便問一下，頂樓最後入場時間是幾點？",
+      "audio_normal_url": "/audio/turns/turn-tkt-4_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-tkt-4_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-tkt-4_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-tkt-5",
+      "dialogue_id": "dlg-tkt-1",
+      "turn_order": 5,
+      "speaker_role": "Ticket Staff",
+      "speaker_side": "left",
+      "is_learner_role": false,
+      "text_en": "Last admission is at five-thirty, and the museum closes at six. Would you also like to rent an audio guide?",
+      "text_en_alt_locale": null,
+      "text_zh": "最後入場是五點半，美術館六點閉館。請問您也需要租借語音導覽機嗎？",
+      "audio_normal_url": "/audio/turns/turn-tkt-5_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-tkt-5_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-tkt-5_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-tkt-6",
+      "dialogue_id": "dlg-tkt-1",
+      "turn_order": 6,
+      "speaker_role": "Traveler",
+      "speaker_side": "right",
+      "is_learner_role": true,
+      "text_en": "Yes, please—do you have it in Mandarin Chinese? Also, is photography allowed inside the galleries?",
+      "text_en_alt_locale": null,
+      "text_zh": "好的，請問有中文語音嗎？另外，展廳裡面可以拍照嗎？",
+      "audio_normal_url": "/audio/turns/turn-tkt-6_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-tkt-6_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-tkt-6_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-tkt-7",
+      "dialogue_id": "dlg-tkt-1",
+      "turn_order": 7,
+      "speaker_role": "Ticket Staff",
+      "speaker_side": "left",
+      "is_learner_role": false,
+      "text_en": "We sure do! Photos are fine for personal use, just no flash photography or tripods. Large backpacks need to go in a locker.",
+      "text_en_alt_locale": null,
+      "text_zh": "當然有！個人紀念拍照沒問題，只是不能開閃光燈或使用腳架。大型後背包則需要放進置物櫃。",
+      "audio_normal_url": "/audio/turns/turn-tkt-7_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-tkt-7_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-tkt-7_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-tkt-8",
+      "dialogue_id": "dlg-tkt-1",
+      "turn_order": 8,
+      "speaker_role": "Traveler",
+      "speaker_side": "right",
+      "is_learner_role": true,
+      "text_en": "Thanks for the heads-up. Where can I find the lockers and the Mandarin audio guide desk?",
+      "text_en_alt_locale": null,
+      "text_zh": "謝謝提醒。請問置物櫃和中文語音導覽租借處在哪裡？",
+      "audio_normal_url": "/audio/turns/turn-tkt-8_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-tkt-8_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-tkt-8_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-cur-1",
+      "dialogue_id": "dlg-cur-1",
+      "turn_order": 1,
+      "speaker_role": "Exchange Teller",
+      "speaker_side": "left",
+      "is_learner_role": false,
+      "text_en": "Hello! How can I help you today? Are you looking to exchange cash into euros or US dollars?",
+      "text_en_alt_locale": null,
+      "text_zh": "您好！今天需要什麼服務？您想把現金換成歐元還是美元呢？",
+      "audio_normal_url": "/audio/turns/turn-cur-1_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-cur-1_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-cur-1_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-cur-2",
+      "dialogue_id": "dlg-cur-1",
+      "turn_order": 2,
+      "speaker_role": "Traveler",
+      "speaker_side": "right",
+      "is_learner_role": true,
+      "text_en": "I'd like to change three hundred US dollars into euros. What's today's exchange rate, and do you charge a commission?",
+      "text_en_alt_locale": null,
+      "text_zh": "我想把三百美元換成歐元。請問今天的匯率是多少？有收手續費嗎？",
+      "audio_normal_url": "/audio/turns/turn-cur-2_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-cur-2_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-cur-2_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-cur-3",
+      "dialogue_id": "dlg-cur-1",
+      "turn_order": 3,
+      "speaker_role": "Exchange Teller",
+      "speaker_side": "left",
+      "is_learner_role": false,
+      "text_en": "There's zero commission, and after the rate you'll receive two hundred and sixty-eight euros in total. Does that work for you?",
+      "text_en_alt_locale": null,
+      "text_zh": "免收手續費，依今日匯率換算您總共會實拿兩百六十八歐元。這樣可以嗎？",
+      "audio_normal_url": "/audio/turns/turn-cur-3_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-cur-3_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-cur-3_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-cur-4",
+      "dialogue_id": "dlg-cur-1",
+      "turn_order": 4,
+      "speaker_role": "Traveler",
+      "speaker_side": "right",
+      "is_learner_role": true,
+      "text_en": "Sounds fair. Could you give me a mix of small bills, like tens and twenties, instead of large notes?",
+      "text_en_alt_locale": null,
+      "text_zh": "聽起來合理。可以給我一些小額面鈔嗎，像是十元和二十元，不要全都是大鈔？",
+      "audio_normal_url": "/audio/turns/turn-cur-4_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-cur-4_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-cur-4_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-cur-5",
+      "dialogue_id": "dlg-cur-1",
+      "turn_order": 5,
+      "speaker_role": "Store Cashier",
+      "speaker_side": "left",
+      "is_learner_role": false,
+      "text_en": "Later at a boutique: Your card machine gives you a choice—would you like to pay in euros or your home currency?",
+      "text_en_alt_locale": null,
+      "text_zh": "稍後在精品店結帳：刷卡機有兩個選項——請問您要用歐元結帳，還是換算成您本國貨幣？",
+      "audio_normal_url": "/audio/turns/turn-cur-5_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-cur-5_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-cur-5_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-cur-6",
+      "dialogue_id": "dlg-cur-1",
+      "turn_order": 6,
+      "speaker_role": "Traveler",
+      "speaker_side": "right",
+      "is_learner_role": true,
+      "text_en": "Please charge me in the local currency, euros. Also, does this purchase qualify for a VAT tax refund?",
+      "text_en_alt_locale": null,
+      "text_zh": "請用當地貨幣歐元幫我刷卡。另外，請問這筆消費符合退稅資格嗎？",
+      "audio_normal_url": "/audio/turns/turn-cur-6_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-cur-6_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-cur-6_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-cur-7",
+      "dialogue_id": "dlg-cur-1",
+      "turn_order": 7,
+      "speaker_role": "Store Cashier",
+      "speaker_side": "left",
+      "is_learner_role": false,
+      "text_en": "Yes! Since you spent over a hundred euros, just show me your passport and I will fill out the tax-free form right now.",
+      "text_en_alt_locale": null,
+      "text_zh": "符合喔！因為您消費滿一百歐元，只要出示護照，我現在就能立刻幫您開退稅單。",
+      "audio_normal_url": "/audio/turns/turn-cur-7_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-cur-7_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-cur-7_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-cur-8",
+      "dialogue_id": "dlg-cur-1",
+      "turn_order": 8,
+      "speaker_role": "Traveler",
+      "speaker_side": "right",
+      "is_learner_role": true,
+      "text_en": "Awesome, thank you! Should I get the customs stamp at the airport before checking my luggage?",
+      "text_en_alt_locale": null,
+      "text_zh": "太棒了，謝謝您！請問我應該在機場託運行李前先去蓋海關章嗎？",
+      "audio_normal_url": "/audio/turns/turn-cur-8_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-cur-8_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-cur-8_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-cln-1",
+      "dialogue_id": "dlg-cln-1",
+      "turn_order": 1,
+      "speaker_role": "Clinic Receptionist",
+      "speaker_side": "left",
+      "is_learner_role": false,
+      "text_en": "Good afternoon, welcome to City Urgent Care. Do you have an appointment, and may I see your health insurance card?",
+      "text_en_alt_locale": null,
+      "text_zh": "午安，歡迎來到城市急診診所。請問您有預約嗎？可以看一下您的健保卡嗎？",
+      "audio_normal_url": "/audio/turns/turn-cln-1_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-cln-1_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-cln-1_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-cln-2",
+      "dialogue_id": "dlg-cln-1",
+      "turn_order": 2,
+      "speaker_role": "Traveler",
+      "speaker_side": "right",
+      "is_learner_role": true,
+      "text_en": "I'm a walk-in visitor from Taiwan. I don't have US health insurance, so I'll pay out of pocket and claim it through my travel insurance.",
+      "text_en_alt_locale": null,
+      "text_zh": "我是從台灣來的旅客，沒有先預約。我沒有美國健保，會先自費付款，回國再申請旅平險理賠。",
+      "audio_normal_url": "/audio/turns/turn-cln-2_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-cln-2_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-cln-2_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-cln-3",
+      "dialogue_id": "dlg-cln-1",
+      "turn_order": 3,
+      "speaker_role": "Doctor",
+      "speaker_side": "left",
+      "is_learner_role": false,
+      "text_en": "Hi, I'm Dr. Patel. What brings you in today, and how long have these symptoms been going on?",
+      "text_en_alt_locale": null,
+      "text_zh": "你好，我是 Patel 醫師。今天哪裡不舒服呢？這些症狀持續多久了？",
+      "audio_normal_url": "/audio/turns/turn-cln-3_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-cln-3_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-cln-3_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-cln-4",
+      "dialogue_id": "dlg-cln-1",
+      "turn_order": 4,
+      "speaker_role": "Traveler",
+      "speaker_side": "right",
+      "is_learner_role": true,
+      "text_en": "I've had a mild fever and sharp stomach cramps since last night, and I couldn't keep any food down this morning.",
+      "text_en_alt_locale": null,
+      "text_zh": "我從昨晚開始輕微發燒而且肚子陣陣絞痛，今天早上吃什麼都吐出來。",
+      "audio_normal_url": "/audio/turns/turn-cln-4_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-cln-4_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-cln-4_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-cln-5",
+      "dialogue_id": "dlg-cln-1",
+      "turn_order": 5,
+      "speaker_role": "Doctor",
+      "speaker_side": "left",
+      "is_learner_role": false,
+      "text_en": "It sounds like a classic stomach bug. Before I write a prescription, do you have any drug allergies or take daily medication?",
+      "text_en_alt_locale": null,
+      "text_zh": "聽起來是典型的腸胃炎。在我開立處方前，請問您有對任何藥物過敏，或平時有在吃固定藥物嗎？",
+      "audio_normal_url": "/audio/turns/turn-cln-5_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-cln-5_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-cln-5_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-cln-6",
+      "dialogue_id": "dlg-cln-1",
+      "turn_order": 6,
+      "speaker_role": "Traveler",
+      "speaker_side": "right",
+      "is_learner_role": true,
+      "text_en": "Yes, I'm allergic to penicillin and aspirin. I haven't taken any medicine yet today.",
+      "text_en_alt_locale": null,
+      "text_zh": "有，我對盤尼西林和阿斯匹靈過敏。我今天還沒吃任何藥。",
+      "audio_normal_url": "/audio/turns/turn-cln-6_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-cln-6_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-cln-6_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-cln-7",
+      "dialogue_id": "dlg-cln-1",
+      "turn_order": 7,
+      "speaker_role": "Doctor",
+      "speaker_side": "left",
+      "is_learner_role": false,
+      "text_en": "Good thing you told me! I'll send a safe anti-nausea prescription to the pharmacy next door. Rest up and stay hydrated.",
+      "text_en_alt_locale": null,
+      "text_zh": "還好您有先說！我會開安全的止吐處方送到隔壁藥局。記得多休息並補充水分。",
+      "audio_normal_url": "/audio/turns/turn-cln-7_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-cln-7_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-cln-7_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-cln-8",
+      "dialogue_id": "dlg-cln-1",
+      "turn_order": 8,
+      "speaker_role": "Traveler",
+      "speaker_side": "right",
+      "is_learner_role": true,
+      "text_en": "Thank you so much, Doctor. Could I also get an itemized receipt and a doctor's note for my travel insurance claim?",
+      "text_en_alt_locale": null,
+      "text_zh": "非常謝謝您，醫師。請問我也能拿一份明細收據和英文診斷證明，方便申請旅平險理賠嗎？",
+      "audio_normal_url": "/audio/turns/turn-cln-8_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-cln-8_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-cln-8_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
     }
   ],
   "vocabulary": [
@@ -3725,6 +4421,306 @@
       "example_zh": "在我們結束會議前，先確認一下後續步驟。",
       "difficulty_level": "beginner",
       "audio_url": "/audio/vocab/voc-wrap-up.mp3"
+    },
+    {
+      "id": "voc-collision-waiver",
+      "word_en": "collision damage waiver",
+      "base_form": "collision damage waiver",
+      "ipa_us": "/kəˈlɪʒən ˈdæmɪdʒ ˈweɪvər/",
+      "ipa_uk": "/kəˈlɪʒən ˈdæmɪdʒ ˈweɪvə/",
+      "part_of_speech": "n.",
+      "meaning_zh": "車體碰撞免責險（簡稱 CDW）",
+      "locale_variant": "BOTH",
+      "equivalent_word": "CDW / LDW",
+      "example_en": "Does my rental rate already include collision damage waiver?",
+      "example_zh": "我的租車費用已經包含車體碰撞免責險了嗎？",
+      "difficulty_level": "beginner",
+      "audio_url": "/audio/vocab/voc-collision-waiver.mp3"
+    },
+    {
+      "id": "voc-deductible",
+      "word_en": "deductible",
+      "base_form": "deductible",
+      "ipa_us": "/dɪˈdʌktəbəl/",
+      "ipa_uk": "/dɪˈdʌktəbəl/",
+      "part_of_speech": "n.",
+      "meaning_zh": "自負額（英式常用 excess）",
+      "locale_variant": "US",
+      "equivalent_word": "excess (UK)",
+      "example_en": "I'd prefer zero-deductible coverage so I don't have to worry.",
+      "example_zh": "我比較偏好零自負額的保障方案，這樣就不用提心吊膽。",
+      "difficulty_level": "beginner",
+      "audio_url": "/audio/vocab/voc-deductible.mp3"
+    },
+    {
+      "id": "voc-full-to-full",
+      "word_en": "full-to-full",
+      "base_form": "full-to-full",
+      "ipa_us": "/fʊl tuː fʊl/",
+      "ipa_uk": "/fʊl tuː fʊl/",
+      "part_of_speech": "adj.",
+      "meaning_zh": "滿油取車、滿油還車",
+      "locale_variant": "BOTH",
+      "equivalent_word": "return with a full tank",
+      "example_en": "Our fuel policy is full-to-full, so remember to fill up near the airport.",
+      "example_zh": "我們的油資政策是滿油取還，記得在機場附近加滿油再還車。",
+      "difficulty_level": "beginner",
+      "audio_url": "/audio/vocab/voc-full-to-full.mp3"
+    },
+    {
+      "id": "voc-toll-pass",
+      "word_en": "toll pass",
+      "base_form": "toll pass",
+      "ipa_us": "/toʊl pæs/",
+      "ipa_uk": "/təʊl pɑːs/",
+      "part_of_speech": "n.",
+      "meaning_zh": "高速公路電子過路費感應器",
+      "locale_variant": "US",
+      "equivalent_word": "electronic toll transponder",
+      "example_en": "Is the toll pass billed only on days we use toll roads?",
+      "example_zh": "電子過路費感應器是只有走收費道路那幾天才收費嗎？",
+      "difficulty_level": "beginner",
+      "audio_url": "/audio/vocab/voc-toll-pass.mp3"
+    },
+    {
+      "id": "voc-scratch-dent",
+      "word_en": "scratches or dents",
+      "base_form": "scratch / dent",
+      "ipa_us": "/ˈskrætʃɪz ɔːr dɛnts/",
+      "ipa_uk": "/ˈskrætʃɪz ɔː dents/",
+      "part_of_speech": "n.",
+      "meaning_zh": "車身刮痕或凹痕",
+      "locale_variant": "BOTH",
+      "equivalent_word": "pre-existing damage",
+      "example_en": "Please mark these existing scratches or dents on the inspection form.",
+      "example_zh": "請把這些原本就有的刮痕或凹痕標記在檢查單上。",
+      "difficulty_level": "beginner",
+      "audio_url": "/audio/vocab/voc-scratch-dent.mp3"
+    },
+    {
+      "id": "voc-skip-the-line",
+      "word_en": "skip-the-line",
+      "base_form": "skip-the-line",
+      "ipa_us": "/skɪp ðə laɪn/",
+      "ipa_uk": "/skɪp ðə laɪn/",
+      "part_of_speech": "adj.",
+      "meaning_zh": "快速通關、免排隊的",
+      "locale_variant": "US",
+      "equivalent_word": "fast-track / priority entry",
+      "example_en": "Is the skip-the-line ticket worth it on a weekday morning?",
+      "example_zh": "平日早上有需要買快速通關票嗎？",
+      "difficulty_level": "beginner",
+      "audio_url": "/audio/vocab/voc-skip-the-line.mp3"
+    },
+    {
+      "id": "voc-last-admission",
+      "word_en": "last admission",
+      "base_form": "last admission",
+      "ipa_us": "/læst ædˈmɪʃən/",
+      "ipa_uk": "/lɑːst ədˈmɪʃən/",
+      "part_of_speech": "n.",
+      "meaning_zh": "最後入場時間",
+      "locale_variant": "BOTH",
+      "equivalent_word": "last entry",
+      "example_en": "What time is last admission for the observation deck?",
+      "example_zh": "觀景台的最後入場時間是幾點？",
+      "difficulty_level": "beginner",
+      "audio_url": "/audio/vocab/voc-last-admission.mp3"
+    },
+    {
+      "id": "voc-audio-guide",
+      "word_en": "audio guide",
+      "base_form": "audio guide",
+      "ipa_us": "/ˈɔːdioʊ ɡaɪd/",
+      "ipa_uk": "/ˈɔːdiəʊ ɡaɪd/",
+      "part_of_speech": "n.",
+      "meaning_zh": "語音導覽機",
+      "locale_variant": "BOTH",
+      "equivalent_word": "headset tour",
+      "example_en": "Do you have an audio guide available in Mandarin Chinese?",
+      "example_zh": "請問你們有提供中文版的語音導覽機嗎？",
+      "difficulty_level": "beginner",
+      "audio_url": "/audio/vocab/voc-audio-guide.mp3"
+    },
+    {
+      "id": "voc-flash-photography",
+      "word_en": "flash photography",
+      "base_form": "flash photography",
+      "ipa_us": "/flæʃ fəˈtɑːɡrəfi/",
+      "ipa_uk": "/flæʃ fəˈtɒɡrəfi/",
+      "part_of_speech": "n.",
+      "meaning_zh": "閃光燈攝影",
+      "locale_variant": "BOTH",
+      "equivalent_word": "using camera flash",
+      "example_en": "Photos are welcome, just no flash photography near the paintings.",
+      "example_zh": "歡迎拍照，只是在畫作附近禁止使用閃光燈。",
+      "difficulty_level": "beginner",
+      "audio_url": "/audio/vocab/voc-flash-photography.mp3"
+    },
+    {
+      "id": "voc-locker",
+      "word_en": "locker",
+      "base_form": "locker",
+      "ipa_us": "/ˈlɑːkər/",
+      "ipa_uk": "/ˈlɒkə/",
+      "part_of_speech": "n.",
+      "meaning_zh": "寄物櫃、置物櫃",
+      "locale_variant": "BOTH",
+      "equivalent_word": "cloakroom / bag check",
+      "example_en": "Are the lockers free, or do I need a coin deposit?",
+      "example_zh": "置物櫃是免費的，還是需要投硬幣當押金？",
+      "difficulty_level": "beginner",
+      "audio_url": "/audio/vocab/voc-locker.mp3"
+    },
+    {
+      "id": "voc-exchange-rate",
+      "word_en": "exchange rate",
+      "base_form": "exchange rate",
+      "ipa_us": "/ɪksˈtʃeɪndʒ reɪt/",
+      "ipa_uk": "/ɪksˈtʃeɪndʒ reɪt/",
+      "part_of_speech": "n.",
+      "meaning_zh": "匯率",
+      "locale_variant": "BOTH",
+      "equivalent_word": "conversion rate",
+      "example_en": "What's today's exchange rate from US dollars to euros?",
+      "example_zh": "請問今天美元換歐元的匯率是多少？",
+      "difficulty_level": "beginner",
+      "audio_url": "/audio/vocab/voc-exchange-rate.mp3"
+    },
+    {
+      "id": "voc-commission",
+      "word_en": "commission",
+      "base_form": "commission",
+      "ipa_us": "/kəˈmɪʃən/",
+      "ipa_uk": "/kəˈmɪʃən/",
+      "part_of_speech": "n.",
+      "meaning_zh": "換匯手續費、佣金",
+      "locale_variant": "BOTH",
+      "equivalent_word": "service fee",
+      "example_en": "Do you charge any commission or handling fee on cash exchange?",
+      "example_zh": "現金換匯會收取手續費或處理費嗎？",
+      "difficulty_level": "beginner",
+      "audio_url": "/audio/vocab/voc-commission.mp3"
+    },
+    {
+      "id": "voc-small-bills",
+      "word_en": "small bills",
+      "base_form": "small bill",
+      "ipa_us": "/smɔːl bɪlz/",
+      "ipa_uk": "/smɔːl bɪlz/",
+      "part_of_speech": "n.",
+      "meaning_zh": "小額面鈔（英式說 small notes）",
+      "locale_variant": "US",
+      "equivalent_word": "small notes (UK)",
+      "example_en": "Could I have a mix of small bills for tips and taxis?",
+      "example_zh": "可以給我一些小鈔，方便給小費和搭計程車嗎？",
+      "difficulty_level": "beginner",
+      "audio_url": "/audio/vocab/voc-small-bills.mp3"
+    },
+    {
+      "id": "voc-local-currency",
+      "word_en": "local currency",
+      "base_form": "local currency",
+      "ipa_us": "/ˈloʊkəl ˈkɜːrənsi/",
+      "ipa_uk": "/ˈləʊkəl ˈkʌrənsi/",
+      "part_of_speech": "n.",
+      "meaning_zh": "當地貨幣（刷卡避開 DCC 必背）",
+      "locale_variant": "BOTH",
+      "equivalent_word": "charge in local currency",
+      "example_en": "Always ask to be charged in the local currency when paying by card.",
+      "example_zh": "海外刷卡時一定要要求以當地貨幣計價。",
+      "difficulty_level": "beginner",
+      "audio_url": "/audio/vocab/voc-local-currency.mp3"
+    },
+    {
+      "id": "voc-tax-refund",
+      "word_en": "tax refund",
+      "base_form": "tax refund",
+      "ipa_us": "/tæks ˈriːfʌnd/",
+      "ipa_uk": "/tæks ˈriːfʌnd/",
+      "part_of_speech": "n.",
+      "meaning_zh": "退稅（歐洲稱 VAT refund）",
+      "locale_variant": "BOTH",
+      "equivalent_word": "VAT refund / tax-free form",
+      "example_en": "Does this store offer a tax refund for international travelers?",
+      "example_zh": "請問這家店有提供外國旅客退稅服務嗎？",
+      "difficulty_level": "beginner",
+      "audio_url": "/audio/vocab/voc-tax-refund.mp3"
+    },
+    {
+      "id": "voc-urgent-care",
+      "word_en": "urgent care",
+      "base_form": "urgent care",
+      "ipa_us": "/ˈɜːrdʒənt kɛr/",
+      "ipa_uk": "/ˈɜːdʒənt keə/",
+      "part_of_speech": "n.",
+      "meaning_zh": "社區急診診所（免預約、費用遠低於醫院 ER）",
+      "locale_variant": "US",
+      "equivalent_word": "walk-in clinic",
+      "example_en": "For a fever or sprained ankle, go to an urgent care clinic instead of the ER.",
+      "example_zh": "發燒或扭傷腳踝時，去 Urgent Care 診所比跑醫院急診室省錢又省時。",
+      "difficulty_level": "intermediate",
+      "audio_url": "/audio/vocab/voc-urgent-care.mp3"
+    },
+    {
+      "id": "voc-travel-insurance",
+      "word_en": "travel insurance",
+      "base_form": "travel insurance",
+      "ipa_us": "/ˈtrævəl ɪnˈʃʊrəns/",
+      "ipa_uk": "/ˈtrævəl ɪnˈʃʊərəns/",
+      "part_of_speech": "n.",
+      "meaning_zh": "旅遊平安險、海外醫療險",
+      "locale_variant": "BOTH",
+      "equivalent_word": "overseas medical coverage",
+      "example_en": "I'll pay out of pocket today and file a claim with my travel insurance.",
+      "example_zh": "我今天會先自費，再向我的旅遊險申請理賠。",
+      "difficulty_level": "beginner",
+      "audio_url": "/audio/vocab/voc-travel-insurance.mp3"
+    },
+    {
+      "id": "voc-drug-allergy",
+      "word_en": "drug allergies",
+      "base_form": "drug allergy",
+      "ipa_us": "/drʌɡ ˈælərdʒiz/",
+      "ipa_uk": "/drʌɡ ˈælədʒiz/",
+      "part_of_speech": "n.",
+      "meaning_zh": "藥物過敏史",
+      "locale_variant": "BOTH",
+      "equivalent_word": "medication allergy",
+      "example_en": "Always write down your drug allergies in English before traveling.",
+      "example_zh": "出國前務必先把自己的藥物過敏英文名稱記在手機裡。",
+      "difficulty_level": "intermediate",
+      "audio_url": "/audio/vocab/voc-drug-allergy.mp3"
+    },
+    {
+      "id": "voc-prescription",
+      "word_en": "prescription",
+      "base_form": "prescription",
+      "ipa_us": "/prɪˈskrɪpʃən/",
+      "ipa_uk": "/prɪˈskrɪpʃən/",
+      "part_of_speech": "n.",
+      "meaning_zh": "醫師處方箋",
+      "locale_variant": "BOTH",
+      "equivalent_word": "Rx",
+      "example_en": "The doctor sent my prescription straight to the pharmacy next door.",
+      "example_zh": "醫師已經直接把處方箋傳送到隔壁藥局了。",
+      "difficulty_level": "intermediate",
+      "audio_url": "/audio/vocab/voc-prescription.mp3"
+    },
+    {
+      "id": "voc-itemized-receipt",
+      "word_en": "itemized receipt",
+      "base_form": "itemized receipt",
+      "ipa_us": "/ˈaɪtəmaɪzd rɪˈsiːt/",
+      "ipa_uk": "/ˈaɪtəmaɪzd rɪˈsiːt/",
+      "part_of_speech": "n.",
+      "meaning_zh": "逐項明細收據（旅平險理賠必備）",
+      "locale_variant": "BOTH",
+      "equivalent_word": "detailed medical invoice",
+      "example_en": "Could I get an itemized receipt for my insurance claim?",
+      "example_zh": "可以給我一份明細收據，讓我申請保險理賠嗎？",
+      "difficulty_level": "intermediate",
+      "audio_url": "/audio/vocab/voc-itemized-receipt.mp3"
     }
   ],
   "dialogue_turn_vocabulary": [
@@ -4082,6 +5078,106 @@
       "dialogue_turn_id": "turn-int-7",
       "vocabulary_id": "voc-wrap-up",
       "highlight_text": "wrap up"
+    },
+    {
+      "dialogue_turn_id": "turn-car-2",
+      "vocabulary_id": "voc-collision-waiver",
+      "highlight_text": "collision damage waiver"
+    },
+    {
+      "dialogue_turn_id": "turn-car-3",
+      "vocabulary_id": "voc-deductible",
+      "highlight_text": "deductible"
+    },
+    {
+      "dialogue_turn_id": "turn-car-5",
+      "vocabulary_id": "voc-full-to-full",
+      "highlight_text": "full-to-full"
+    },
+    {
+      "dialogue_turn_id": "turn-car-6",
+      "vocabulary_id": "voc-toll-pass",
+      "highlight_text": "toll pass"
+    },
+    {
+      "dialogue_turn_id": "turn-car-8",
+      "vocabulary_id": "voc-scratch-dent",
+      "highlight_text": "scratches or dents"
+    },
+    {
+      "dialogue_turn_id": "turn-tkt-3",
+      "vocabulary_id": "voc-skip-the-line",
+      "highlight_text": "skip-the-line"
+    },
+    {
+      "dialogue_turn_id": "turn-tkt-4",
+      "vocabulary_id": "voc-last-admission",
+      "highlight_text": "last admission"
+    },
+    {
+      "dialogue_turn_id": "turn-tkt-5",
+      "vocabulary_id": "voc-audio-guide",
+      "highlight_text": "audio guide"
+    },
+    {
+      "dialogue_turn_id": "turn-tkt-7",
+      "vocabulary_id": "voc-flash-photography",
+      "highlight_text": "flash photography"
+    },
+    {
+      "dialogue_turn_id": "turn-tkt-7",
+      "vocabulary_id": "voc-locker",
+      "highlight_text": "locker"
+    },
+    {
+      "dialogue_turn_id": "turn-cur-2",
+      "vocabulary_id": "voc-exchange-rate",
+      "highlight_text": "exchange rate"
+    },
+    {
+      "dialogue_turn_id": "turn-cur-2",
+      "vocabulary_id": "voc-commission",
+      "highlight_text": "commission"
+    },
+    {
+      "dialogue_turn_id": "turn-cur-4",
+      "vocabulary_id": "voc-small-bills",
+      "highlight_text": "small bills"
+    },
+    {
+      "dialogue_turn_id": "turn-cur-6",
+      "vocabulary_id": "voc-local-currency",
+      "highlight_text": "local currency"
+    },
+    {
+      "dialogue_turn_id": "turn-cur-6",
+      "vocabulary_id": "voc-tax-refund",
+      "highlight_text": "tax refund"
+    },
+    {
+      "dialogue_turn_id": "turn-cln-1",
+      "vocabulary_id": "voc-urgent-care",
+      "highlight_text": "Urgent Care"
+    },
+    {
+      "dialogue_turn_id": "turn-cln-2",
+      "vocabulary_id": "voc-travel-insurance",
+      "highlight_text": "travel insurance"
+    },
+    {
+      "dialogue_turn_id": "turn-cln-5",
+      "vocabulary_id": "voc-drug-allergy",
+      "highlight_text": "drug allergies"
+    },
+    {
+      "dialogue_turn_id": "turn-cln-5",
+      "vocabulary_id": "voc-prescription",
+      "highlight_text": "prescription"
+    },
+    {
+      "dialogue_turn_id": "turn-cln-8",
+      "vocabulary_id": "voc-itemized-receipt",
+      "highlight_text": "itemized receipt"
     }
   ],
   "cultural_notes": [
@@ -4353,6 +5449,78 @@
       "note_type": "conversation_hack",
       "title_zh": "面試反問必殺題：「前 90 天的成功指標是什麼？」",
       "content_zh": "聽到 \"Do you have any questions for us?\" 千萬別只說 \"No, I'm good.\"！問 \"What would success look like in the first 90 days?\" 能瞬間讓面試官把你代入正式員工的畫面，好感度大幅飆升。",
+      "sort_order": 2
+    },
+    {
+      "id": "note-car-1",
+      "scenario_id": "scn-car-rental",
+      "dialogue_id": "dlg-car-1",
+      "note_type": "travel_warning",
+      "title_zh": "美國租車櫃檯防坑必懂：CDW、自負額與加價升級",
+      "content_zh": "機場租車人員常會有推銷業績壓力，快速問你是否要升級車型、買道路救援或預購整桶油（prepaid fuel）。只要微笑說 \"I'll stick with what I booked, thanks.\" 就能優雅拒絕；保險則重點確認是否已涵蓋 CDW/LDW 與自負額（deductible）是否為零。",
+      "sort_order": 1
+    },
+    {
+      "id": "note-car-2",
+      "scenario_id": "scn-car-rental",
+      "dialogue_id": "dlg-car-1",
+      "note_type": "conversation_hack",
+      "title_zh": "開出停車場前必做 2 件事：繞車錄影＋問清 Toll Pass 計費",
+      "content_zh": "取車時花 1 分鐘繞車錄影拍下輪框、保險桿與擋風玻璃既有刮痕，請現場人員（lot attendant）在檢查表簽名，避免還車被追討維修費。另外各州電子過路費（Toll Pass）收費規則不同，務必確認是否只在使用當天收費，免得被連收 7 天租借費。",
+      "sort_order": 2
+    },
+    {
+      "id": "note-tkt-1",
+      "scenario_id": "scn-tickets",
+      "dialogue_id": "dlg-tkt-1",
+      "note_type": "culture",
+      "title_zh": "歐美熱門博物館的 Timed-Entry 分時段入場與學生證優惠",
+      "content_zh": "像羅浮宮、大都會或帝國大廈常採分時段入場（timed-entry），熱門時段現場可能售罄。若同行有學生或長輩，購票前主動問 \"Do you have student or senior discounts?\"，記得攜帶英文國際學生證（ISIC）或護照以利核對。",
+      "sort_order": 1
+    },
+    {
+      "id": "note-tkt-2",
+      "scenario_id": "scn-tickets",
+      "dialogue_id": "dlg-tkt-1",
+      "note_type": "etiquette",
+      "title_zh": "展場禮儀：No Flash Photography 與背包寄放規定",
+      "content_zh": "多數美術館允許無閃光燈的手機紀念照，但禁止腳架（tripods）、自拍棒（selfie sticks）以及大型後背包（避免轉身撞到展品）。聽到人員說 \"check your backpack\" 指的是「寄放背包到衣帽間或置物櫃」，不是要檢查內容物喔！",
+      "sort_order": 2
+    },
+    {
+      "id": "note-cur-1",
+      "scenario_id": "scn-currency",
+      "dialogue_id": "dlg-cur-1",
+      "note_type": "travel_warning",
+      "title_zh": "海外刷卡省錢鐵律：永遠選「當地貨幣 Local Currency」避開 DCC",
+      "content_zh": "在國外刷卡機看到螢幕跳出「台幣（TWD）」和「當地幣（EUR / USD / JPY）」兩個選項時，千萬不要選台幣！那叫動態貨幣轉換（DCC），通常會多收 3%～8% 隱藏匯差。直接堅定說 \"Please charge me in the local currency.\" 最划算。",
+      "sort_order": 1
+    },
+    {
+      "id": "note-cur-2",
+      "scenario_id": "scn-currency",
+      "dialogue_id": "dlg-cur-1",
+      "note_type": "conversation_hack",
+      "title_zh": "看穿「Zero Commission」標語與機場退稅順序",
+      "content_zh": "許多機場換匯所主打「免手續費（Zero Commission）」，但實際把利潤藏在極差的買賣匯差裡，換錢前直接問 \"How much will I get in hand for 300 dollars?\" 最準確。辦理退稅時，記得把退稅商品保持全新未拆封，先過海關蓋章（customs stamp）再託運行李！",
+      "sort_order": 2
+    },
+    {
+      "id": "note-cln-1",
+      "scenario_id": "scn-clinic",
+      "dialogue_id": "dlg-cln-1",
+      "note_type": "travel_warning",
+      "title_zh": "美國看病黃金守則：輕中症去 Urgent Care，別直接衝醫院急診 ER",
+      "content_zh": "在美國沒有生命危險的發燒、腸胃炎、感冒或輕度外傷，請優先搜尋附近的 Urgent Care（walk-in clinic），免預約且費用約數百美元；若是直接走進大醫院急診室（Emergency Room / ER），光掛號檢傷就可能動輒數千美元。",
+      "sort_order": 1
+    },
+    {
+      "id": "note-cln-2",
+      "scenario_id": "scn-clinic",
+      "dialogue_id": "dlg-cln-1",
+      "note_type": "conversation_hack",
+      "title_zh": "海外就醫回台理賠必拿 2 份關鍵文件",
+      "content_zh": "離開診所前務必向櫃檯索取「明細收據（itemized receipt）」與「英文診斷證明（doctor's note / medical certificate）」，並把藥局領藥收據與藥袋拍照留存。單純一張刷卡簽單無法申請多數台灣旅平險的海外突發疾病理賠！",
       "sort_order": 2
     }
   ],
@@ -5648,6 +6816,402 @@
       "survival_tag": null,
       "audio_normal_url": "/audio/patterns/pat-int-2_normal.mp3",
       "audio_slow_url": "/audio/patterns/pat-int-2_slow.mp3"
+    },
+    {
+      "id": "pat-car-1",
+      "scenario_id": "scn-car-rental",
+      "source_id": "src-prepedu-travel",
+      "speaker_role": "Traveler",
+      "formula_en": "I'll stick with [BOOKING], thanks. Could you confirm if [COVERAGE] is included?",
+      "formula_zh": "我維持原本的 [預訂項目] 就好，謝謝。請問能確認 [保障項目] 有包含在內嗎？",
+      "pragmatic_note": "租車或飯店櫃檯婉拒加價升級又順勢確認保險／權益的超實用公式。",
+      "register": "neutral",
+      "slots_json": [
+        {
+          "key": "BOOKING",
+          "label_zh": "原本預訂項目",
+          "choices": [
+            {
+              "en": "the compact car I booked",
+              "zh": "我原本訂的小型車"
+            },
+            {
+              "en": "my original reservation",
+              "zh": "我原本的訂單"
+            },
+            {
+              "en": "the standard package",
+              "zh": "標準方案"
+            }
+          ]
+        },
+        {
+          "key": "COVERAGE",
+          "label_zh": "確認項目",
+          "choices": [
+            {
+              "en": "collision damage waiver",
+              "zh": "車體碰撞免責險"
+            },
+            {
+              "en": "zero-deductible protection",
+              "zh": "零自負額全險"
+            },
+            {
+              "en": "unlimited mileage",
+              "zh": "不限里程"
+            }
+          ]
+        }
+      ],
+      "example_en": "I'll stick with the compact car I booked, thanks. Could you confirm if collision damage waiver is included?",
+      "example_zh": "我維持原本訂的小型車就好，謝謝。請問能確認車體碰撞免責險有包含在內嗎？",
+      "is_survival_essential": true,
+      "survival_tag": "租車防坑",
+      "audio_normal_url": "/audio/patterns/pat-car-1_normal.mp3",
+      "audio_slow_url": "/audio/patterns/pat-car-1_slow.mp3"
+    },
+    {
+      "id": "pat-car-2",
+      "scenario_id": "scn-car-rental",
+      "source_id": "src-prepedu-travel",
+      "speaker_role": "Traveler",
+      "formula_en": "Before I drive out, could someone note [ISSUE] on the inspection sheet?",
+      "formula_zh": "在我把車開出去前，可以請人把 [車況問題] 註記在檢查單上嗎？",
+      "pragmatic_note": "自駕取車自保神句，確保既有刮痕或儀表警示白紙黑字留證。",
+      "register": "neutral",
+      "slots_json": [
+        {
+          "key": "ISSUE",
+          "label_zh": "既有車況",
+          "choices": [
+            {
+              "en": "these existing scratches",
+              "zh": "這些原本的刮痕"
+            },
+            {
+              "en": "this dent on the rear bumper",
+              "zh": "後保險桿這個凹痕"
+            },
+            {
+              "en": "the current fuel level",
+              "zh": "目前的油量刻度"
+            }
+          ]
+        }
+      ],
+      "example_en": "Before I drive out, could someone note these existing scratches on the inspection sheet?",
+      "example_zh": "在我把車開出去前，可以請人把這些原本的刮痕註記在檢查單上嗎？",
+      "is_survival_essential": true,
+      "survival_tag": "租車自保",
+      "audio_normal_url": "/audio/patterns/pat-car-2_normal.mp3",
+      "audio_slow_url": "/audio/patterns/pat-car-2_slow.mp3"
+    },
+    {
+      "id": "pat-tkt-1",
+      "scenario_id": "scn-tickets",
+      "source_id": "src-tutorabc-travel",
+      "speaker_role": "Traveler",
+      "formula_en": "[TICKETS], please. Does this pass also cover [EXHIBITION]?",
+      "formula_zh": "請給我 [票種與張數]。這張票也有包含 [展區或設施] 嗎？",
+      "pragmatic_note": "博物館、樂園、觀景台售票口一氣呵成的點票＋確認套票範圍句型。",
+      "register": "neutral",
+      "slots_json": [
+        {
+          "key": "TICKETS",
+          "label_zh": "票種與張數",
+          "choices": [
+            {
+              "en": "Two adult tickets and one student ticket",
+              "zh": "兩張成人票和一張學生票"
+            },
+            {
+              "en": "Two general admission tickets",
+              "zh": "兩張一般入場票"
+            },
+            {
+              "en": "One family combo pass",
+              "zh": "一張家庭套票"
+            }
+          ]
+        },
+        {
+          "key": "EXHIBITION",
+          "label_zh": "額外展區或設施",
+          "choices": [
+            {
+              "en": "the special rooftop exhibition",
+              "zh": "頂樓特展"
+            },
+            {
+              "en": "the observatory deck",
+              "zh": "高空觀景台"
+            },
+            {
+              "en": "same-day re-entry",
+              "zh": "當日再次入場"
+            }
+          ]
+        }
+      ],
+      "example_en": "Two adult tickets and one student ticket, please. Does this pass also cover the special rooftop exhibition?",
+      "example_zh": "請給我兩張成人票和一張學生票。這張票也有包含頂樓特展嗎？",
+      "is_survival_essential": true,
+      "survival_tag": "景點購票",
+      "audio_normal_url": "/audio/patterns/pat-tkt-1_normal.mp3",
+      "audio_slow_url": "/audio/patterns/pat-tkt-1_slow.mp3"
+    },
+    {
+      "id": "pat-tkt-2",
+      "scenario_id": "scn-tickets",
+      "source_id": "src-tutorabc-travel",
+      "speaker_role": "Traveler",
+      "formula_en": "Do you have an audio guide in [LANGUAGE], and what time is last admission for [AREA]?",
+      "formula_zh": "請問有 [語言] 的語音導覽嗎？另外 [區域] 的最後入場時間是幾點？",
+      "pragmatic_note": "一次問完導覽語言與最後入場時間，避免逛太久錯過重點展廳。",
+      "register": "neutral",
+      "slots_json": [
+        {
+          "key": "LANGUAGE",
+          "label_zh": "導覽語言",
+          "choices": [
+            {
+              "en": "Mandarin Chinese",
+              "zh": "中文（國語）"
+            },
+            {
+              "en": "English",
+              "zh": "英文"
+            },
+            {
+              "en": "Japanese",
+              "zh": "日文"
+            }
+          ]
+        },
+        {
+          "key": "AREA",
+          "label_zh": "展區或場館",
+          "choices": [
+            {
+              "en": "the rooftop",
+              "zh": "頂樓展區"
+            },
+            {
+              "en": "the main gallery",
+              "zh": "主展廳"
+            },
+            {
+              "en": "the night show",
+              "zh": "夜間秀場"
+            }
+          ]
+        }
+      ],
+      "example_en": "Do you have an audio guide in Mandarin Chinese, and what time is last admission for the rooftop?",
+      "example_zh": "請問有中文語音導覽嗎？另外頂樓展區的最後入場時間是幾點？",
+      "is_survival_essential": false,
+      "survival_tag": null,
+      "audio_normal_url": "/audio/patterns/pat-tkt-2_normal.mp3",
+      "audio_slow_url": "/audio/patterns/pat-tkt-2_slow.mp3"
+    },
+    {
+      "id": "pat-cur-1",
+      "scenario_id": "scn-currency",
+      "source_id": "src-prepedu-travel",
+      "speaker_role": "Traveler",
+      "formula_en": "I'd like to change [AMOUNT] into [CURRENCY]. Could I get a mix of small bills?",
+      "formula_zh": "我想把 [金額] 換成 [幣別]。可以給我一些小額面鈔嗎？",
+      "pragmatic_note": "換匯櫃檯實戰必備：主動要小鈔，搭車買小吃不怕對方找不開。",
+      "register": "neutral",
+      "slots_json": [
+        {
+          "key": "AMOUNT",
+          "label_zh": "欲兌換金額",
+          "choices": [
+            {
+              "en": "three hundred US dollars",
+              "zh": "三百美元"
+            },
+            {
+              "en": "two hundred dollars",
+              "zh": "兩百美元"
+            },
+            {
+              "en": "five hundred euros",
+              "zh": "五百歐元"
+            }
+          ]
+        },
+        {
+          "key": "CURRENCY",
+          "label_zh": "目標幣別",
+          "choices": [
+            {
+              "en": "euros",
+              "zh": "歐元"
+            },
+            {
+              "en": "Japanese yen",
+              "zh": "日圓"
+            },
+            {
+              "en": "British pounds",
+              "zh": "英鎊"
+            }
+          ]
+        }
+      ],
+      "example_en": "I'd like to change three hundred US dollars into euros. Could I get a mix of small bills?",
+      "example_zh": "我想把三百美元換成歐元。可以給我一些小額面鈔嗎？",
+      "is_survival_essential": true,
+      "survival_tag": "換匯小鈔",
+      "audio_normal_url": "/audio/patterns/pat-cur-1_normal.mp3",
+      "audio_slow_url": "/audio/patterns/pat-cur-1_slow.mp3"
+    },
+    {
+      "id": "pat-cur-2",
+      "scenario_id": "scn-currency",
+      "source_id": "src-prepedu-travel",
+      "speaker_role": "Traveler",
+      "formula_en": "Please charge me in the local currency. Also, does this purchase qualify for [TAX_OPT]?",
+      "formula_zh": "請以當地貨幣幫我刷卡。另外，這筆消費符合 [退稅項目] 資格嗎？",
+      "pragmatic_note": "出國逛街結帳一次做到兩件事：避開高匯差 DCC＋搶先開好退稅單。",
+      "register": "neutral",
+      "slots_json": [
+        {
+          "key": "TAX_OPT",
+          "label_zh": "退稅選項",
+          "choices": [
+            {
+              "en": "a VAT tax refund",
+              "zh": "加值稅（VAT）退稅"
+            },
+            {
+              "en": "tax-free shopping",
+              "zh": "免稅購物"
+            },
+            {
+              "en": "an instant tax refund",
+              "zh": "現場直接退稅"
+            }
+          ]
+        }
+      ],
+      "example_en": "Please charge me in the local currency. Also, does this purchase qualify for a VAT tax refund?",
+      "example_zh": "請以當地貨幣幫我刷卡。另外，這筆消費符合加值稅退稅資格嗎？",
+      "is_survival_essential": true,
+      "survival_tag": "刷卡退稅",
+      "audio_normal_url": "/audio/patterns/pat-cur-2_normal.mp3",
+      "audio_slow_url": "/audio/patterns/pat-cur-2_slow.mp3"
+    },
+    {
+      "id": "pat-cln-1",
+      "scenario_id": "scn-clinic",
+      "source_id": "src-prepedu-travel",
+      "speaker_role": "Traveler",
+      "formula_en": "I've had [SYMPTOM] since [DURATION], and I'm allergic to [ALLERGEN].",
+      "formula_zh": "我從 [時間點] 開始就有 [症狀]，而且我對 [過敏藥物] 過敏。",
+      "pragmatic_note": "海外看診最精準的一句話病史：現在完成式 I've had + 持續時間 + 過敏藥名，幫醫師秒抓重點。",
+      "register": "neutral",
+      "slots_json": [
+        {
+          "key": "SYMPTOM",
+          "label_zh": "身體症狀",
+          "choices": [
+            {
+              "en": "a mild fever and stomach cramps",
+              "zh": "輕微發燒和胃絞痛"
+            },
+            {
+              "en": "a sore throat and high fever",
+              "zh": "喉嚨痛和高燒"
+            },
+            {
+              "en": "a bad rash on my arms",
+              "zh": "手臂起嚴重紅疹"
+            }
+          ]
+        },
+        {
+          "key": "DURATION",
+          "label_zh": "起始時間",
+          "choices": [
+            {
+              "en": "last night",
+              "zh": "昨晚"
+            },
+            {
+              "en": "two days ago",
+              "zh": "兩天前"
+            },
+            {
+              "en": "this morning",
+              "zh": "今天早上"
+            }
+          ]
+        },
+        {
+          "key": "ALLERGEN",
+          "label_zh": "過敏藥物",
+          "choices": [
+            {
+              "en": "penicillin and aspirin",
+              "zh": "盤尼西林和阿斯匹靈"
+            },
+            {
+              "en": "ibuprofen",
+              "zh": "布洛芬止痛藥"
+            },
+            {
+              "en": "sulfa drugs",
+              "zh": "磺胺類藥物"
+            }
+          ]
+        }
+      ],
+      "example_en": "I've had a mild fever and stomach cramps since last night, and I'm allergic to penicillin and aspirin.",
+      "example_zh": "我從昨晚開始輕微發燒而且肚子絞痛，而且我對盤尼西林和阿斯匹靈過敏。",
+      "is_survival_essential": true,
+      "survival_tag": "診所看診",
+      "audio_normal_url": "/audio/patterns/pat-cln-1_normal.mp3",
+      "audio_slow_url": "/audio/patterns/pat-cln-1_slow.mp3"
+    },
+    {
+      "id": "pat-cln-2",
+      "scenario_id": "scn-clinic",
+      "source_id": "src-prepedu-travel",
+      "speaker_role": "Traveler",
+      "formula_en": "Could I get [DOCUMENT] for my travel insurance claim?",
+      "formula_zh": "請問可以給我 [文件名稱]，讓我申請旅平險理賠嗎？",
+      "pragmatic_note": "診所結帳前必問這句，確保拿到保險公司認可的正式收據與診斷書。",
+      "register": "neutral",
+      "slots_json": [
+        {
+          "key": "DOCUMENT",
+          "label_zh": "理賠文件",
+          "choices": [
+            {
+              "en": "an itemized receipt and a doctor's note",
+              "zh": "明細收據和英文診斷證明"
+            },
+            {
+              "en": "a copy of my medical summary",
+              "zh": "一份就醫摘要影本"
+            },
+            {
+              "en": "a stamped official invoice",
+              "zh": "蓋有診所章的正式收據"
+            }
+          ]
+        }
+      ],
+      "example_en": "Could I get an itemized receipt and a doctor's note for my travel insurance claim?",
+      "example_zh": "請問可以給我明細收據和英文診斷證明，讓我申請旅平險理賠嗎？",
+      "is_survival_essential": true,
+      "survival_tag": "保險理賠",
+      "audio_normal_url": "/audio/patterns/pat-cln-2_normal.mp3",
+      "audio_slow_url": "/audio/patterns/pat-cln-2_slow.mp3"
     }
   ],
   "expression_groups": [
@@ -5738,6 +7302,26 @@
       "topic_code": "MH-BIZ-47",
       "title_en": "Getting to the Point & Expressing Reliability",
       "title_zh": "會議聚焦重點、事前預警與展現可靠度（正式 ➜ 慣用語光譜）",
+      "group_type": "synonym_spectrum",
+      "illustration_url": null
+    },
+    {
+      "id": "grp-upg-travel-pro",
+      "scenario_id": "scn-car-rental",
+      "source_id": "src-prepedu-travel",
+      "topic_code": "TRV-UPG-01",
+      "title_en": "Smart Traveler Upgrades: Car Rental, Currency & Insurance",
+      "title_zh": "旅遊櫃檯防坑與精準要求（教科書 ➜ 道地自救美語）",
+      "group_type": "native_upgrade",
+      "illustration_url": null
+    },
+    {
+      "id": "grp-spec-travel-care",
+      "scenario_id": "scn-clinic",
+      "source_id": "src-prepedu-travel",
+      "topic_code": "TRV-SPEC-01",
+      "title_en": "Describing Illness, Waits & Peace of Mind Spectrum",
+      "title_zh": "表達身體不適、保守起見與費用確認（正式 ➜ 道地口語光譜）",
       "group_type": "synonym_spectrum",
       "illustration_url": null
     }
@@ -6223,6 +7807,136 @@
       "sort_order": 5,
       "audio_normal_url": "/audio/expressions/exp-37_normal.mp3",
       "audio_slow_url": "/audio/expressions/exp-37_slow.mp3"
+    },
+    {
+      "id": "exp-38",
+      "group_id": "grp-upg-travel-pro",
+      "standard_en": "No, I don't want to upgrade my car.",
+      "native_en": "I'll stick with what I booked, thanks.",
+      "meaning_zh": "我維持原本預訂的方案就好，謝謝。",
+      "register_tag": "neutral",
+      "nuance_type": "softening",
+      "idiom_note": "stick with 表示「維持原本選擇」，婉拒租車或飯店櫃檯推銷時既堅定又禮貌。",
+      "sort_order": 1,
+      "audio_normal_url": "/audio/expressions/exp-38_normal.mp3",
+      "audio_slow_url": "/audio/expressions/exp-38_slow.mp3"
+    },
+    {
+      "id": "exp-39",
+      "group_id": "grp-upg-travel-pro",
+      "standard_en": "Please give me small money.",
+      "native_en": "Could I get a mix of small bills?",
+      "meaning_zh": "可以幫我搭配一些小額面鈔嗎？",
+      "register_tag": "neutral",
+      "nuance_type": "hedging",
+      "idiom_note": "英文不會說 small money，紙鈔要講 small bills（美）或 small notes（英）；a mix of 表示「搭配幾種面額」。",
+      "sort_order": 2,
+      "audio_normal_url": "/audio/expressions/exp-39_normal.mp3",
+      "audio_slow_url": "/audio/expressions/exp-39_slow.mp3"
+    },
+    {
+      "id": "exp-40",
+      "group_id": "grp-upg-travel-pro",
+      "standard_en": "Don't change my card to Taiwan dollars.",
+      "native_en": "Please charge me in the local currency.",
+      "meaning_zh": "請以當地貨幣幫我刷卡結帳。",
+      "register_tag": "neutral",
+      "nuance_type": "softening",
+      "idiom_note": "簡短精準、全球店員一聽就懂，是海外刷卡避開 DCC 匯差的必背金句。",
+      "sort_order": 3,
+      "audio_normal_url": "/audio/expressions/exp-40_normal.mp3",
+      "audio_slow_url": "/audio/expressions/exp-40_slow.mp3"
+    },
+    {
+      "id": "exp-41",
+      "group_id": "grp-upg-travel-pro",
+      "standard_en": "I will pay myself first and ask insurance later.",
+      "native_en": "I'll pay out of pocket and claim it through my travel insurance.",
+      "meaning_zh": "我會先自費付款，再向旅平險申請理賠。",
+      "register_tag": "neutral",
+      "nuance_type": "idiom",
+      "idiom_note": "pay out of pocket 是美國醫療與商務最常用的「自費墊付」道地片語。",
+      "sort_order": 4,
+      "audio_normal_url": "/audio/expressions/exp-41_normal.mp3",
+      "audio_slow_url": "/audio/expressions/exp-41_slow.mp3"
+    },
+    {
+      "id": "exp-42",
+      "group_id": "grp-upg-travel-pro",
+      "standard_en": "Give me a detailed paper for insurance.",
+      "native_en": "Could I get an itemized receipt and a doctor's note?",
+      "meaning_zh": "請問可以給我明細收據和診斷證明嗎？",
+      "register_tag": "neutral",
+      "nuance_type": "hedging",
+      "idiom_note": "itemized receipt 特指「逐項列出診療與藥品明細的正式收據」，保險核銷認這張。",
+      "sort_order": 5,
+      "audio_normal_url": "/audio/expressions/exp-42_normal.mp3",
+      "audio_slow_url": "/audio/expressions/exp-42_slow.mp3"
+    },
+    {
+      "id": "exp-43",
+      "group_id": "grp-spec-travel-care",
+      "standard_en": "To prevent any future risk",
+      "native_en": "Just to be on the safe side.",
+      "meaning_zh": "為了保險起見、以防萬一。",
+      "register_tag": "neutral",
+      "nuance_type": "idiom",
+      "idiom_note": "加購租車全險、提前出門或看醫生檢查時，美國人最愛補上一句 just to be on the safe side。",
+      "sort_order": 1,
+      "audio_normal_url": "/audio/expressions/exp-43_normal.mp3",
+      "audio_slow_url": "/audio/expressions/exp-43_slow.mp3"
+    },
+    {
+      "id": "exp-44",
+      "group_id": "grp-spec-travel-care",
+      "standard_en": "I vomited everything I ate.",
+      "native_en": "I couldn't keep any food down.",
+      "meaning_zh": "我吃什麼吐什麼，完全吃不下。",
+      "register_tag": "informal",
+      "nuance_type": "idiom",
+      "idiom_note": "比直接說 vomit 柔和又道地，跟美國醫師形容腸胃炎嘔吐時一講對方秒懂。",
+      "sort_order": 2,
+      "audio_normal_url": "/audio/expressions/exp-44_normal.mp3",
+      "audio_slow_url": "/audio/expressions/exp-44_slow.mp3"
+    },
+    {
+      "id": "exp-45",
+      "group_id": "grp-spec-travel-care",
+      "standard_en": "You have gastroenteritis.",
+      "native_en": "It sounds like a classic stomach bug.",
+      "meaning_zh": "聽起來是典型的腸胃型感冒／腸胃炎。",
+      "register_tag": "informal",
+      "nuance_type": "idiom",
+      "idiom_note": "美國醫師和當地人日常都把腸胃炎稱為 stomach bug，聽懂這個詞才不會以為肚子裡有蟲！",
+      "sort_order": 3,
+      "audio_normal_url": "/audio/expressions/exp-45_normal.mp3",
+      "audio_slow_url": "/audio/expressions/exp-45_slow.mp3"
+    },
+    {
+      "id": "exp-46",
+      "group_id": "grp-spec-travel-care",
+      "standard_en": "Are there any extra secret costs?",
+      "native_en": "Are there any hidden fees I should know about?",
+      "meaning_zh": "請問還有其他我應該先知道的隱藏費用嗎？",
+      "register_tag": "neutral",
+      "nuance_type": "softening",
+      "idiom_note": "租車、訂房或換匯簽字前問這句，禮貌又不失警覺地請對方攤開所有費用。",
+      "sort_order": 4,
+      "audio_normal_url": "/audio/expressions/exp-46_normal.mp3",
+      "audio_slow_url": "/audio/expressions/exp-46_slow.mp3"
+    },
+    {
+      "id": "exp-47",
+      "group_id": "grp-spec-travel-care",
+      "standard_en": "How long do I have to stand in line?",
+      "native_en": "How long is the wait right now?",
+      "meaning_zh": "請問現在排隊大概要等多久？",
+      "register_tag": "neutral",
+      "nuance_type": "small_talk_bridge",
+      "idiom_note": "餐廳候位、美術館入場、診所掛號或遊樂園通通萬用的超自然問法。",
+      "sort_order": 5,
+      "audio_normal_url": "/audio/expressions/exp-47_normal.mp3",
+      "audio_slow_url": "/audio/expressions/exp-47_slow.mp3"
     }
   ],
   "exercises": [
@@ -8462,6 +10176,591 @@
       "explanation_zh": "出自《口說卡關救星》：謙遜中帶自信的滿分美式答法。",
       "time_limit_sec": 3,
       "sort_order": 76
+    },
+    {
+      "id": "quiz-car-1",
+      "scenario_id": "scn-car-rental",
+      "dialogue_id": "dlg-car-1",
+      "exercise_type": "listening_choice",
+      "prompt_text": "聽音檔，選出租車櫃檯關於「油資與過路費」的說明：",
+      "prompt_audio_url": "/audio/turns/turn-car-5_normal.mp3",
+      "options_json": [
+        "滿油取還（full-to-full），且擋風玻璃已裝好電子過路費感應器",
+        "必須先預購整桶油，且不提供任何電子過路費裝置",
+        "可以空油還車，但高速公路收費站只能付現金",
+        "每日強制加收五十美元油資清潔費"
+      ],
+      "correct_answer": "滿油取還（full-to-full），且擋風玻璃已裝好電子過路費感應器",
+      "acceptable_answers_json": [],
+      "explanation_zh": "full-to-full 是「滿油取還」，electronic toll pass mounted on the windshield 指「裝在擋風玻璃上的電子過路費感應器」。",
+      "time_limit_sec": null,
+      "sort_order": 1
+    },
+    {
+      "id": "quiz-car-2",
+      "scenario_id": "scn-car-rental",
+      "dialogue_id": "dlg-car-1",
+      "exercise_type": "fill_in_blank",
+      "prompt_text": "填入租車「自負額」的關鍵美式英文單字：You have basic coverage with a $500 ______.",
+      "prompt_audio_url": "/audio/turns/turn-car-3_normal.mp3",
+      "options_json": [
+        "deductible",
+        "commission",
+        "prescription",
+        "admission"
+      ],
+      "correct_answer": "deductible",
+      "acceptable_answers_json": [
+        "deductible"
+      ],
+      "explanation_zh": "deductible（美）或 excess（英）是租車與保險必考字「自負額」；zero-deductible 就是零自負額全險。",
+      "time_limit_sec": null,
+      "sort_order": 2
+    },
+    {
+      "id": "quiz-car-3",
+      "scenario_id": "scn-car-rental",
+      "dialogue_id": "dlg-car-1",
+      "exercise_type": "reverse_translation",
+      "prompt_text": "請用道地英文婉拒升級車型：「我維持原本訂的小型車就好，謝謝。」",
+      "prompt_audio_url": null,
+      "options_json": null,
+      "correct_answer": "I'll stick with the compact car I booked, thanks.",
+      "acceptable_answers_json": [
+        "I'll stick with the compact car I booked, thanks.",
+        "I'll stick with what I booked, thanks.",
+        "I will stick with the compact car I booked, thanks."
+      ],
+      "explanation_zh": "用 I'll stick with... 禮貌又明確地婉拒推銷，不會顯得生硬。",
+      "time_limit_sec": null,
+      "sort_order": 3
+    },
+    {
+      "id": "quiz-tkt-1",
+      "scenario_id": "scn-tickets",
+      "dialogue_id": "dlg-tkt-1",
+      "exercise_type": "listening_choice",
+      "prompt_text": "聽音檔，選出美術館關於拍照與背包的規定：",
+      "prompt_audio_url": "/audio/turns/turn-tkt-7_normal.mp3",
+      "options_json": [
+        "可個人拍照但禁開閃光燈與腳架，大型後背包須放置物櫃",
+        "全館嚴格禁止攜帶任何手機與相機進入",
+        "可以開閃光燈拍照，但必須付費購買攝影許可證",
+        "大型後背包可以背在身後，不需寄放"
+      ],
+      "correct_answer": "可個人拍照但禁開閃光燈與腳架，大型後背包須放置物櫃",
+      "acceptable_answers_json": [],
+      "explanation_zh": "no flash photography or tripods 表示「禁止閃光燈與腳架」，Large backpacks need to go in a locker 指「大後背包需放進置物櫃」。",
+      "time_limit_sec": null,
+      "sort_order": 1
+    },
+    {
+      "id": "quiz-tkt-2",
+      "scenario_id": "scn-tickets",
+      "dialogue_id": "dlg-tkt-1",
+      "exercise_type": "fill_in_blank",
+      "prompt_text": "填入「最後入場時間」的英文片語：What time is ______ for the rooftop?",
+      "prompt_audio_url": "/audio/turns/turn-tkt-4_normal.mp3",
+      "options_json": [
+        "last admission",
+        "small bills",
+        "urgent care",
+        "toll pass"
+      ],
+      "correct_answer": "last admission",
+      "acceptable_answers_json": [
+        "last admission",
+        "last entry"
+      ],
+      "explanation_zh": "last admission（或 last entry）是景點與美術館常見的「最後入場時間」。",
+      "time_limit_sec": null,
+      "sort_order": 2
+    },
+    {
+      "id": "quiz-tkt-3",
+      "scenario_id": "scn-tickets",
+      "dialogue_id": "dlg-tkt-1",
+      "exercise_type": "reverse_translation",
+      "prompt_text": "請翻成道地英文：「請問你們有中文語音導覽機嗎？」",
+      "prompt_audio_url": null,
+      "options_json": null,
+      "correct_answer": "Do you have an audio guide in Mandarin Chinese?",
+      "acceptable_answers_json": [
+        "Do you have an audio guide in Mandarin Chinese?",
+        "Do you have it in Mandarin Chinese?",
+        "Do you have a Chinese audio guide?"
+      ],
+      "explanation_zh": "audio guide 就是語音導覽機，指名 Mandarin Chinese 最能確保拿到中文版。",
+      "time_limit_sec": null,
+      "sort_order": 3
+    },
+    {
+      "id": "quiz-cur-1",
+      "scenario_id": "scn-currency",
+      "dialogue_id": "dlg-cur-1",
+      "exercise_type": "listening_choice",
+      "prompt_text": "聽音檔，選出店員說明退稅辦理的條件與步驟：",
+      "prompt_audio_url": "/audio/turns/turn-cur-7_normal.mp3",
+      "options_json": [
+        "消費滿一百歐元且出示護照，店員可現場開立退稅單",
+        "必須消費滿五百歐元且只能到銀行自行申請",
+        "外國旅客在本店購物一律不適用退稅",
+        "只需口頭報出名字，不需出示護照即可退稅"
+      ],
+      "correct_answer": "消費滿一百歐元且出示護照，店員可現場開立退稅單",
+      "acceptable_answers_json": [],
+      "explanation_zh": "spent over a hundred euros + show me your passport + fill out the tax-free form 就是辦理退稅的核心流程。",
+      "time_limit_sec": null,
+      "sort_order": 1
+    },
+    {
+      "id": "quiz-cur-2",
+      "scenario_id": "scn-currency",
+      "dialogue_id": "dlg-cur-1",
+      "exercise_type": "fill_in_blank",
+      "prompt_text": "海外刷卡避開 DCC 匯差必背：Please charge me in the ______.",
+      "prompt_audio_url": "/audio/turns/turn-cur-6_normal.mp3",
+      "options_json": [
+        "local currency",
+        "drug allergies",
+        "audio guide",
+        "collision waiver"
+      ],
+      "correct_answer": "local currency",
+      "acceptable_answers_json": [
+        "local currency"
+      ],
+      "explanation_zh": "永遠要求刷卡機以 local currency（當地貨幣）計價，由發卡組織換算最划算。",
+      "time_limit_sec": null,
+      "sort_order": 2
+    },
+    {
+      "id": "quiz-cur-3",
+      "scenario_id": "scn-currency",
+      "dialogue_id": "dlg-cur-1",
+      "exercise_type": "reverse_translation",
+      "prompt_text": "請翻成道地英文：「可以給我一些小額面鈔嗎？」",
+      "prompt_audio_url": null,
+      "options_json": null,
+      "correct_answer": "Could I get a mix of small bills?",
+      "acceptable_answers_json": [
+        "Could I get a mix of small bills?",
+        "Could you give me a mix of small bills?",
+        "Can I have small bills, please?"
+      ],
+      "explanation_zh": "小額紙鈔在美式英文說 small bills（英式說 small notes），別直譯成 small money。",
+      "time_limit_sec": null,
+      "sort_order": 3
+    },
+    {
+      "id": "quiz-cln-1",
+      "scenario_id": "scn-clinic",
+      "dialogue_id": "dlg-cln-1",
+      "exercise_type": "listening_choice",
+      "prompt_text": "聽音檔，選出醫師的診斷與後續處置：",
+      "prompt_audio_url": "/audio/turns/turn-cln-7_normal.mp3",
+      "options_json": [
+        "開立安全的止吐處方送到隔壁藥局，並囑咐多休息補充水分",
+        "要求旅客立刻搭救護車轉送大醫院開刀",
+        "開立盤尼西林抗生素讓旅客現場服用",
+        "表示無法開藥，請旅客自行回飯店觀察"
+      ],
+      "correct_answer": "開立安全的止吐處方送到隔壁藥局，並囑咐多休息補充水分",
+      "acceptable_answers_json": [],
+      "explanation_zh": "anti-nausea prescription 是止吐處方，stay hydrated 是「多喝水、保持水分充足」。",
+      "time_limit_sec": null,
+      "sort_order": 1
+    },
+    {
+      "id": "quiz-cln-2",
+      "scenario_id": "scn-clinic",
+      "dialogue_id": "dlg-cln-1",
+      "exercise_type": "fill_in_blank",
+      "prompt_text": "填入海外就醫向旅平險申請理賠必拿的「明細收據」：Could I get an ______ for my travel insurance claim?",
+      "prompt_audio_url": "/audio/turns/turn-cln-8_normal.mp3",
+      "options_json": [
+        "itemized receipt",
+        "skip-the-line",
+        "exchange rate",
+        "full-to-full"
+      ],
+      "correct_answer": "itemized receipt",
+      "acceptable_answers_json": [
+        "itemized receipt"
+      ],
+      "explanation_zh": "itemized receipt 代表有詳列各項診療與藥品明細的正式收據，海外理賠不可或缺。",
+      "time_limit_sec": null,
+      "sort_order": 2
+    },
+    {
+      "id": "quiz-cln-3",
+      "scenario_id": "scn-clinic",
+      "dialogue_id": "dlg-cln-1",
+      "exercise_type": "reverse_translation",
+      "prompt_text": "請翻成道地英文：「我會先自費，再向旅平險申請理賠。」",
+      "prompt_audio_url": null,
+      "options_json": null,
+      "correct_answer": "I'll pay out of pocket and claim it through my travel insurance.",
+      "acceptable_answers_json": [
+        "I'll pay out of pocket and claim it through my travel insurance.",
+        "I will pay out of pocket and claim it through my travel insurance.",
+        "I'll pay out of pocket and file a claim with my travel insurance."
+      ],
+      "explanation_zh": "pay out of pocket（自費墊付）＋ claim it through my travel insurance（透過旅平險申請理賠）是美國診所掛號櫃檯秒懂的說法。",
+      "time_limit_sec": null,
+      "sort_order": 3
+    },
+    {
+      "id": "q3s-77",
+      "scenario_id": "scn-car-rental",
+      "dialogue_id": null,
+      "exercise_type": "quick_response_3s",
+      "prompt_text": "車型維持我原本訂的就好，謝謝。",
+      "prompt_audio_url": "/audio/qa/q3s-77_q.mp3",
+      "prompt_en": "Would you like to upgrade to a larger SUV today?",
+      "situation_tag": "租車自駕",
+      "options_json": null,
+      "correct_answer": "I'll stick with what I booked, thanks.",
+      "correct_answer_zh": "我維持原本預訂的車型就好，謝謝。",
+      "answer_audio_normal_url": "/audio/qa/q3s-77_a_normal.mp3",
+      "answer_audio_slow_url": "/audio/qa/q3s-77_a_slow.mp3",
+      "answer_audio_zh_url": "/audio/qa/q3s-77_a_zh.mp3",
+      "acceptable_answers_json": [
+        "I'll stick with what I booked, thanks."
+      ],
+      "explanation_zh": "機場租車櫃檯最常遇到的推銷問題，用 stick with 優雅婉拒加價升級。",
+      "time_limit_sec": 3,
+      "sort_order": 77
+    },
+    {
+      "id": "q3s-78",
+      "scenario_id": "scn-car-rental",
+      "dialogue_id": null,
+      "exercise_type": "quick_response_3s",
+      "prompt_text": "為了保險起見，我想加購零自負額全險。",
+      "prompt_audio_url": "/audio/qa/q3s-78_q.mp3",
+      "prompt_en": "Would you like to add extra insurance coverage?",
+      "situation_tag": "租車自駕",
+      "options_json": null,
+      "correct_answer": "Yes, I'd like zero-deductible coverage, just to be on the safe side.",
+      "correct_answer_zh": "好的，為了保險起見，我想加購零自負額保障。",
+      "answer_audio_normal_url": "/audio/qa/q3s-78_a_normal.mp3",
+      "answer_audio_slow_url": "/audio/qa/q3s-78_a_slow.mp3",
+      "answer_audio_zh_url": "/audio/qa/q3s-78_a_zh.mp3",
+      "acceptable_answers_json": [
+        "Yes, I'd like zero-deductible coverage, just to be on the safe side."
+      ],
+      "explanation_zh": "zero-deductible coverage（零自負額全險）＋ just to be on the safe side（以防萬一）超自然。",
+      "time_limit_sec": 3,
+      "sort_order": 78
+    },
+    {
+      "id": "q3s-79",
+      "scenario_id": "scn-car-rental",
+      "dialogue_id": null,
+      "exercise_type": "quick_response_3s",
+      "prompt_text": "請問需要滿油還車嗎？",
+      "prompt_audio_url": "/audio/qa/q3s-79_q.mp3",
+      "prompt_en": "Do you have any questions about our fuel policy?",
+      "situation_tag": "租車自駕",
+      "options_json": null,
+      "correct_answer": "Yes, do I need to return the car with a full tank?",
+      "correct_answer_zh": "是的，請問還車時需要把油加滿嗎？",
+      "answer_audio_normal_url": "/audio/qa/q3s-79_a_normal.mp3",
+      "answer_audio_slow_url": "/audio/qa/q3s-79_a_slow.mp3",
+      "answer_audio_zh_url": "/audio/qa/q3s-79_a_zh.mp3",
+      "acceptable_answers_json": [
+        "Yes, do I need to return the car with a full tank?"
+      ],
+      "explanation_zh": "return the car with a full tank 就是滿油還車，也常簡稱為 full-to-full。",
+      "time_limit_sec": 3,
+      "sort_order": 79
+    },
+    {
+      "id": "q3s-80",
+      "scenario_id": "scn-car-rental",
+      "dialogue_id": null,
+      "exercise_type": "quick_response_3s",
+      "prompt_text": "可以把這些原本就有的刮痕標在檢查單上嗎？",
+      "prompt_audio_url": "/audio/qa/q3s-80_q.mp3",
+      "prompt_en": "Everything look okay with the vehicle?",
+      "situation_tag": "租車自駕",
+      "options_json": null,
+      "correct_answer": "Could you mark these existing scratches on the inspection sheet?",
+      "correct_answer_zh": "可以請您把這些原本的刮痕標記在車況檢查單上嗎？",
+      "answer_audio_normal_url": "/audio/qa/q3s-80_a_normal.mp3",
+      "answer_audio_slow_url": "/audio/qa/q3s-80_a_slow.mp3",
+      "answer_audio_zh_url": "/audio/qa/q3s-80_a_zh.mp3",
+      "acceptable_answers_json": [
+        "Could you mark these existing scratches on the inspection sheet?"
+      ],
+      "explanation_zh": "取車自保必背！existing scratches（原有刮痕）＋ inspection sheet（檢查單）。",
+      "time_limit_sec": 3,
+      "sort_order": 80
+    },
+    {
+      "id": "q3s-81",
+      "scenario_id": "scn-tickets",
+      "dialogue_id": null,
+      "exercise_type": "quick_response_3s",
+      "prompt_text": "請給我兩張成人票和一張學生票。",
+      "prompt_audio_url": "/audio/qa/q3s-81_q.mp3",
+      "prompt_en": "How many tickets can I get for you today?",
+      "situation_tag": "觀光購票",
+      "options_json": null,
+      "correct_answer": "Two adult tickets and one student ticket, please.",
+      "correct_answer_zh": "請給我兩張成人票和一張學生票。",
+      "answer_audio_normal_url": "/audio/qa/q3s-81_a_normal.mp3",
+      "answer_audio_slow_url": "/audio/qa/q3s-81_a_slow.mp3",
+      "answer_audio_zh_url": "/audio/qa/q3s-81_a_zh.mp3",
+      "acceptable_answers_json": [
+        "Two adult tickets and one student ticket, please."
+      ],
+      "explanation_zh": "景點售票口最直覺的點票句型，可隨時替換 child / senior ticket。",
+      "time_limit_sec": 3,
+      "sort_order": 81
+    },
+    {
+      "id": "q3s-82",
+      "scenario_id": "scn-tickets",
+      "dialogue_id": null,
+      "exercise_type": "quick_response_3s",
+      "prompt_text": "請問有中文的語音導覽機嗎？",
+      "prompt_audio_url": "/audio/qa/q3s-82_q.mp3",
+      "prompt_en": "Would you like to rent an audio guide for the museum?",
+      "situation_tag": "觀光購票",
+      "options_json": null,
+      "correct_answer": "Yes, do you have one in Mandarin Chinese?",
+      "correct_answer_zh": "好，請問有中文版的嗎？",
+      "answer_audio_normal_url": "/audio/qa/q3s-82_a_normal.mp3",
+      "answer_audio_slow_url": "/audio/qa/q3s-82_a_slow.mp3",
+      "answer_audio_zh_url": "/audio/qa/q3s-82_a_zh.mp3",
+      "acceptable_answers_json": [
+        "Yes, do you have one in Mandarin Chinese?"
+      ],
+      "explanation_zh": "講 Mandarin Chinese 比只講 Chinese 更精準，能避免拿到粵語導覽。",
+      "time_limit_sec": 3,
+      "sort_order": 82
+    },
+    {
+      "id": "q3s-83",
+      "scenario_id": "scn-tickets",
+      "dialogue_id": null,
+      "exercise_type": "quick_response_3s",
+      "prompt_text": "請問現在排隊大概要等多久？",
+      "prompt_audio_url": "/audio/qa/q3s-83_q.mp3",
+      "prompt_en": "We also offer skip-the-line passes if you are in a hurry.",
+      "situation_tag": "觀光購票",
+      "options_json": null,
+      "correct_answer": "How long is the wait right now?",
+      "correct_answer_zh": "請問現在排隊大概要等多久？",
+      "answer_audio_normal_url": "/audio/qa/q3s-83_a_normal.mp3",
+      "answer_audio_slow_url": "/audio/qa/q3s-83_a_slow.mp3",
+      "answer_audio_zh_url": "/audio/qa/q3s-83_a_zh.mp3",
+      "acceptable_answers_json": [
+        "How long is the wait right now?"
+      ],
+      "explanation_zh": "先問清排隊時間再決定要不要花錢買快速通關，在餐廳候位也一樣好用。",
+      "time_limit_sec": 3,
+      "sort_order": 83
+    },
+    {
+      "id": "q3s-84",
+      "scenario_id": "scn-tickets",
+      "dialogue_id": null,
+      "exercise_type": "quick_response_3s",
+      "prompt_text": "了解，請問置物櫃在哪裡？",
+      "prompt_audio_url": "/audio/qa/q3s-84_q.mp3",
+      "prompt_en": "Large backpacks need to be stored before entering the galleries.",
+      "situation_tag": "觀光購票",
+      "options_json": null,
+      "correct_answer": "Got it. Where can I find the lockers?",
+      "correct_answer_zh": "了解，請問置物櫃在哪裡？",
+      "answer_audio_normal_url": "/audio/qa/q3s-84_a_normal.mp3",
+      "answer_audio_slow_url": "/audio/qa/q3s-84_a_slow.mp3",
+      "answer_audio_zh_url": "/audio/qa/q3s-84_a_zh.mp3",
+      "acceptable_answers_json": [
+        "Got it. Where can I find the lockers?"
+      ],
+      "explanation_zh": "Where can I find...? 是問路、找設施最禮貌自然的美式開頭。",
+      "time_limit_sec": 3,
+      "sort_order": 84
+    },
+    {
+      "id": "q3s-85",
+      "scenario_id": "scn-currency",
+      "dialogue_id": null,
+      "exercise_type": "quick_response_3s",
+      "prompt_text": "請問今天的匯率是多少？有收手續費嗎？",
+      "prompt_audio_url": "/audio/qa/q3s-85_q.mp3",
+      "prompt_en": "Hello! How much would you like to exchange today?",
+      "situation_tag": "換匯退稅",
+      "options_json": null,
+      "correct_answer": "What's today's exchange rate, and do you charge a commission?",
+      "correct_answer_zh": "請問今天的匯率是多少？有收手續費嗎？",
+      "answer_audio_normal_url": "/audio/qa/q3s-85_a_normal.mp3",
+      "answer_audio_slow_url": "/audio/qa/q3s-85_a_slow.mp3",
+      "answer_audio_zh_url": "/audio/qa/q3s-85_a_zh.mp3",
+      "acceptable_answers_json": [
+        "What's today's exchange rate, and do you charge a commission?"
+      ],
+      "explanation_zh": "掏出鈔票前先問清 exchange rate 與 commission，避免換完後悔。",
+      "time_limit_sec": 3,
+      "sort_order": 85
+    },
+    {
+      "id": "q3s-86",
+      "scenario_id": "scn-currency",
+      "dialogue_id": null,
+      "exercise_type": "quick_response_3s",
+      "prompt_text": "可以幫我搭配一些小額面鈔嗎？",
+      "prompt_audio_url": "/audio/qa/q3s-86_q.mp3",
+      "prompt_en": "How would you like your cash?",
+      "situation_tag": "換匯退稅",
+      "options_json": null,
+      "correct_answer": "Could I get a mix of small bills, please?",
+      "correct_answer_zh": "可以給我一些小額面鈔嗎？",
+      "answer_audio_normal_url": "/audio/qa/q3s-86_a_normal.mp3",
+      "answer_audio_slow_url": "/audio/qa/q3s-86_a_slow.mp3",
+      "answer_audio_zh_url": "/audio/qa/q3s-86_a_zh.mp3",
+      "acceptable_answers_json": [
+        "Could I get a mix of small bills, please?"
+      ],
+      "explanation_zh": "換匯或領錢時聽懂 How would you like your cash?（想要什麼面額），秒回 small bills！",
+      "time_limit_sec": 3,
+      "sort_order": 86
+    },
+    {
+      "id": "q3s-87",
+      "scenario_id": "scn-currency",
+      "dialogue_id": null,
+      "exercise_type": "quick_response_3s",
+      "prompt_text": "請用當地貨幣幫我刷卡。",
+      "prompt_audio_url": "/audio/qa/q3s-87_q.mp3",
+      "prompt_en": "Would you like to pay in euros or your home currency?",
+      "situation_tag": "換匯退稅",
+      "options_json": null,
+      "correct_answer": "Please charge me in the local currency.",
+      "correct_answer_zh": "請以當地貨幣幫我刷卡結帳。",
+      "answer_audio_normal_url": "/audio/qa/q3s-87_a_normal.mp3",
+      "answer_audio_slow_url": "/audio/qa/q3s-87_a_slow.mp3",
+      "answer_audio_zh_url": "/audio/qa/q3s-87_a_zh.mp3",
+      "acceptable_answers_json": [
+        "Please charge me in the local currency."
+      ],
+      "explanation_zh": "避開刷卡機 DCC 匯差陷阱，全球通用省錢口訣。",
+      "time_limit_sec": 3,
+      "sort_order": 87
+    },
+    {
+      "id": "q3s-88",
+      "scenario_id": "scn-currency",
+      "dialogue_id": null,
+      "exercise_type": "quick_response_3s",
+      "prompt_text": "請問這筆消費符合退稅資格嗎？",
+      "prompt_audio_url": "/audio/qa/q3s-88_q.mp3",
+      "prompt_en": "Is there anything else I can help you with at checkout?",
+      "situation_tag": "換匯退稅",
+      "options_json": null,
+      "correct_answer": "Does this purchase qualify for a VAT tax refund?",
+      "correct_answer_zh": "請問這筆消費符合退稅資格嗎？",
+      "answer_audio_normal_url": "/audio/qa/q3s-88_a_normal.mp3",
+      "answer_audio_slow_url": "/audio/qa/q3s-88_a_slow.mp3",
+      "answer_audio_zh_url": "/audio/qa/q3s-88_a_zh.mp3",
+      "acceptable_answers_json": [
+        "Does this purchase qualify for a VAT tax refund?"
+      ],
+      "explanation_zh": "qualify for（符合資格）是詢問退稅、折扣或會員優惠的超好用動詞片語。",
+      "time_limit_sec": 3,
+      "sort_order": 88
+    },
+    {
+      "id": "q3s-89",
+      "scenario_id": "scn-clinic",
+      "dialogue_id": null,
+      "exercise_type": "quick_response_3s",
+      "prompt_text": "我沒有當地健保，會先自費再申請旅平險理賠。",
+      "prompt_audio_url": "/audio/qa/q3s-89_q.mp3",
+      "prompt_en": "May I see your local health insurance card?",
+      "situation_tag": "海外就醫",
+      "options_json": null,
+      "correct_answer": "I'll pay out of pocket and claim it through my travel insurance.",
+      "correct_answer_zh": "我會先自費，再向我的旅遊險申請理賠。",
+      "answer_audio_normal_url": "/audio/qa/q3s-89_a_normal.mp3",
+      "answer_audio_slow_url": "/audio/qa/q3s-89_a_slow.mp3",
+      "answer_audio_zh_url": "/audio/qa/q3s-89_a_zh.mp3",
+      "acceptable_answers_json": [
+        "I'll pay out of pocket and claim it through my travel insurance."
+      ],
+      "explanation_zh": "海外診所掛號必背！pay out of pocket 代表先自費結清。",
+      "time_limit_sec": 3,
+      "sort_order": 89
+    },
+    {
+      "id": "q3s-90",
+      "scenario_id": "scn-clinic",
+      "dialogue_id": null,
+      "exercise_type": "quick_response_3s",
+      "prompt_text": "我從昨晚開始發燒而且肚子絞痛。",
+      "prompt_audio_url": "/audio/qa/q3s-90_q.mp3",
+      "prompt_en": "What brings you in today?",
+      "situation_tag": "海外就醫",
+      "options_json": null,
+      "correct_answer": "I've had a fever and stomach cramps since last night.",
+      "correct_answer_zh": "我從昨晚開始發燒而且肚子絞痛。",
+      "answer_audio_normal_url": "/audio/qa/q3s-90_a_normal.mp3",
+      "answer_audio_slow_url": "/audio/qa/q3s-90_a_slow.mp3",
+      "answer_audio_zh_url": "/audio/qa/q3s-90_a_zh.mp3",
+      "acceptable_answers_json": [
+        "I've had a fever and stomach cramps since last night."
+      ],
+      "explanation_zh": "醫師問 What brings you in today? 就是問「今天哪裡不舒服」，用 I've had... since... 精準交代起點。",
+      "time_limit_sec": 3,
+      "sort_order": 90
+    },
+    {
+      "id": "q3s-91",
+      "scenario_id": "scn-clinic",
+      "dialogue_id": null,
+      "exercise_type": "quick_response_3s",
+      "prompt_text": "有，我對盤尼西林和阿斯匹靈過敏。",
+      "prompt_audio_url": "/audio/qa/q3s-91_q.mp3",
+      "prompt_en": "Do you have any drug allergies?",
+      "situation_tag": "海外就醫",
+      "options_json": null,
+      "correct_answer": "Yes, I'm allergic to penicillin and aspirin.",
+      "correct_answer_zh": "有，我對盤尼西林和阿斯匹靈過敏。",
+      "answer_audio_normal_url": "/audio/qa/q3s-91_a_normal.mp3",
+      "answer_audio_slow_url": "/audio/qa/q3s-91_a_slow.mp3",
+      "answer_audio_zh_url": "/audio/qa/q3s-91_a_zh.mp3",
+      "acceptable_answers_json": [
+        "Yes, I'm allergic to penicillin and aspirin."
+      ],
+      "explanation_zh": "若沒有藥物過敏，可以直接秒答 \"No known drug allergies.\"。",
+      "time_limit_sec": 3,
+      "sort_order": 91
+    },
+    {
+      "id": "q3s-92",
+      "scenario_id": "scn-clinic",
+      "dialogue_id": null,
+      "exercise_type": "quick_response_3s",
+      "prompt_text": "可以給我明細收據和診斷證明申請旅平險理賠嗎？",
+      "prompt_audio_url": "/audio/qa/q3s-92_q.mp3",
+      "prompt_en": "Is there anything else you need before checking out?",
+      "situation_tag": "海外就醫",
+      "options_json": null,
+      "correct_answer": "Could I get an itemized receipt and a doctor's note for my insurance claim?",
+      "correct_answer_zh": "可以給我一份明細收據和診斷證明，讓我申請保險理賠嗎？",
+      "answer_audio_normal_url": "/audio/qa/q3s-92_a_normal.mp3",
+      "answer_audio_slow_url": "/audio/qa/q3s-92_a_slow.mp3",
+      "answer_audio_zh_url": "/audio/qa/q3s-92_a_zh.mp3",
+      "acceptable_answers_json": [
+        "Could I get an itemized receipt and a doctor's note for my insurance claim?"
+      ],
+      "explanation_zh": "離開診所前務必確認拿到這兩份文件，回國理賠才不會卡關。",
+      "time_limit_sec": 3,
+      "sort_order": 92
     }
   ],
   "users": [
@@ -8742,6 +11041,15 @@
         "loop_playlist": true
       },
       "created_at": "2026-11-25T11:00:00.000Z"
+    },
+    {
+      "id": "pl-travel-advanced",
+      "user_id": null,
+      "title_zh": "🧳 旅遊進階自救：租車、購票、換匯與海外就醫磨耳朵",
+      "description_zh": "精選 4 大進階旅遊自救情境核心對話與 8 組高頻 3 秒快問快答，搭機前循環聽熟租車保險、刷卡退稅與海外診所理賠必背金句。",
+      "is_system": true,
+      "default_loop_pattern": "en_normal_en_slow_zh",
+      "created_at": "2026-12-08T05:00:00.000Z"
     }
   ],
   "playlist_items": [
@@ -9350,6 +11658,134 @@
       "item_type": "exercise",
       "item_id": "q3s-75",
       "playlist_id": "pl-workplace-pro",
+      "sort_order": 16,
+      "is_system": true
+    },
+    {
+      "id": "pli-trvadv-t-1",
+      "playlist_id": "pl-travel-advanced",
+      "item_type": "dialogue_turn",
+      "item_id": "turn-car-2",
+      "sort_order": 1,
+      "is_system": true
+    },
+    {
+      "id": "pli-trvadv-t-2",
+      "playlist_id": "pl-travel-advanced",
+      "item_type": "dialogue_turn",
+      "item_id": "turn-car-4",
+      "sort_order": 2,
+      "is_system": true
+    },
+    {
+      "id": "pli-trvadv-t-3",
+      "playlist_id": "pl-travel-advanced",
+      "item_type": "dialogue_turn",
+      "item_id": "turn-tkt-2",
+      "sort_order": 3,
+      "is_system": true
+    },
+    {
+      "id": "pli-trvadv-t-4",
+      "playlist_id": "pl-travel-advanced",
+      "item_type": "dialogue_turn",
+      "item_id": "turn-tkt-6",
+      "sort_order": 4,
+      "is_system": true
+    },
+    {
+      "id": "pli-trvadv-t-5",
+      "playlist_id": "pl-travel-advanced",
+      "item_type": "dialogue_turn",
+      "item_id": "turn-cur-2",
+      "sort_order": 5,
+      "is_system": true
+    },
+    {
+      "id": "pli-trvadv-t-6",
+      "playlist_id": "pl-travel-advanced",
+      "item_type": "dialogue_turn",
+      "item_id": "turn-cur-6",
+      "sort_order": 6,
+      "is_system": true
+    },
+    {
+      "id": "pli-trvadv-t-7",
+      "playlist_id": "pl-travel-advanced",
+      "item_type": "dialogue_turn",
+      "item_id": "turn-cln-4",
+      "sort_order": 7,
+      "is_system": true
+    },
+    {
+      "id": "pli-trvadv-t-8",
+      "playlist_id": "pl-travel-advanced",
+      "item_type": "dialogue_turn",
+      "item_id": "turn-cln-8",
+      "sort_order": 8,
+      "is_system": true
+    },
+    {
+      "id": "pli-trvadv-q-1",
+      "playlist_id": "pl-travel-advanced",
+      "item_type": "exercise",
+      "item_id": "q3s-77",
+      "sort_order": 9,
+      "is_system": true
+    },
+    {
+      "id": "pli-trvadv-q-2",
+      "playlist_id": "pl-travel-advanced",
+      "item_type": "exercise",
+      "item_id": "q3s-80",
+      "sort_order": 10,
+      "is_system": true
+    },
+    {
+      "id": "pli-trvadv-q-3",
+      "playlist_id": "pl-travel-advanced",
+      "item_type": "exercise",
+      "item_id": "q3s-82",
+      "sort_order": 11,
+      "is_system": true
+    },
+    {
+      "id": "pli-trvadv-q-4",
+      "playlist_id": "pl-travel-advanced",
+      "item_type": "exercise",
+      "item_id": "q3s-83",
+      "sort_order": 12,
+      "is_system": true
+    },
+    {
+      "id": "pli-trvadv-q-5",
+      "playlist_id": "pl-travel-advanced",
+      "item_type": "exercise",
+      "item_id": "q3s-86",
+      "sort_order": 13,
+      "is_system": true
+    },
+    {
+      "id": "pli-trvadv-q-6",
+      "playlist_id": "pl-travel-advanced",
+      "item_type": "exercise",
+      "item_id": "q3s-87",
+      "sort_order": 14,
+      "is_system": true
+    },
+    {
+      "id": "pli-trvadv-q-7",
+      "playlist_id": "pl-travel-advanced",
+      "item_type": "exercise",
+      "item_id": "q3s-89",
+      "sort_order": 15,
+      "is_system": true
+    },
+    {
+      "id": "pli-trvadv-q-8",
+      "playlist_id": "pl-travel-advanced",
+      "item_type": "exercise",
+      "item_id": "q3s-92",
       "sort_order": 16,
       "is_system": true
     }

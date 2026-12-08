@@ -140,7 +140,11 @@ export function pickRoleplayVoice(
   if (scn === 'scn-airport' || scn === 'scn-customs' || role.includes('officer')) return 'apollo';
   if (scn === 'scn-hotel') return 'luna';
   if (scn === 'scn-restaurant' || scn === 'scn-coffee') return 'orion';
-  if (scn === 'scn-pharmacy' || role.includes('pharmacist')) return 'arcas';
+  if (scn === 'scn-pharmacy' || scn === 'scn-health' || role.includes('pharmacist')) return 'arcas';
+  if (scn === 'scn-car-rental' || role.includes('rental')) return 'orion';
+  if (scn === 'scn-tickets' || role.includes('ticket')) return 'thalia';
+  if (scn === 'scn-currency' || role.includes('teller') || role.includes('cashier')) return 'asteria';
+  if (scn === 'scn-clinic' || role.includes('doctor') || role.includes('patel')) return 'arcas';
   if (scn === 'scn-shopping') return 'asteria';
 
   // Heuristic gender cues for custom scenarios
