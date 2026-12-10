@@ -105,7 +105,7 @@ export function OfflinePackPanel({ onCacheUpdated }: OfflinePackPanelProps) {
     try {
       await clearAudioCache(true);
       await refreshStats();
-      setStatusMessage('已清除選配課程音檔，並保留 22 支隨身急救卡語音。');
+      setStatusMessage(`已清除選配課程音檔，並保留 ${packs[0].urls.length} 支隨身急救卡語音。`);
     } finally {
       setClearing(false);
     }
@@ -264,7 +264,9 @@ export function OfflinePackPanel({ onCacheUpdated }: OfflinePackPanelProps) {
 
       {optionalCachedCount > 0 && (
         <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-xs text-slate-500">
-          <span>若想釋放手機空間，可清除選配音檔（系統會自動保留 22 支急救卡語音）。</span>
+          <span>
+            若想釋放手機空間，可清除選配音檔（系統會自動保留 {packs[0].urls.length} 支急救卡語音）。
+          </span>
           <button
             onClick={handleClearOptional}
             disabled={clearing || Boolean(activePackId)}
