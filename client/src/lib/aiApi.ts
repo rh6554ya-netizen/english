@@ -8,6 +8,7 @@ import type {
   AiTutorPageContext,
   DifficultyLevel,
   PronunciationAssessment,
+  WritingAssessment,
 } from '../../../shared/types';
 
 const CUSTOM_WORKER_KEY = 'echospeak_ai_worker_url_override';
@@ -71,6 +72,10 @@ export interface PronunciationAssessResult extends PronunciationAssessment {
   quota: AiQuotaStatus;
 }
 
+export interface WritingAssessResult extends WritingAssessment {
+  quota: AiQuotaStatus;
+}
+
 async function aiRequest<T>(path: string, body?: unknown, method: 'GET' | 'POST' = 'POST'): Promise<T> {
   const base = getAiApiBase();
   if (!base) {
@@ -128,6 +133,16 @@ export const aiApi = {
     audioMimeType: string;
     scenarioTitle?: string;
   }) => aiRequest<PronunciationAssessResult>('/api/ai/pronunciation/assess', payload),
+
+  assessWriting: (payload: {
+    promptZh: string;
+    taskRequirements?: string[];
+    scenarioTitle?: string;
+    difficultyLevel?: DifficultyLevel;
+    referenceAnswers?: string[];
+    keyExpressions?: string[];
+    userText: string;
+  }) => aiRequest<WritingAssessResult>('/api/ai/writing/assess', payload),
 
   askTutor: (payload: {
     history: { role: 'assistant' | 'user'; text: string }[];

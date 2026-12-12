@@ -4,6 +4,7 @@ import {
   BookOpen,
   Bot,
   CheckCircle2,
+  ClipboardCheck,
   Cloud,
   Database,
   Download,
@@ -31,6 +32,7 @@ import { AiTutorWidget } from './AiTutorWidget';
 const NAV_ITEMS = [
   { to: '/', label: '學習總覽', icon: LayoutDashboard, end: true },
   { to: '/ai-roleplay', label: 'AI 口說實戰', icon: Bot },
+  { to: '/exams', label: '聽說讀寫測驗', icon: ClipboardCheck },
   { to: '/scenarios', label: '情境課程館', icon: BookOpen },
   { to: '/loop-player', label: '磨耳朵播放', icon: Headphones },
   { to: '/quick-drill', label: '3秒反應訓練', icon: Zap },

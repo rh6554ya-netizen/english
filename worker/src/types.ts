@@ -119,6 +119,19 @@ export interface PronunciationAssessResponse {
   quota: QuotaStatus;
 }
 
+export interface WritingAssessResponse {
+  overall_score: number;
+  grammar_score: number;
+  naturalness_score: number;
+  task_score: number;
+  corrected_en: string;
+  native_upgrade_en: string;
+  grammar_notes_zh: string[];
+  strengths_zh: string[];
+  suggestion_zh: string;
+  quota: QuotaStatus;
+}
+
 export interface TutorHistoryItem {
   role: 'assistant' | 'user';
   text: string;

@@ -13,6 +13,7 @@ import { SrsVaultPage } from './pages/SrsVaultPage';
 import { AdminPage } from './pages/AdminPage';
 import { AiRoleplayPage } from './pages/AiRoleplayPage';
 import { ChallengesPage } from './pages/ChallengesPage';
+import { ExamCenterPage } from './pages/ExamCenterPage';
 
 const useHashRouter = import.meta.env.VITE_USE_HASH_ROUTER === 'true';
 
@@ -34,6 +35,7 @@ export default function App() {
               <Route path="/srs" element={<SrsVaultPage />} />
               <Route path="/ai-roleplay" element={<AiRoleplayPage />} />
               <Route path="/challenges" element={<ChallengesPage />} />
+              <Route path="/exams" element={<ExamCenterPage />} />
               <Route path="/admin" element={<AdminPage />} />
             </Route>
           </Routes>

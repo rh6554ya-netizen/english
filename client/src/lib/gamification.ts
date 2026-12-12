@@ -293,6 +293,34 @@ export const ACHIEVEMENT_BADGES: AchievementBadgeSpec[] = [
       target: 7,
     }),
   },
+  {
+    id: 'four-skill-challenger',
+    emoji: '🎯',
+    title_zh: '聽說讀寫初體驗',
+    desc_zh: '完成第 1 次「聽說讀寫測驗中心」任一模式測驗',
+    category: 'challenge',
+    checkUnlocked: ({ logs }) => {
+      const c = logs.filter((l) => l.activity_type === 'four_skill_exam').length;
+      return { unlocked: c >= 1, current: Math.min(c, 1), target: 1 };
+    },
+  },
+  {
+    id: 'four-skill-master',
+    emoji: '🏅',
+    title_zh: '四維實力達人',
+    desc_zh: '在「四合一綜合模擬考」取得 80 分以上佳績',
+    category: 'challenge',
+    checkUnlocked: ({ logs }) => {
+      const best = logs
+        .filter(
+          (l) =>
+            l.activity_type === 'four_skill_exam' &&
+            (l.detail_json?.mode === 'comprehensive' || l.target_id === 'comprehensive')
+        )
+        .reduce((m, l) => Math.max(m, l.score || 0), 0);
+      return { unlocked: best >= 80, current: Math.min(best, 80), target: 80 };
+    },
+  },
 ];
 
 export interface ComputedGamification {

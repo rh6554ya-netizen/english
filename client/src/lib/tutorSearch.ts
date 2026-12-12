@@ -12,6 +12,7 @@ const PAGE_NAME_MAP: Record<string, string> = {
   '/patterns': '句型與美式升級',
   '/survival': '隨身急救卡',
   '/challenges': '7 天衝刺＆成就',
+  '/exams': '聽說讀寫測驗中心',
   '/srs': 'SRS 複習庫',
   '/admin': '內容後台 CMS',
 };
@@ -202,8 +203,14 @@ export function getQuickQuestionsForPage(pathname: string): string[] {
     case '/challenges':
       return [
         '7 天旅遊衝刺營每天大概需要花多久？',
-        '站內 12 枚成就徽章要怎麼解鎖？',
+        '站內 14 枚成就徽章要怎麼解鎖？',
         '登入 Google 後進度會同步到手機嗎？',
+      ];
+    case '/exams':
+      return [
+        '四合一模擬考跟單項聽說讀寫測驗差在哪？',
+        '沒登入 Google 可以考口說跟寫作測驗嗎？',
+        '測驗考完的錯題或範文怎麼存到 SRS 複習？',
       ];
     case '/srs':
       return [

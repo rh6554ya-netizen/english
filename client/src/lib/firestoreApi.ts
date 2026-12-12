@@ -15,6 +15,10 @@ import type {
   Category,
   ContentSource,
   DatabaseState,
+  ExamHistoryRecord,
+  ExamMode,
+  ExamSkillBreakdown,
+  ExamTopicFilter,
   Exercise,
   Expression,
   ExpressionGroup,
@@ -1702,5 +1706,39 @@ export const firestoreApi = {
       .saveUserDocs('user_gamification', [record as unknown as Record<string, unknown>])
       .catch(() => {});
     return { gamification: record };
+  },
+
+  async getExamHistory(): Promise<{ records: ExamHistoryRecord[] }> {
+    await browserStore.ensureLoaded();
+    const uid = browserStore.getActiveUserId();
+    const usr = browserStore.getUserScopedState();
+    const records: ExamHistoryRecord[] = usr.user_practice_logs
+      .filter((l) => l.user_id === uid && l.activity_type === 'four_skill_exam')
+      .sort((a, b) => b.created_at.localeCompare(a.created_at))
+      .slice(0, 30)
+      .map((l) => {
+        const d = (l.detail_json || {}) as Record<string, unknown>;
+        return {
+          id: l.id,
+          mode: (typeof d.mode === 'string' ? d.mode : 'comprehensive') as ExamMode,
+          topic: (typeof d.topic === 'string' ? d.topic : 'all') as ExamTopicFilter,
+          difficulty: (typeof d.difficulty === 'string' ? d.difficulty : 'all') as
+            | 'all'
+            | 'zero_basis'
+            | 'beginner'
+            | 'intermediate',
+          overall_score: typeof l.score === 'number' ? l.score : 0,
+          skill_scores:
+            d.skill_scores && typeof d.skill_scores === 'object'
+              ? (d.skill_scores as ExamSkillBreakdown)
+              : {},
+          total_questions: typeof d.total_questions === 'number' ? d.total_questions : 0,
+          duration_seconds: l.duration_seconds || 0,
+          grading_engine:
+            d.grading_engine === 'ai' || d.grading_engine === 'hybrid' ? d.grading_engine : 'local',
+          created_at: l.created_at,
+        };
+      });
+    return { records };
   },
 };

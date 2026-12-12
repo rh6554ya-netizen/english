@@ -246,6 +246,7 @@ const httpApi = {
   deleteAiSession: (id: string) => firestoreApi.deleteAiSession(id),
   getGamificationSnapshot: () => firestoreApi.getGamificationSnapshot(),
   startTravelSprint: () => firestoreApi.startTravelSprint(),
+  getExamHistory: () => firestoreApi.getExamHistory(),
 };
 
 export const api = USE_FIRESTORE_DIRECT ? firestoreApi : httpApi;

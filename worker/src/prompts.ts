@@ -316,3 +316,72 @@ Return ONLY valid JSON with this exact shape:
 
   return { systemInstruction, userPrompt };
 }
+
+export function buildWritingAssessPrompt(payload: {
+  promptZh: string;
+  taskRequirements?: string[];
+  scenarioTitle?: string;
+  difficultyLevel?: 'zero_basis' | 'beginner' | 'intermediate';
+  referenceAnswers?: string[];
+  keyExpressions?: string[];
+  userText: string;
+}): { systemInstruction: string; userPrompt: string } {
+  const reqText =
+    payload.taskRequirements && payload.taskRequirements.length > 0
+      ? payload.taskRequirements.map((r, i) => `${i + 1}. ${r}`).join('\n')
+      : '(Express the prompt clearly and naturally in American English.)';
+  const refText =
+    payload.referenceAnswers && payload.referenceAnswers.length > 0
+      ? payload.referenceAnswers.map((r) => `- ${r}`).join('\n')
+      : '(None provided)';
+  const keyText =
+    payload.keyExpressions && payload.keyExpressions.length > 0
+      ? payload.keyExpressions.join(', ')
+      : '(None)';
+
+  const systemInstruction = `You are a supportive American English writing & communication coach grading a Taiwanese learner's written response in EchoSpeak's 4-skill exam.
+Focus on:
+1. Task completion (did they cover the requested points clearly?).
+2. Grammar & clarity (fix real errors without being overly pedantic).
+3. Natural American tone (polite hedging, softening, idiomatic everyday/workplace phrasing instead of stiff textbook English).
+Output ONLY valid JSON. All Chinese text MUST use Traditional Chinese (繁體中文, Taiwan usage).`;
+
+  const userPrompt = `Writing Task Prompt (Traditional Chinese):
+${payload.promptZh}
+
+Scenario / Topic: ${payload.scenarioTitle || 'Everyday American English'}
+Difficulty Level: ${payload.difficultyLevel || 'beginner'}
+Required Points:
+${reqText}
+
+Reference High-Score Example(s):
+${refText}
+
+Helpful Key Expressions: ${keyText}
+
+Learner's Submitted English Writing:
+"${payload.userText}"
+
+Return ONLY valid JSON matching this exact shape:
+{
+  "overall_score": 84,
+  "grammar_score": 82,
+  "naturalness_score": 80,
+  "task_score": 90,
+  "corrected_en": "Minimally corrected version of the learner's own English (preserve their structure; if already correct, return their cleaned sentence)",
+  "native_upgrade_en": "How a native American speaker would naturally write this response",
+  "grammar_notes_zh": [
+    "具體文法或用字修正說明（繁體中文，若文法無誤可填 1 句肯定說明）"
+  ],
+  "strengths_zh": [
+    "寫得好的具體優點 1（繁體中文）"
+  ],
+  "suggestion_zh": "1-2句鼓勵且具體的下一步寫作建議（繁體中文）"
+}
+
+Scoring rules:
+- If the learner wrote off-topic gibberish, mostly Chinese, or fewer than 3 meaningful English words, give low scores (10-35) and gently explain what is missing.
+- Keep grammar_notes_zh to 1-3 concise bullets and strengths_zh to 1-2 concise bullets.`;
+
+  return { systemInstruction, userPrompt };
+}

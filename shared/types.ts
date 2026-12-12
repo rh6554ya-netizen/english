@@ -242,7 +242,8 @@ export interface UserPracticeLog {
     | 'quiz'
     | 'srs_review'
     | 'ai_roleplay'
-    | 'pronunciation_check';
+    | 'pronunciation_check'
+    | 'four_skill_exam';
   target_type: 'scenario' | 'dialogue' | 'playlist' | null;
   target_id: string | null;
   duration_seconds: number;
@@ -337,6 +338,51 @@ export interface PronunciationAssessment {
   word_feedback: PronunciationWordFeedback[];
   linking_tips_zh: string[];
   encouragement_zh: string;
+}
+
+/* ===== Four-Skill Assessment Center (Listening, Speaking, Reading, Writing) ===== */
+
+export type ExamSkill = 'listening' | 'speaking' | 'reading' | 'writing';
+export type ExamMode = 'comprehensive' | ExamSkill;
+export type ExamTopicFilter =
+  | 'all'
+  | 'travel'
+  | 'daily'
+  | 'shopping'
+  | 'social'
+  | 'business-workplace';
+
+export interface WritingAssessment {
+  overall_score: number;
+  grammar_score: number;
+  naturalness_score: number;
+  task_score: number;
+  corrected_en: string;
+  native_upgrade_en: string;
+  grammar_notes_zh: string[];
+  strengths_zh: string[];
+  suggestion_zh: string;
+  graded_by?: 'ai' | 'local';
+}
+
+export interface ExamSkillBreakdown {
+  listening?: number | null;
+  speaking?: number | null;
+  reading?: number | null;
+  writing?: number | null;
+}
+
+export interface ExamHistoryRecord {
+  id: string;
+  mode: ExamMode;
+  topic: ExamTopicFilter;
+  difficulty: 'all' | DifficultyLevel;
+  overall_score: number;
+  skill_scores: ExamSkillBreakdown;
+  total_questions: number;
+  duration_seconds: number;
+  grading_engine: 'ai' | 'local' | 'hybrid';
+  created_at: string;
 }
 
 export interface UnlockedBadgeRecord {

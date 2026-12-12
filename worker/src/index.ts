@@ -6,6 +6,7 @@ import {
   buildStartPrompt,
   buildTurnPrompt,
   buildTutorPrompt,
+  buildWritingAssessPrompt,
 } from './prompts';
 import { consumeQuota, consumeTtsQuota, getQuotaStatus } from './rateLimit';
 import {
@@ -30,6 +31,7 @@ import type {
   TutorChatResponse,
   TutorHistoryItem,
   TutorPageContext,
+  WritingAssessResponse,
 } from './types';
 
 const MAX_AUDIO_BASE64_LEN = 3_500_000; // ~2.6 MB raw audio
@@ -587,6 +589,97 @@ export default {
             suggested_actions: safeActions,
             client_commands: safeCommands,
             follow_up_questions: safeFollowUps,
+            quota,
+          },
+          200,
+          cors,
+          quota
+        );
+      }
+
+      // 6. Writing Exam AI Grading (Four-Skill Assessment Center)
+      if (path === '/api/ai/writing/assess') {
+        const promptZh =
+          typeof payload.promptZh === 'string' ? payload.promptZh.trim().slice(0, 600) : '';
+        const userText =
+          typeof payload.userText === 'string' ? payload.userText.trim().slice(0, 1500) : '';
+        const scenarioTitle =
+          typeof payload.scenarioTitle === 'string'
+            ? payload.scenarioTitle.trim().slice(0, 120)
+            : undefined;
+        const difficultyLevel =
+          payload.difficultyLevel === 'zero_basis' ||
+          payload.difficultyLevel === 'beginner' ||
+          payload.difficultyLevel === 'intermediate'
+            ? payload.difficultyLevel
+            : 'beginner';
+        const taskRequirements = Array.isArray(payload.taskRequirements)
+          ? payload.taskRequirements
+              .filter((r): r is string => typeof r === 'string' && r.trim().length > 0)
+              .slice(0, 6)
+              .map((r) => r.trim().slice(0, 140))
+          : [];
+        const referenceAnswers = Array.isArray(payload.referenceAnswers)
+          ? payload.referenceAnswers
+              .filter((r): r is string => typeof r === 'string' && r.trim().length > 0)
+              .slice(0, 3)
+              .map((r) => r.trim().slice(0, 400))
+          : [];
+        const keyExpressions = Array.isArray(payload.keyExpressions)
+          ? payload.keyExpressions
+              .filter((r): r is string => typeof r === 'string' && r.trim().length > 0)
+              .slice(0, 8)
+              .map((r) => r.trim().slice(0, 80))
+          : [];
+
+        if (!promptZh || !userText) {
+          return jsonResponse({ error: '缺少寫作題目或作答內容' }, 400, cors, quota);
+        }
+
+        const { systemInstruction, userPrompt } = buildWritingAssessPrompt({
+          promptZh,
+          taskRequirements,
+          scenarioTitle,
+          difficultyLevel,
+          referenceAnswers,
+          keyExpressions,
+          userText,
+        });
+
+        const result = await callGroqJson<Omit<WritingAssessResponse, 'quota'>>(env, {
+          systemInstruction,
+          userPrompt,
+          temperature: 0.3,
+        });
+
+        return jsonResponse(
+          {
+            overall_score: clampScore(result.overall_score, 75),
+            grammar_score: clampScore(result.grammar_score, 75),
+            naturalness_score: clampScore(result.naturalness_score, 75),
+            task_score: clampScore(result.task_score, 75),
+            corrected_en:
+              typeof result.corrected_en === 'string' && result.corrected_en.trim()
+                ? result.corrected_en.trim()
+                : userText,
+            native_upgrade_en:
+              typeof result.native_upgrade_en === 'string' && result.native_upgrade_en.trim()
+                ? result.native_upgrade_en.trim()
+                : referenceAnswers[0] || userText,
+            grammar_notes_zh: Array.isArray(result.grammar_notes_zh)
+              ? result.grammar_notes_zh
+                  .filter((n): n is string => typeof n === 'string' && n.trim().length > 0)
+                  .slice(0, 4)
+              : [],
+            strengths_zh: Array.isArray(result.strengths_zh)
+              ? result.strengths_zh
+                  .filter((s): s is string => typeof s === 'string' && s.trim().length > 0)
+                  .slice(0, 3)
+              : [],
+            suggestion_zh:
+              typeof result.suggestion_zh === 'string' && result.suggestion_zh.trim()
+                ? result.suggestion_zh.trim()
+                : '表達方向很清楚！多套用美式緩衝句型會讓語氣更自然流暢。',
             quota,
           },
           200,
