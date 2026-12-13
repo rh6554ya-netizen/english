@@ -145,6 +145,10 @@ export function pickRoleplayVoice(
   if (scn === 'scn-tickets' || role.includes('ticket')) return 'thalia';
   if (scn === 'scn-currency' || role.includes('teller') || role.includes('cashier')) return 'asteria';
   if (scn === 'scn-clinic' || role.includes('doctor') || role.includes('patel')) return 'arcas';
+  if (scn === 'scn-grocery' || role.includes('associate') || role.includes('grocery')) return 'thalia';
+  if (scn === 'scn-electronics' || role.includes('support') || role.includes('warranty')) return 'apollo';
+  if (scn === 'scn-cosmetics' || role.includes('beauty') || role.includes('advisor')) return 'luna';
+  if (scn === 'scn-returns' || role.includes('store manager')) return 'orion';
   if (scn === 'scn-shopping') return 'asteria';
 
   // Heuristic gender cues for custom scenarios

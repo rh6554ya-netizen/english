@@ -581,6 +581,98 @@ SERVICE CHARGE: For parties of 6 or more, an automatic 18% gratuity will be adde
       },
     ],
   },
+  {
+    id: 'rd-shopping-selfcheckout',
+    topic: 'shopping',
+    difficulty: 'beginner',
+    format: 'sign',
+    format_label_zh: '美國超市自助結帳告示',
+    title_zh: '超市自助結帳操作、折價券與秤重須知',
+    title_en: 'FRESH MART — Self-Checkout Quick Guide',
+    passage_en: `WELCOME TO SELF-CHECKOUT (15 ITEMS OR FEWER)
+• Scan each barcode under the red scanner light and place the item immediately in the bagging area so the weight sensor can register it.
+• Fresh produce priced per pound? Tap "Look Up Item" on the screen to weigh fruit or vegetables.
+• Paper or Digital Coupons: Scan all coupons BEFORE tapping "Pay Now." Limit one manufacturer coupon per item.
+• Machine beeping or wrinkled barcode won't scan? Press the "Call Attendant" button and a store associate will come right over to type in the code.`,
+    vocab_notes: [
+      { term: 'bagging area', meaning_zh: '裝袋秤重感應區' },
+      { term: 'priced per pound', meaning_zh: '按每磅計價' },
+      { term: 'Call Attendant', meaning_zh: '呼叫現場服務員' },
+    ],
+    questions: [
+      {
+        id: 'rd-shopping-selfcheckout-q1',
+        question_zh: '使用紙本或電子折價券（coupons）時，告示提醒什麼時候必須完成掃描？',
+        options: [
+          '在點選「Pay Now（立即付款）」之前掃描，且每件商品限用一張原廠折價券',
+          '刷完信用卡結帳後再拿去服務台折現',
+          '只有買超過 15 件商品才能使用折價券',
+          '必須把折價券直接放在裝袋區秤重',
+        ],
+        correct_index: 0,
+        explanation_zh:
+          '告示寫明 Scan all coupons BEFORE tapping "Pay Now." Limit one manufacturer coupon per item。',
+      },
+      {
+        id: 'rd-shopping-selfcheckout-q2',
+        question_zh: '如果商品條碼皺掉刷不過或機器一直嗶嗶叫，顧客應該怎麼做？',
+        options: [
+          '把商品直接裝袋帶走不需理會',
+          '按下螢幕上的「Call Attendant」按鈕，店員會過來協助手動輸入條碼',
+          '把整台自助結帳機電源關閉重開',
+          '改去秤重區重新稱量麵包重量',
+        ],
+        correct_index: 1,
+        explanation_zh:
+          '最後一點說明 Press the "Call Attendant" button and a store associate will come right over to type in the code。',
+      },
+    ],
+  },
+  {
+    id: 'rd-shopping-warranty',
+    topic: 'shopping',
+    difficulty: 'intermediate',
+    format: 'notice',
+    format_label_zh: '3C 產品保固與退換卡',
+    title_zh: '原廠一年保固條款、人損排除與預付退貨標籤',
+    title_en: 'APEX TECH — Limited 1-Year Product Warranty',
+    passage_en: `COVERAGE: Apex Tech warrants this device against manufacturing defects in materials and workmanship for one (1) year from the original date of purchase. Approved claims cover both parts and labor at no charge.
+EXCLUSIONS: This warranty does NOT cover accidental damage (such as cracked screens or liquid spills), normal wear and tear, or unauthorized repairs.
+HOW TO FILE A CLAIM: Please provide proof of purchase (receipt or online order confirmation) and the product serial number. For defective units within 30 days of purchase, we will email a prepaid return label and ship a brand-new replacement within 3–5 business days (a refurbished unit may be provided after 30 days).`,
+    vocab_notes: [
+      { term: 'parts and labor', meaning_zh: '零件與人工維修費' },
+      { term: 'accidental damage', meaning_zh: '人為意外損壞' },
+      { term: 'prepaid return label', meaning_zh: '預付郵資退貨標籤' },
+    ],
+    questions: [
+      {
+        id: 'rd-shopping-warranty-q1',
+        question_zh: '下列哪一種情況「不在」Apex Tech 一年原廠保固的涵蓋範圍內？',
+        options: [
+          '購買兩個月後因原廠製造瑕疵導致馬達停轉',
+          '正常使用下需要更換原廠瑕疵零件與維修工資',
+          '不小心手滑摔裂螢幕或打翻液體造成的人為意外損壞',
+          '在購買後 20 天內開箱發現無法開機',
+        ],
+        correct_index: 2,
+        explanation_zh:
+          'EXCLUSIONS 明確列出 This warranty does NOT cover accidental damage (such as cracked screens or liquid spills)。',
+      },
+      {
+        id: 'rd-shopping-warranty-q2',
+        question_zh: '如果商品在購買 30 天內發現原廠瑕疵，公司會怎麼處理？',
+        options: [
+          '要求顧客自付國際運費寄回維修',
+          '寄發預付郵資退貨標籤，並在 3 到 5 個工作天內寄出全新替換機',
+          '只退還店內購物金，不提供任何換貨',
+          '直接改寄一台整新品（refurbished unit）',
+        ],
+        correct_index: 1,
+        explanation_zh:
+          '文中說明 within 30 days of purchase, we will email a prepaid return label and ship a brand-new replacement within 3–5 business days。',
+      },
+    ],
+  },
 ];
 
 export const CURATED_WRITING_TASKS: CuratedWritingTask[] = [
@@ -845,5 +937,49 @@ export const CURATED_WRITING_TASKS: CuratedWritingTask[] = [
     min_words: 14,
     explanation_zh:
       '美商文化最看重「提早預警（flag early）」＋「給出明確新交期（by tomorrow at 3 PM）」，用 "quick heads-up" 開頭自然又不讓人恐慌。',
+  },
+  {
+    id: 'wr-shopping-warranty',
+    topic: 'shopping',
+    difficulty: 'intermediate',
+    scenario_title_zh: '3C 瑕疵保固與換新申請',
+    format_label_zh: '客服 Email / 訊息寫作',
+    prompt_zh:
+      '你兩個月前買的調理機／耳機突然故障不能用了，你手邊留有收據且商品仍在一年保固內。請寫 2 句專業禮貌的英文給客服，說明瑕疵狀況、附上購買證明，並詢問能否直接換新與提供預付郵資退貨標籤。',
+    task_requirements: [
+      '說明產品突然停止運作／有瑕疵（stopped working / defective）',
+      '指出仍在保固期內並有收據（under warranty / proof of purchase）',
+      '詢問能否換新（get a replacement）並索取預付郵資標籤（prepaid label）',
+    ],
+    key_expressions: ['stopped working', 'under warranty', 'get a replacement', 'prepaid label'],
+    reference_answers: [
+      "Hi, I bought this blender two months ago and it suddenly stopped working. It's still under warranty and I have the receipt—could I get a replacement and a prepaid label to return the defective unit?",
+      "Hello, the headphones I ordered two months ago are defective and stopped working. Since they're still under warranty and I have proof of purchase, could you arrange a replacement and send a prepaid return label?",
+    ],
+    min_words: 15,
+    explanation_zh:
+      '處理美國 3C 售後四大必備詞：under warranty（保固期內）、defective（有瑕疵）、replacement（換新機）、prepaid label（免運退貨標籤）。',
+  },
+  {
+    id: 'wr-shopping-refund',
+    topic: 'shopping',
+    difficulty: 'beginner',
+    scenario_title_zh: '網購瑕疵退貨與原卡全額退刷',
+    format_label_zh: '購物實戰寫作',
+    prompt_zh:
+      '你在美國電商買的耳機用了兩天左耳就壞了，你帶著電子收據與完好原廠盒到門市退貨。請寫 2 句英文向店員說明故障原因、要求全額退刷回原信用卡（不要購物金），並詢問多久會入帳。',
+    task_requirements: [
+      '說明耳機故障想退貨（return / faulty or defective）並提到有電子收據',
+      '明確要求退回原信用卡，不要店內購物金（refund to my card / instead of store credit）',
+      '詢問大概多久會收到退款（How long until I\'m reimbursed?）',
+    ],
+    key_expressions: ["I'd like to return", 'faulty', 'to my card', 'instead of store credit'],
+    reference_answers: [
+      "Hi, I'd like to return these headphones because they're faulty—the left side stopped working, and I have the email receipt. Could I get a refund to my card instead of store credit, and how long until I'm reimbursed?",
+      "Excuse me, I'd like to return these defective headphones with my email receipt and original box. Could you please refund it back to my credit card rather than store credit, and let me know when it will show up on my card?",
+    ],
+    min_words: 14,
+    explanation_zh:
+      '關鍵是明確說出 "refund to my card instead of store credit"，避免回國前被迫收下用不到的店內購物金。',
   },
 ];

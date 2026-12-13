@@ -85,7 +85,7 @@ const MODE_CARDS: {
   {
     mode: 'listening',
     title_zh: '聽力測驗 Listening',
-    subtitle_zh: '直連全站 19 課真人 MP3：聽音辨義、聽力關鍵詞填空、聽問選答',
+    subtitle_zh: '直連全站 23 課真人 MP3：聽音辨義、聽力關鍵詞填空、聽問選答',
     countLabel: '6 題',
     badge: '真人語音',
     icon: Headphones,
@@ -801,7 +801,7 @@ export function ExamCenterPage() {
                 全方位英語能力檢定與弱點診斷
               </h1>
               <p className="text-indigo-100 text-sm sm:text-base max-w-2xl leading-relaxed">
-                動態串聯全站 19 課真實美式語音 MP3（{bankStats.listening} 題聽力庫）、口說跟讀／即席口譯、
+                動態串聯全站 23 課真實美式語音 MP3（{bankStats.listening} 題聽力庫）、口說跟讀／即席口譯、
                 {bankStats.passages} 篇真實情境短文閱讀與 {bankStats.curatedWriting} 組實戰寫作任務，測完立刻生成四維成績單並一鍵收進 SRS 複習庫。
               </p>
             </div>

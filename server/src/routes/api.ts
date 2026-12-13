@@ -89,6 +89,10 @@ apiRouter.get('/dashboard', (_req, res) => {
     ],
     travel_group: [
       'cat-shopping-tryon',
+      'cat-shop-grocery',
+      'cat-shop-cosmetics',
+      'cat-shop-returns',
+      'cat-shop-electronics',
       'cat-travel-money',
       'cat-travel-tickets',
       'cat-travel-dining',

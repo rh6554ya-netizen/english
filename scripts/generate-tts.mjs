@@ -30,6 +30,10 @@ const SURVIVAL_EXTRA = [
   { id: 'surv-13', text: 'Please charge me in the local currency, and could I get a VAT tax refund form?' },
   { id: 'surv-14', text: "I don't have local health insurance, so I'll pay out of pocket. I am allergic to penicillin and aspirin." },
   { id: 'surv-15', text: "Could I please get an itemized receipt and a doctor's note for my travel insurance claim?" },
+  { id: 'surv-16', text: "Excuse me! This machine isn't working. It keeps beeping at me, and this item won't scan. Could you take a look?" },
+  { id: 'surv-17', text: "It's defective and stopped working. It's still under warranty, and I have the receipt. Can I get a replacement?" },
+  { id: 'surv-18', text: "I have sensitive skin and need something that won't irritate my skin. Do you have a fragrance-free, hypoallergenic line and any samples?" },
+  { id: 'surv-19', text: "Could I get a refund to my card, please, instead of store credit? How long until I'm reimbursed?" },
 ];
 
 function ensureDir(filePath) {

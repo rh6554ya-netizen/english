@@ -25,6 +25,7 @@ export interface DownloadProgress {
 export interface OfflinePackDefinition {
   id:
     | 'survival'
+    | 'shopping_pack'
     | 'essential_scenarios'
     | 'travel_advanced_pack'
     | 'business_pack'
@@ -36,7 +37,7 @@ export interface OfflinePackDefinition {
   urls: string[];
 }
 
-const SURVIVAL_AUDIO_PATHS: string[] = Array.from({ length: 15 }, (_, idx) => {
+const SURVIVAL_AUDIO_PATHS: string[] = Array.from({ length: 19 }, (_, idx) => {
   const n = idx + 1;
   return [`/audio/survival/surv-${n}_normal.mp3`, `/audio/survival/surv-${n}_slow.mp3`];
 }).flat();
@@ -109,6 +110,27 @@ export function getTravelAdvancedPackAudioPaths(): string[] {
   ]);
 }
 
+export function getShoppingPackAudioPaths(): string[] {
+  const shoppingIds = [
+    'scn-shopping',
+    'scn-grocery',
+    'scn-electronics',
+    'scn-cosmetics',
+    'scn-returns',
+  ];
+  const shoppingGroupIds = new Set(
+    typedSeed.expression_groups
+      .filter((g) => g.scenario_id && shoppingIds.includes(g.scenario_id))
+      .map((g) => g.id)
+  );
+  const shoppingExprs = typedSeed.expressions.filter((e) => shoppingGroupIds.has(e.group_id));
+  return dedupeAudioPaths([
+    ...SURVIVAL_AUDIO_PATHS,
+    ...shoppingIds.flatMap((id) => getScenarioAudioPaths(id)),
+    ...shoppingExprs.flatMap((e) => [e.audio_normal_url, e.audio_slow_url]),
+  ]);
+}
+
 export function getBusinessPackAudioPaths(): string[] {
   const businessIds = [
     'scn-meeting',
@@ -154,6 +176,7 @@ export function getAllAudioPaths(): string[] {
 
 export function getOfflinePacks(): OfflinePackDefinition[] {
   const survivalUrls = getSurvivalAudioPaths();
+  const shoppingUrls = getShoppingPackAudioPaths();
   const essentialUrls = getEssentialScenariosAudioPaths();
   const travelAdvUrls = getTravelAdvancedPackAudioPaths();
   const businessUrls = getBusinessPackAudioPaths();
@@ -168,22 +191,29 @@ export function getOfflinePacks(): OfflinePackDefinition[] {
     {
       id: 'survival',
       title: '隨身急救卡語音包',
-      subtitle: '海關、過敏、護照遺失、租車、刷卡退稅、就醫理賠與報警 15 句常速＋慢速語音（安裝後自動快取）',
-      approxMb: '1.1 MB',
+      subtitle: '海關、過敏、護照遺失、租車、刷卡退稅、就醫、自助結帳與退貨 19 句常速＋慢速語音（安裝後自動快取）',
+      approxMb: '1.6 MB',
       urls: survivalUrls,
+    },
+    {
+      id: 'shopping_pack',
+      title: '🛍️ 逛街購物與海外消費專包',
+      subtitle: '服飾試穿、超市自助結帳、3C保固維修、美妝試色、議價退貨 5 大購物課＋16 題快問快答＋19 句急救卡',
+      approxMb: '11.4 MB',
+      urls: shoppingUrls,
     },
     {
       id: 'travel_advanced_pack',
       title: '🧳 出國旅遊進階自救包',
-      subtitle: '租車保險、景點購票、換匯退稅、海外診所理賠 4 大進階課＋16 題快問快答＋全部 15 句急救卡',
-      approxMb: '8.8 MB',
+      subtitle: '租車保險、景點購票、換匯退稅、海外診所理賠 4 大進階課＋16 題快問快答＋全部 19 句急救卡',
+      approxMb: '9.3 MB',
       urls: travelAdvUrls,
     },
     {
       id: 'essential_scenarios',
       title: '出國旅遊完整必備包',
-      subtitle: '急救卡＋機場、飯店、餐廳、問路、購物、藥局與進階自救 10 大必備旅遊情境全部音檔',
-      approxMb: '17.5 MB',
+      subtitle: '急救卡＋機場、飯店、餐廳、問路、購物、超市、退貨、藥局與進階自救 12 大必備旅遊情境全部音檔',
+      approxMb: '21.7 MB',
       urls: essentialUrls,
     },
     {
@@ -196,15 +226,15 @@ export function getOfflinePacks(): OfflinePackDefinition[] {
     {
       id: 'quick_drill',
       title: `3 秒直覺反應 ${totalQuickDrills} 題包`,
-      subtitle: `全部 ${totalQuickDrills} 組生活、旅遊與職場高頻 Q&A 提問與美式標準回覆音檔，搭機或通勤離線刷題`,
-      approxMb: '7.3 MB',
+      subtitle: `全部 ${totalQuickDrills} 組生活、旅遊、購物與職場高頻 Q&A 提問與美式標準回覆音檔，搭機或通勤離線刷題`,
+      approxMb: '9.5 MB',
       urls: quickDrillUrls,
     },
     {
       id: 'all',
       title: '完整離線教材包（全站）',
       subtitle: `一次下載全站 ${totalScenarios} 大情境、${totalQuickDrills} 組問答、單字、萬用句型、美式升級表達與急救卡`,
-      approxMb: '32.5 MB',
+      approxMb: '40.9 MB',
       urls: allUrls,
     },
   ];

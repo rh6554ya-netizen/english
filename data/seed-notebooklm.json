@@ -114,6 +114,126 @@
       "url": null,
       "metadata_json": {},
       "created_at": "2026-11-22T08:00:00.000Z"
+    },
+    {
+      "id": "src-eslvideo-grocery",
+      "notebooklm_source_id": "ad3f04db-40bc-4301-b639-5c7e488c04bd",
+      "title": "Shopping at the Grocery Store - English Conversation",
+      "source_type": "article",
+      "author_or_channel": "ESLvideo.com",
+      "url": "https://www.eslvideo.com/pdf.php?id=57512&title=Shopping+at+the+Grocery+Store+-+English+Conversation&type=quiz",
+      "metadata_json": {
+        "pack": "shopping-master"
+      },
+      "created_at": "2026-12-13T05:00:00.000Z"
+    },
+    {
+      "id": "src-linguahouse-supermarket",
+      "notebooklm_source_id": "5d1474ad-3894-4342-8443-b75c555dba2f",
+      "title": "AT A SUPERMARKET - American English Worksheet",
+      "source_type": "pdf",
+      "author_or_channel": "Linguahouse",
+      "url": "https://www.linguahouse.com/en-GB/esl-lesson-plans/general-english/at-a-supermarket/worksheet/elementary/american-english/2/0/at-a-supermarket.pdf",
+      "metadata_json": {
+        "pack": "shopping-master"
+      },
+      "created_at": "2026-12-13T05:00:00.000Z"
+    },
+    {
+      "id": "src-yt-supermarket-10",
+      "notebooklm_source_id": "ec20c1bc-5364-406b-a5f7-34b2cb17ba9a",
+      "title": "10 Easy English Conversations for Supermarket Shopping | Real Life Dialogues",
+      "source_type": "youtube",
+      "author_or_channel": "English With Amy",
+      "url": "https://www.youtube.com/watch?v=_2uZ88VVCws",
+      "metadata_json": {
+        "pack": "shopping-master"
+      },
+      "created_at": "2026-12-13T05:00:00.000Z"
+    },
+    {
+      "id": "src-yt-self-checkout",
+      "notebooklm_source_id": "9fa39f6b-5740-4a72-ac6e-23c49a7372eb",
+      "title": "How to Use Self-Checkout in English!",
+      "source_type": "youtube",
+      "author_or_channel": "Speaklance English",
+      "url": "https://www.youtube.com/shorts/eOU8MgbMJt8",
+      "metadata_json": {
+        "pack": "shopping-master"
+      },
+      "created_at": "2026-12-13T05:00:00.000Z"
+    },
+    {
+      "id": "src-mj-self-checkout",
+      "notebooklm_source_id": "38ce219d-8288-4672-9314-5deaa7a797a1",
+      "title": "「機器壞了」別說 the machine is bad！美國超市自助結帳英文",
+      "source_type": "article",
+      "author_or_channel": "MJ English",
+      "url": "https://mjenglishclass.com/daily-english/en-self-checkout",
+      "metadata_json": {
+        "pack": "shopping-master"
+      },
+      "created_at": "2026-12-13T05:00:00.000Z"
+    },
+    {
+      "id": "src-linguapro-warranty",
+      "notebooklm_source_id": "c2855c92-08c1-472d-8b33-fab5b0bd2440",
+      "title": "Discussing Consumer Warranties, Product Repairs, and Replacement Requests in English",
+      "source_type": "article",
+      "author_or_channel": "LinguaPro",
+      "url": "https://linguaprotutor.com/learn/en/discussing-consumer-warranties-product-repairs-and-replacement-requests-in-english",
+      "metadata_json": {
+        "pack": "shopping-master"
+      },
+      "created_at": "2026-12-13T05:00:00.000Z"
+    },
+    {
+      "id": "src-cosmetics-dialogues",
+      "notebooklm_source_id": "25ec6913-17dd-40ac-927f-78dcf67af08b",
+      "title": "English Dialogues at a Cosmetics Store",
+      "source_type": "article",
+      "author_or_channel": "EnglishDialogues.com",
+      "url": "https://englishdialogues.com/english-dialogues-at-a-cosmetics-store/",
+      "metadata_json": {
+        "pack": "shopping-master"
+      },
+      "created_at": "2026-12-13T05:00:00.000Z"
+    },
+    {
+      "id": "src-leadfuze-negotiate",
+      "notebooklm_source_id": "85f994cc-869b-4265-9c14-626c4aa2326e",
+      "title": "Phrases to Use When Negotiating a Lower Price",
+      "source_type": "article",
+      "author_or_channel": "LeadFuze",
+      "url": "https://www.leadfuze.com/phrases-to-use-when-negotiating-a-lower-price/",
+      "metadata_json": {
+        "pack": "shopping-master"
+      },
+      "created_at": "2026-12-13T05:00:00.000Z"
+    },
+    {
+      "id": "src-wespeak-returns",
+      "notebooklm_source_id": "b4ed7a18-ec5e-4bce-8464-461d14f08f67",
+      "title": "How to Return Something in English: Phrases, Dialogues & Speaking Practice",
+      "source_type": "article",
+      "author_or_channel": "WeSpeak",
+      "url": "https://wespeak.now/lessons/returning-an-item",
+      "metadata_json": {
+        "pack": "shopping-master"
+      },
+      "created_at": "2026-12-13T05:00:00.000Z"
+    },
+    {
+      "id": "src-yt-returns-refunds",
+      "notebooklm_source_id": "aaa9f768-0474-4c35-b5b5-2751e42a7b47",
+      "title": "Easy English Conversation: Returns & Refunds | Speak with Confidence",
+      "source_type": "youtube",
+      "author_or_channel": "Speak with Confidence",
+      "url": "https://www.youtube.com/watch?v=jwVvOCZI6iM",
+      "metadata_json": {
+        "pack": "shopping-master"
+      },
+      "created_at": "2026-12-13T05:00:00.000Z"
     }
   ],
   "categories": [
@@ -332,6 +452,46 @@
       "name_en": "Clinic Visit & Travel Insurance",
       "icon": "🏥",
       "sort_order": 18
+    },
+    {
+      "id": "cat-shop-grocery",
+      "parent_id": "cat-shopping",
+      "slug": "shop-grocery",
+      "name_zh": "超市採買與自助結帳",
+      "name_en": "Supermarket & Self-Checkout",
+      "icon": "🛒",
+      "description_zh": "找走道商品、折價券掃描與自助結帳機卡關求助",
+      "sort_order": 21
+    },
+    {
+      "id": "cat-shop-electronics",
+      "parent_id": "cat-shopping",
+      "slug": "shop-electronics",
+      "name_zh": "3C保固與瑕疵維修",
+      "name_en": "Electronics Warranty & Repair",
+      "icon": "🔌",
+      "description_zh": "詢問原廠保固範圍、零件工資、瑕疵換新與預付退貨標籤",
+      "sort_order": 22
+    },
+    {
+      "id": "cat-shop-cosmetics",
+      "parent_id": "cat-shopping",
+      "slug": "shop-cosmetics",
+      "name_zh": "美妝藥妝試用與促銷",
+      "name_en": "Cosmetics & Skincare Counter",
+      "icon": "💄",
+      "description_zh": "敏弱肌成分溝通、專櫃免費試色、索取試用小樣與促銷比價",
+      "sort_order": 23
+    },
+    {
+      "id": "cat-shop-returns",
+      "parent_id": "cat-shopping",
+      "slug": "shop-returns",
+      "name_zh": "議價折扣與退貨退款",
+      "name_en": "Bargaining, Returns & Refunds",
+      "icon": "🏷️",
+      "description_zh": "禮貌探詢議價空間、退貨期限確認、原信用卡退刷與通融溝通",
+      "sort_order": 24
     }
   ],
   "scenarios": [
@@ -638,6 +798,70 @@
       "is_published": true,
       "sort_order": 19,
       "created_at": "2026-12-08T05:00:00.000Z"
+    },
+    {
+      "id": "scn-grocery",
+      "category_id": "cat-shop-grocery",
+      "slug": "supermarket-self-checkout",
+      "title_zh": "超市採買、折價券與自助結帳求助",
+      "title_en": "Supermarket Shopping, Coupons & Self-Checkout Help",
+      "difficulty_level": "beginner",
+      "travel_mode": "solo_travel",
+      "story_background": "走進美國超市採買食材並挑戰自助結帳！學會詢問商品走道（aisle）、排除裝袋區重量誤報（bagging area）、請店員協助處理刷不過的條碼（won't scan），並順利使用折價券（coupon）省錢結帳。",
+      "cover_image_url": null,
+      "estimated_minutes": 8,
+      "is_survival_essential": true,
+      "is_published": true,
+      "sort_order": 20,
+      "created_at": "2026-12-13T05:00:00.000Z"
+    },
+    {
+      "id": "scn-electronics",
+      "category_id": "cat-shop-electronics",
+      "slug": "electronics-warranty-repair",
+      "title_zh": "3C 家電瑕疵、原廠保固與換貨維修",
+      "title_en": "Electronics Defects, Warranty Coverage & Replacement",
+      "difficulty_level": "intermediate",
+      "travel_mode": "both",
+      "story_background": "剛買沒多久的家電或 3C 產品突然故障！學會出示購買證明（proof of purchase）、確認一年保固是否含零件與工資（parts and labor）、描述具體瑕疵（defective），並爭取最快換新與預付郵資退貨標籤（prepaid label）。",
+      "cover_image_url": null,
+      "estimated_minutes": 9,
+      "is_survival_essential": false,
+      "is_published": true,
+      "sort_order": 21,
+      "created_at": "2026-12-13T05:00:00.000Z"
+    },
+    {
+      "id": "scn-cosmetics",
+      "category_id": "cat-shop-cosmetics",
+      "slug": "cosmetics-skincare-testers",
+      "title_zh": "美妝藥妝專櫃試色、敏弱肌與促銷",
+      "title_en": "Cosmetics Counter, Sensitive Skin & Promotions",
+      "difficulty_level": "beginner",
+      "travel_mode": "group_tour",
+      "story_background": "逛美國 Sephora、藥妝店或免稅美妝專櫃！學會禮貌說「我先逛逛（just browsing）」、說明敏感肌需要無香精低致敏成分（fragrance-free / hypoallergenic）、預約免費試色與索取試用小樣（tester / sample），並掌握買二送一與比價問法。",
+      "cover_image_url": null,
+      "estimated_minutes": 8,
+      "is_survival_essential": false,
+      "is_published": true,
+      "sort_order": 22,
+      "created_at": "2026-12-13T05:00:00.000Z"
+    },
+    {
+      "id": "scn-returns",
+      "category_id": "cat-shop-returns",
+      "slug": "bargaining-returns-refunds",
+      "title_zh": "禮貌議價空間、退貨期限與全額退刷",
+      "title_en": "Polite Price Negotiation, Returns & Card Refunds",
+      "difficulty_level": "intermediate",
+      "travel_mode": "both",
+      "story_background": "在美國 Outlet、市集或電商客服捍衛消費權益！學會用道地美式緩衝語氣詢問議價空間（wiggle room）、遇網購瑕疵品憑電子收據辦理退貨，並明確指定退回原信用卡而非購物金（store credit）及確認入帳天數（reimbursed）。",
+      "cover_image_url": null,
+      "estimated_minutes": 9,
+      "is_survival_essential": true,
+      "is_published": true,
+      "sort_order": 23,
+      "created_at": "2026-12-13T05:00:00.000Z"
     }
   ],
   "dialogues": [
@@ -884,6 +1108,58 @@
       "title_zh": "美國 Urgent Care 診所：描述症狀、過敏史與索取理賠單據",
       "title_en": "Urgent Care Visit: Symptoms, Allergies & Insurance Claim Docs",
       "context_note": "海外看診最怕漏拿單據！除了清楚說出症狀持續天數與過敏藥名，離場前一定要補問 itemized receipt 與 doctor's note。",
+      "illustration_url": null,
+      "full_audio_url": null,
+      "sort_order": 1
+    },
+    {
+      "id": "dlg-grc-1",
+      "scenario_id": "scn-grocery",
+      "source_id": "src-mj-self-checkout",
+      "source_ref": "NotebookLM 購物專包・美國超市與自助結帳篇",
+      "dialogue_type": "roleplay_script",
+      "title_zh": "美國超市實戰：找走道、自助結帳卡關與刷折價券",
+      "title_en": "Supermarket Run: Finding Aisles, Self-Checkout Beeping & Coupons",
+      "context_note": "台灣學習者在美國超市最常直翻「machine is bad / help me see / discount ticket」，本課一次改正為道地美式說法：isn't working、take a look 與 coupon。",
+      "illustration_url": null,
+      "full_audio_url": null,
+      "sort_order": 1
+    },
+    {
+      "id": "dlg-elc-1",
+      "scenario_id": "scn-electronics",
+      "source_id": "src-linguapro-warranty",
+      "source_ref": "NotebookLM 購物專包・3C 保固維修與換貨篇",
+      "dialogue_type": "roleplay_script",
+      "title_zh": "3C 與小家電售後：保固範圍、瑕疵診斷與快速換新",
+      "title_en": "Warranty Desk: Defective Appliance, Parts & Labor, and Replacement",
+      "context_note": "處理 3C 售後務必區分 warranty（產品保固）與 guarantee，並備妥 proof of purchase（收據或電子訂單）清楚描述故障症狀，能大幅加快換新速度。",
+      "illustration_url": null,
+      "full_audio_url": null,
+      "sort_order": 1
+    },
+    {
+      "id": "dlg-cos-1",
+      "scenario_id": "scn-cosmetics",
+      "source_id": "src-cosmetics-dialogues",
+      "source_ref": "NotebookLM 購物專包・美妝藥妝專櫃實戰篇",
+      "dialogue_type": "roleplay_script",
+      "title_zh": "美妝藥妝櫃檯：敏弱肌推薦、試色試用與買二送一",
+      "title_en": "Cosmetics Counter: Sensitive Skin, Color Matching & 3-for-2 Offer",
+      "context_note": "在美國專櫃不用害怕櫃姐熱情招呼，先說 \"I'm just browsing for now.\" 就能自在逛；需要挑選底妝或保養品時，善用 tester（櫃上試用）與 sample（帶回家小樣）。",
+      "illustration_url": null,
+      "full_audio_url": null,
+      "sort_order": 1
+    },
+    {
+      "id": "dlg-ret-1",
+      "scenario_id": "scn-returns",
+      "source_id": "src-wespeak-returns",
+      "source_ref": "NotebookLM 購物專包・議價與網購退貨退款篇",
+      "dialogue_type": "roleplay_script",
+      "title_zh": "議價折扣與客服退貨：確認退貨期限與原信用卡退刷",
+      "title_en": "Price Wiggle Room & Returning Faulty Headphones for a Card Refund",
+      "context_note": "美國零售多提供 30 天退貨期（return window），若客服詢問要 refund 還是 store credit，不想被綁在店內消費就果斷回答 \"To my card, please.\"。",
       "illustration_url": null,
       "full_audio_url": null,
       "sort_order": 1
@@ -3354,6 +3630,550 @@
       "timestamp_start_sec": null,
       "timestamp_end_sec": null,
       "default_loop_count": 3
+    },
+    {
+      "id": "turn-grc-1",
+      "dialogue_id": "dlg-grc-1",
+      "turn_order": 1,
+      "speaker_role": "Shopper",
+      "speaker_side": "right",
+      "is_learner_role": true,
+      "text_en": "Excuse me, I'm looking for brown sugar. Could you tell me which aisle it's in?",
+      "text_en_alt_locale": null,
+      "text_zh": "不好意思，我在找紅糖。請問它在哪一條走道呢？",
+      "audio_normal_url": "/audio/turns/turn-grc-1_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-grc-1_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-grc-1_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-grc-2",
+      "dialogue_id": "dlg-grc-1",
+      "turn_order": 2,
+      "speaker_role": "Store Associate",
+      "speaker_side": "left",
+      "is_learner_role": false,
+      "text_en": "Sure! It's at the back near the bakery section in aisle three, and fresh fruit is priced per pound over by the scales.",
+      "text_en_alt_locale": null,
+      "text_zh": "沒問題！它在後方烘焙區附近的第三走道，另外生鮮水果在秤重區那邊是按每磅計價的。",
+      "audio_normal_url": "/audio/turns/turn-grc-2_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-grc-2_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-grc-2_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-grc-3",
+      "dialogue_id": "dlg-grc-1",
+      "turn_order": 3,
+      "speaker_role": "Shopper",
+      "speaker_side": "right",
+      "is_learner_role": true,
+      "text_en": "Excuse me! This self-checkout machine isn't working. It keeps beeping at me.",
+      "text_en_alt_locale": null,
+      "text_zh": "不好意思！這台自助結帳機不動了，一直對我嗶嗶叫。",
+      "audio_normal_url": "/audio/turns/turn-grc-3_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-grc-3_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-grc-3_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-grc-4",
+      "dialogue_id": "dlg-grc-1",
+      "turn_order": 4,
+      "speaker_role": "Store Associate",
+      "speaker_side": "left",
+      "is_learner_role": false,
+      "text_en": "Let me check. Ah, it says there's an unexpected item in the bagging area. Just lift your bag up and put it back down.",
+      "text_en_alt_locale": null,
+      "text_zh": "我看看。啊，螢幕顯示裝袋區有不明物品。把袋子拿起來再放回去就好。",
+      "audio_normal_url": "/audio/turns/turn-grc-4_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-grc-4_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-grc-4_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-grc-5",
+      "dialogue_id": "dlg-grc-1",
+      "turn_order": 5,
+      "speaker_role": "Shopper",
+      "speaker_side": "right",
+      "is_learner_role": true,
+      "text_en": "Okay, it worked! Oh, but this loaf of bread won't scan. Can you take a look?",
+      "text_en_alt_locale": null,
+      "text_zh": "好，成功了！喔，但這條麵包怎麼刷都刷不過。可以幫我看一下嗎？",
+      "audio_normal_url": "/audio/turns/turn-grc-5_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-grc-5_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-grc-5_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-grc-6",
+      "dialogue_id": "dlg-grc-1",
+      "turn_order": 6,
+      "speaker_role": "Store Associate",
+      "speaker_side": "left",
+      "is_learner_role": false,
+      "text_en": "Sure, I can take a look. Hmm, the barcode is wrinkled, so I'll type in the number for you.",
+      "text_en_alt_locale": null,
+      "text_zh": "當然，我來看看。嗯，條碼皺掉了，我幫你手動輸入號碼。",
+      "audio_normal_url": "/audio/turns/turn-grc-6_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-grc-6_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-grc-6_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-grc-7",
+      "dialogue_id": "dlg-grc-1",
+      "turn_order": 7,
+      "speaker_role": "Shopper",
+      "speaker_side": "right",
+      "is_learner_role": true,
+      "text_en": "Thanks so much! One more thing—I have a coupon for the milk. Can I use it here?",
+      "text_en_alt_locale": null,
+      "text_zh": "太感謝了！還有一件事——我有一張牛奶的折價券，可以在這台機器用嗎？",
+      "audio_normal_url": "/audio/turns/turn-grc-7_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-grc-7_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-grc-7_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-grc-8",
+      "dialogue_id": "dlg-grc-1",
+      "turn_order": 8,
+      "speaker_role": "Store Associate",
+      "speaker_side": "left",
+      "is_learner_role": false,
+      "text_en": "A coupon? Perfect. Just scan it under the red light, then tap your card to pay. Have a good one!",
+      "text_en_alt_locale": null,
+      "text_zh": "折價券嗎？太好了。在紅光下面掃描，再感應信用卡結帳就好。祝你有美好的一天！",
+      "audio_normal_url": "/audio/turns/turn-grc-8_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-grc-8_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-grc-8_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-elc-1",
+      "dialogue_id": "dlg-elc-1",
+      "turn_order": 1,
+      "speaker_role": "Customer",
+      "speaker_side": "right",
+      "is_learner_role": true,
+      "text_en": "Hi, I bought this blender two months ago, and it suddenly stopped working yesterday.",
+      "text_en_alt_locale": null,
+      "text_zh": "您好，我兩個月前買了這台調理機，它昨天突然不能動了。",
+      "audio_normal_url": "/audio/turns/turn-elc-1_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-elc-1_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-elc-1_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-elc-2",
+      "dialogue_id": "dlg-elc-1",
+      "turn_order": 2,
+      "speaker_role": "Support Agent",
+      "speaker_side": "left",
+      "is_learner_role": false,
+      "text_en": "I'm really sorry about that. Do you have your receipt or proof of purchase handy?",
+      "text_en_alt_locale": null,
+      "text_zh": "非常抱歉造成您的困擾。請問您手邊有收據或購買證明嗎？",
+      "audio_normal_url": "/audio/turns/turn-elc-2_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-elc-2_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-elc-2_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-elc-3",
+      "dialogue_id": "dlg-elc-1",
+      "turn_order": 3,
+      "speaker_role": "Customer",
+      "speaker_side": "right",
+      "is_learner_role": true,
+      "text_en": "Yes, here is the receipt and the serial number. It should still be under warranty, right?",
+      "text_en_alt_locale": null,
+      "text_zh": "有，這是收據和產品序號。它應該還在保固期內，對吧？",
+      "audio_normal_url": "/audio/turns/turn-elc-3_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-elc-3_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-elc-3_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-elc-4",
+      "dialogue_id": "dlg-elc-1",
+      "turn_order": 4,
+      "speaker_role": "Support Agent",
+      "speaker_side": "left",
+      "is_learner_role": false,
+      "text_en": "Yes, it is. Our one-year warranty covers parts and labor, though it excludes accidental damage. What is the issue?",
+      "text_en_alt_locale": null,
+      "text_zh": "是的，還在保固內。我們的一年保固涵蓋零件與人工維修，但不包含人為意外損壞。請問是什麼狀況呢？",
+      "audio_normal_url": "/audio/turns/turn-elc-4_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-elc-4_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-elc-4_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-elc-5",
+      "dialogue_id": "dlg-elc-1",
+      "turn_order": 5,
+      "speaker_role": "Customer",
+      "speaker_side": "right",
+      "is_learner_role": true,
+      "text_en": "The motor stopped running completely. It makes a strange clicking sound and won't turn on properly.",
+      "text_en_alt_locale": null,
+      "text_zh": "馬達完全停擺了，會發出奇怪的喀噠聲，也沒辦法正常啟動。",
+      "audio_normal_url": "/audio/turns/turn-elc-5_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-elc-5_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-elc-5_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-elc-6",
+      "dialogue_id": "dlg-elc-1",
+      "turn_order": 6,
+      "speaker_role": "Support Agent",
+      "speaker_side": "left",
+      "is_learner_role": false,
+      "text_en": "That sounds like a motor defect. Since it is defective, we can either repair it or send you a replacement.",
+      "text_en_alt_locale": null,
+      "text_zh": "聽起來是馬達瑕疵。既然屬於商品瑕疵，我們可以幫您送修，或是直接換一台新品給您。",
+      "audio_normal_url": "/audio/turns/turn-elc-6_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-elc-6_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-elc-6_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-elc-7",
+      "dialogue_id": "dlg-elc-1",
+      "turn_order": 7,
+      "speaker_role": "Customer",
+      "speaker_side": "right",
+      "is_learner_role": true,
+      "text_en": "Which option is faster? And do I need to return the defective unit with all the accessories?",
+      "text_en_alt_locale": null,
+      "text_zh": "哪一種方式比較快？還有，我需要把這台瑕疵機連同所有配件一起寄回去嗎？",
+      "audio_normal_url": "/audio/turns/turn-elc-7_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-elc-7_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-elc-7_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-elc-8",
+      "dialogue_id": "dlg-elc-1",
+      "turn_order": 8,
+      "speaker_role": "Support Agent",
+      "speaker_side": "left",
+      "is_learner_role": false,
+      "text_en": "Replacement is much quicker—we'll email you a prepaid label and ship a new unit in three to five business days.",
+      "text_en_alt_locale": null,
+      "text_zh": "換新會快得多——我們會寄給您預付郵資的退貨標籤，並在三到五個工作天內寄出新品。",
+      "audio_normal_url": "/audio/turns/turn-elc-8_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-elc-8_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-elc-8_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-cos-1",
+      "dialogue_id": "dlg-cos-1",
+      "turn_order": 1,
+      "speaker_role": "Beauty Advisor",
+      "speaker_side": "left",
+      "is_learner_role": false,
+      "text_en": "Welcome in! Is there anything specific you're looking for today?",
+      "text_en_alt_locale": null,
+      "text_zh": "歡迎光臨！請問今天有特別想找哪類產品嗎？",
+      "audio_normal_url": "/audio/turns/turn-cos-1_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-cos-1_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-cos-1_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-cos-2",
+      "dialogue_id": "dlg-cos-1",
+      "turn_order": 2,
+      "speaker_role": "Shopper",
+      "speaker_side": "right",
+      "is_learner_role": true,
+      "text_en": "Thank you, I'm just browsing for now. Actually, I have sensitive skin—what would you recommend?",
+      "text_en_alt_locale": null,
+      "text_zh": "謝謝，我先隨便逛逛。不過我是敏弱肌，請問您會推薦哪一款呢？",
+      "audio_normal_url": "/audio/turns/turn-cos-2_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-cos-2_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-cos-2_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-cos-3",
+      "dialogue_id": "dlg-cos-1",
+      "turn_order": 3,
+      "speaker_role": "Beauty Advisor",
+      "speaker_side": "left",
+      "is_learner_role": false,
+      "text_en": "For sensitive skin, our fragrance-free and hypoallergenic hydrating serum is a bestseller.",
+      "text_en_alt_locale": null,
+      "text_zh": "如果是敏弱肌，我們這款無香精又低致敏的保濕精華液是熱銷冠軍。",
+      "audio_normal_url": "/audio/turns/turn-cos-3_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-cos-3_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-cos-3_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-cos-4",
+      "dialogue_id": "dlg-cos-1",
+      "turn_order": 4,
+      "speaker_role": "Shopper",
+      "speaker_side": "right",
+      "is_learner_role": true,
+      "text_en": "That sounds great! I need something that won't irritate my skin. May I try a sample first?",
+      "text_en_alt_locale": null,
+      "text_zh": "聽起來很棒！我需要不會刺激皮膚的產品。我可以先索取試用小樣嗎？",
+      "audio_normal_url": "/audio/turns/turn-cos-4_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-cos-4_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-cos-4_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-cos-5",
+      "dialogue_id": "dlg-cos-1",
+      "turn_order": 5,
+      "speaker_role": "Beauty Advisor",
+      "speaker_side": "left",
+      "is_learner_role": false,
+      "text_en": "Of course! Would you also like a free color-matching service to find the right foundation for your skin tone?",
+      "text_en_alt_locale": null,
+      "text_zh": "當然沒問題！您也需要免費的試色服務，幫您找出最適合膚色的粉底液嗎？",
+      "audio_normal_url": "/audio/turns/turn-cos-5_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-cos-5_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-cos-5_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-cos-6",
+      "dialogue_id": "dlg-cos-1",
+      "turn_order": 6,
+      "speaker_role": "Shopper",
+      "speaker_side": "right",
+      "is_learner_role": true,
+      "text_en": "Yes, please! I prefer something lightweight. Also, do you have a tester available for this lipstick shade?",
+      "text_en_alt_locale": null,
+      "text_zh": "好啊，麻煩您！我偏愛輕透質地的底妝。另外，請問這支口紅色號有櫃上試用品嗎？",
+      "audio_normal_url": "/audio/turns/turn-cos-6_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-cos-6_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-cos-6_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-cos-7",
+      "dialogue_id": "dlg-cos-1",
+      "turn_order": 7,
+      "speaker_role": "Beauty Advisor",
+      "speaker_side": "left",
+      "is_learner_role": false,
+      "text_en": "Sure, right here! Just to let you know, we have a 3-for-2 offer on all lip products this week.",
+      "text_en_alt_locale": null,
+      "text_zh": "有的，就在這裡！順便跟您說，本週所有唇部產品都有買二送一優惠喔。",
+      "audio_normal_url": "/audio/turns/turn-cos-7_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-cos-7_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-cos-7_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-cos-8",
+      "dialogue_id": "dlg-cos-1",
+      "turn_order": 8,
+      "speaker_role": "Shopper",
+      "speaker_side": "right",
+      "is_learner_role": true,
+      "text_en": "Awesome, I'll check out two more shades then. By the way, do you price match with other stores?",
+      "text_en_alt_locale": null,
+      "text_zh": "太棒了，那我再多看兩個色號。順便請問一下，你們有跟其他店家同價比價嗎？",
+      "audio_normal_url": "/audio/turns/turn-cos-8_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-cos-8_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-cos-8_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-ret-1",
+      "dialogue_id": "dlg-ret-1",
+      "turn_order": 1,
+      "speaker_role": "Shopper",
+      "speaker_side": "right",
+      "is_learner_role": true,
+      "text_en": "I really like this leather bag, though the price is a little high. Is there any wiggle room on the price?",
+      "text_en_alt_locale": null,
+      "text_zh": "我很喜歡這個皮包，不過價格稍微有點高。請問價格還有議價的彈性空間嗎？",
+      "audio_normal_url": "/audio/turns/turn-ret-1_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-ret-1_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-ret-1_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-ret-2",
+      "dialogue_id": "dlg-ret-1",
+      "turn_order": 2,
+      "speaker_role": "Store Manager",
+      "speaker_side": "left",
+      "is_learner_role": false,
+      "text_en": "I'm sure we can work something out if you're buying multiple items—I could offer a ten percent discount.",
+      "text_en_alt_locale": null,
+      "text_zh": "如果您多買幾件，我們一定可以商量看看——我可以給您九折優惠。",
+      "audio_normal_url": "/audio/turns/turn-ret-2_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-ret-2_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-ret-2_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-ret-3",
+      "dialogue_id": "dlg-ret-1",
+      "turn_order": 3,
+      "speaker_role": "Shopper",
+      "speaker_side": "right",
+      "is_learner_role": true,
+      "text_en": "Thanks! Also, I'd like to return these headphones I bought online—they're faulty and the left side stopped working.",
+      "text_en_alt_locale": null,
+      "text_zh": "謝謝！另外，我想退這副在官網買的耳機——它有故障，左耳完全沒聲音了。",
+      "audio_normal_url": "/audio/turns/turn-ret-3_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-ret-3_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-ret-3_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-ret-4",
+      "dialogue_id": "dlg-ret-1",
+      "turn_order": 4,
+      "speaker_role": "Store Manager",
+      "speaker_side": "left",
+      "is_learner_role": false,
+      "text_en": "I'm sorry to hear that. Do you have your order confirmation and the original packaging with you?",
+      "text_en_alt_locale": null,
+      "text_zh": "很抱歉遇到這狀況。請問您有帶訂單確認信和原廠包裝盒嗎？",
+      "audio_normal_url": "/audio/turns/turn-ret-4_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-ret-4_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-ret-4_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-ret-5",
+      "dialogue_id": "dlg-ret-1",
+      "turn_order": 5,
+      "speaker_role": "Shopper",
+      "speaker_side": "right",
+      "is_learner_role": true,
+      "text_en": "Yes, here is the email receipt, and everything is in pristine condition inside the box. Am I eligible for a full refund?",
+      "text_en_alt_locale": null,
+      "text_zh": "有，這是電子收據，盒內所有配件都完好如初。請問我符合全額退款的資格嗎？",
+      "audio_normal_url": "/audio/turns/turn-ret-5_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-ret-5_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-ret-5_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-ret-6",
+      "dialogue_id": "dlg-ret-1",
+      "turn_order": 6,
+      "speaker_role": "Store Manager",
+      "speaker_side": "left",
+      "is_learner_role": false,
+      "text_en": "You're well within our 30-day return window, so yes! Would you like it back on your card or as store credit?",
+      "text_en_alt_locale": null,
+      "text_zh": "您完全在我們 30 天退貨期限內，沒問題！請問您要退回原信用卡，還是轉成店內購物金？",
+      "audio_normal_url": "/audio/turns/turn-ret-6_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-ret-6_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-ret-6_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-ret-7",
+      "dialogue_id": "dlg-ret-1",
+      "turn_order": 7,
+      "speaker_role": "Shopper",
+      "speaker_side": "right",
+      "is_learner_role": true,
+      "text_en": "To my card, please, instead of store credit. How long until I'm reimbursed?",
+      "text_en_alt_locale": null,
+      "text_zh": "請退回我的信用卡，不要購物金。請問大概多久會收到退款入帳呢？",
+      "audio_normal_url": "/audio/turns/turn-ret-7_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-ret-7_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-ret-7_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
+    },
+    {
+      "id": "turn-ret-8",
+      "dialogue_id": "dlg-ret-1",
+      "turn_order": 8,
+      "speaker_role": "Store Manager",
+      "speaker_side": "left",
+      "is_learner_role": false,
+      "text_en": "No problem at all. It'll take three to five business days to show up on your card. Here's your return receipt!",
+      "text_en_alt_locale": null,
+      "text_zh": "完全沒問題。大約需要三到五個工作天會顯示在您的信用卡帳上。這是您的退貨收據！",
+      "audio_normal_url": "/audio/turns/turn-ret-8_normal.mp3",
+      "audio_slow_url": "/audio/turns/turn-ret-8_slow.mp3",
+      "audio_zh_url": "/audio/turns/turn-ret-8_zh.mp3",
+      "timestamp_start_sec": null,
+      "timestamp_end_sec": null,
+      "default_loop_count": 3
     }
   ],
   "vocabulary": [
@@ -4721,6 +5541,306 @@
       "example_zh": "可以給我一份明細收據，讓我申請保險理賠嗎？",
       "difficulty_level": "intermediate",
       "audio_url": "/audio/vocab/voc-itemized-receipt.mp3"
+    },
+    {
+      "id": "voc-aisle",
+      "word_en": "aisle",
+      "base_form": "aisle",
+      "ipa_us": "/aɪl/",
+      "ipa_uk": "/aɪl/",
+      "part_of_speech": "n.",
+      "meaning_zh": "（超市貨架間的）走道",
+      "locale_variant": "BOTH",
+      "equivalent_word": "corridor",
+      "example_en": "The brown sugar is in aisle three.",
+      "example_zh": "紅糖在第三走道。",
+      "difficulty_level": "beginner",
+      "audio_url": "/audio/vocab/voc-aisle.mp3"
+    },
+    {
+      "id": "voc-per-pound",
+      "word_en": "per pound",
+      "base_form": "per pound",
+      "ipa_us": "/pɚ paʊnd/",
+      "ipa_uk": "/pɚ paʊnd/",
+      "part_of_speech": "phr.",
+      "meaning_zh": "每磅計價（1 磅約 454 克）",
+      "locale_variant": "BOTH",
+      "equivalent_word": "by weight",
+      "example_en": "Apples are two dollars per pound today.",
+      "example_zh": "今天蘋果每磅兩美元。",
+      "difficulty_level": "beginner",
+      "audio_url": "/audio/vocab/voc-per-pound.mp3"
+    },
+    {
+      "id": "voc-bagging-area",
+      "word_en": "bagging area",
+      "base_form": "bagging area",
+      "ipa_us": "/ˈbæɡɪŋ ˈɛriə/",
+      "ipa_uk": "/ˈbæɡɪŋ ˈɛriə/",
+      "part_of_speech": "n.",
+      "meaning_zh": "（自助結帳機旁的）裝袋感應區",
+      "locale_variant": "BOTH",
+      "equivalent_word": "packing scale",
+      "example_en": "Please place your item in the bagging area.",
+      "example_zh": "請將商品放入裝袋感應區。",
+      "difficulty_level": "beginner",
+      "audio_url": "/audio/vocab/voc-bagging-area.mp3"
+    },
+    {
+      "id": "voc-barcode",
+      "word_en": "barcode",
+      "base_form": "barcode",
+      "ipa_us": "/ˈbɑːrkoʊd/",
+      "ipa_uk": "/ˈbɑːrkoʊd/",
+      "part_of_speech": "n.",
+      "meaning_zh": "商品條碼",
+      "locale_variant": "BOTH",
+      "equivalent_word": "product code",
+      "example_en": "The barcode is wrinkled, so it won't scan.",
+      "example_zh": "條碼皺掉了，所以刷不過。",
+      "difficulty_level": "beginner",
+      "audio_url": "/audio/vocab/voc-barcode.mp3"
+    },
+    {
+      "id": "voc-coupon",
+      "word_en": "coupon",
+      "base_form": "coupon",
+      "ipa_us": "/ˈkuːpɑːn/",
+      "ipa_uk": "/ˈkuːpɑːn/",
+      "part_of_speech": "n.",
+      "meaning_zh": "折價券、優惠券（勿說 discount ticket）",
+      "locale_variant": "BOTH",
+      "equivalent_word": "voucher",
+      "example_en": "Can I use this coupon for the milk?",
+      "example_zh": "這張折價券可以用在牛奶上嗎？",
+      "difficulty_level": "beginner",
+      "audio_url": "/audio/vocab/voc-coupon.mp3"
+    },
+    {
+      "id": "voc-proof-of-purchase",
+      "word_en": "proof of purchase",
+      "base_form": "proof of purchase",
+      "ipa_us": "/pruːf əv ˈpɜːrtʃəs/",
+      "ipa_uk": "/pruːf əv ˈpɜːrtʃəs/",
+      "part_of_speech": "n.",
+      "meaning_zh": "購買證明（發票或電子訂單）",
+      "locale_variant": "BOTH",
+      "equivalent_word": "receipt",
+      "example_en": "Please bring your proof of purchase for warranty service.",
+      "example_zh": "辦理保固服務請攜帶購買證明。",
+      "difficulty_level": "intermediate",
+      "audio_url": "/audio/vocab/voc-proof-of-purchase.mp3"
+    },
+    {
+      "id": "voc-warranty",
+      "word_en": "warranty",
+      "base_form": "warranty",
+      "ipa_us": "/ˈwɔːrənti/",
+      "ipa_uk": "/ˈwɔːrənti/",
+      "part_of_speech": "n.",
+      "meaning_zh": "產品保固（商品售後專用詞）",
+      "locale_variant": "BOTH",
+      "equivalent_word": "product coverage",
+      "example_en": "My blender should still be under warranty.",
+      "example_zh": "我的調理機應該還在保固期內。",
+      "difficulty_level": "intermediate",
+      "audio_url": "/audio/vocab/voc-warranty.mp3"
+    },
+    {
+      "id": "voc-parts-and-labor",
+      "word_en": "parts and labor",
+      "base_form": "parts and labor",
+      "ipa_us": "/pɑːrts ænd ˈleɪbɚ/",
+      "ipa_uk": "/pɑːrts ænd ˈleɪbɚ/",
+      "part_of_speech": "phr.",
+      "meaning_zh": "零件費與維修人工費",
+      "locale_variant": "BOTH",
+      "equivalent_word": "repair costs",
+      "example_en": "The one-year warranty covers parts and labor.",
+      "example_zh": "一年原廠保固涵蓋零件與人工費。",
+      "difficulty_level": "intermediate",
+      "audio_url": "/audio/vocab/voc-parts-and-labor.mp3"
+    },
+    {
+      "id": "voc-defective",
+      "word_en": "defective",
+      "base_form": "defective",
+      "ipa_us": "/dɪˈfɛktɪv/",
+      "ipa_uk": "/dɪˈfɛktɪv/",
+      "part_of_speech": "adj.",
+      "meaning_zh": "有瑕疵的、故障的（正式精準）",
+      "locale_variant": "BOTH",
+      "equivalent_word": "faulty",
+      "example_en": "The unit was defective right out of the box.",
+      "example_zh": "這台機器一開箱就是瑕疵品。",
+      "difficulty_level": "intermediate",
+      "audio_url": "/audio/vocab/voc-defective.mp3"
+    },
+    {
+      "id": "voc-prepaid-label",
+      "word_en": "prepaid label",
+      "base_form": "prepaid label",
+      "ipa_us": "/priːˈpeɪd ˈleɪbəl/",
+      "ipa_uk": "/priːˈpeɪd ˈleɪbəl/",
+      "part_of_speech": "n.",
+      "meaning_zh": "預付郵資退貨標籤（免自付運費）",
+      "locale_variant": "BOTH",
+      "equivalent_word": "return shipping label",
+      "example_en": "We will email you a prepaid label to ship it back.",
+      "example_zh": "我們會寄預付郵資標籤讓您寄回。",
+      "difficulty_level": "intermediate",
+      "audio_url": "/audio/vocab/voc-prepaid-label.mp3"
+    },
+    {
+      "id": "voc-browsing",
+      "word_en": "browsing",
+      "base_form": "browsing",
+      "ipa_us": "/ˈbraʊzɪŋ/",
+      "ipa_uk": "/ˈbraʊzɪŋ/",
+      "part_of_speech": "v.",
+      "meaning_zh": "隨意逛逛、先看看",
+      "locale_variant": "BOTH",
+      "equivalent_word": "looking around",
+      "example_en": "Thank you, I'm just browsing for now.",
+      "example_zh": "謝謝，我先隨便逛逛就好。",
+      "difficulty_level": "beginner",
+      "audio_url": "/audio/vocab/voc-browsing.mp3"
+    },
+    {
+      "id": "voc-hypoallergenic",
+      "word_en": "hypoallergenic",
+      "base_form": "hypoallergenic",
+      "ipa_us": "/ˌhaɪpoʊˌælɚˈdʒɛnɪk/",
+      "ipa_uk": "/ˌhaɪpoʊˌælɚˈdʒɛnɪk/",
+      "part_of_speech": "adj.",
+      "meaning_zh": "低致敏性的（敏弱肌必看）",
+      "locale_variant": "BOTH",
+      "equivalent_word": "allergy-safe",
+      "example_en": "Our fragrance-free and hypoallergenic line is great for sensitive skin.",
+      "example_zh": "我們無香精且低致敏的系列很適合敏弱肌。",
+      "difficulty_level": "intermediate",
+      "audio_url": "/audio/vocab/voc-hypoallergenic.mp3"
+    },
+    {
+      "id": "voc-color-matching",
+      "word_en": "color-matching",
+      "base_form": "color-matching",
+      "ipa_us": "/ˈkʌlɚ ˈmætʃɪŋ/",
+      "ipa_uk": "/ˈkʌlɚ ˈmætʃɪŋ/",
+      "part_of_speech": "n.",
+      "meaning_zh": "（粉底／彩妝）專櫃試色配對",
+      "locale_variant": "BOTH",
+      "equivalent_word": "shade matching",
+      "example_en": "Would you like a free color-matching service?",
+      "example_zh": "您需要免費的專櫃試色服務嗎？",
+      "difficulty_level": "beginner",
+      "audio_url": "/audio/vocab/voc-color-matching.mp3"
+    },
+    {
+      "id": "voc-tester",
+      "word_en": "tester",
+      "base_form": "tester",
+      "ipa_us": "/ˈtɛstɚ/",
+      "ipa_uk": "/ˈtɛstɚ/",
+      "part_of_speech": "n.",
+      "meaning_zh": "櫃上陳列的試用品（區別於帶走的 sample）",
+      "locale_variant": "BOTH",
+      "equivalent_word": "display sample",
+      "example_en": "Do you have a tester available for this lipstick shade?",
+      "example_zh": "請問這支口紅色號有試用品嗎？",
+      "difficulty_level": "beginner",
+      "audio_url": "/audio/vocab/voc-tester.mp3"
+    },
+    {
+      "id": "voc-price-match",
+      "word_en": "price match",
+      "base_form": "price match",
+      "ipa_us": "/praɪs mætʃ/",
+      "ipa_uk": "/praɪs mætʃ/",
+      "part_of_speech": "v./n.",
+      "meaning_zh": "同價比價保證（跟進他店低價）",
+      "locale_variant": "BOTH",
+      "equivalent_word": "price guarantee",
+      "example_en": "Do you price match with other stores?",
+      "example_zh": "請問你們有提供他店比價嗎？",
+      "difficulty_level": "beginner",
+      "audio_url": "/audio/vocab/voc-price-match.mp3"
+    },
+    {
+      "id": "voc-wiggle-room",
+      "word_en": "wiggle room",
+      "base_form": "wiggle room",
+      "ipa_us": "/ˈwɪɡəl ruːm/",
+      "ipa_uk": "/ˈwɪɡəl ruːm/",
+      "part_of_speech": "n.",
+      "meaning_zh": "議價或談判的彈性空間",
+      "locale_variant": "BOTH",
+      "equivalent_word": "flexibility",
+      "example_en": "Is there any wiggle room on the price?",
+      "example_zh": "請問這個價格還有議價空間嗎？",
+      "difficulty_level": "intermediate",
+      "audio_url": "/audio/vocab/voc-wiggle-room.mp3"
+    },
+    {
+      "id": "voc-faulty",
+      "word_en": "faulty",
+      "base_form": "faulty",
+      "ipa_us": "/ˈfɔːlti/",
+      "ipa_uk": "/ˈfɔːlti/",
+      "part_of_speech": "adj.",
+      "meaning_zh": "故障的、運作失常的",
+      "locale_variant": "BOTH",
+      "equivalent_word": "defective",
+      "example_en": "These headphones are faulty—the left side stopped working.",
+      "example_zh": "這副耳機故障了，左耳沒聲音。",
+      "difficulty_level": "intermediate",
+      "audio_url": "/audio/vocab/voc-faulty.mp3"
+    },
+    {
+      "id": "voc-pristine-condition",
+      "word_en": "pristine condition",
+      "base_form": "pristine condition",
+      "ipa_us": "/ˈprɪstiːn kənˈdɪʃən/",
+      "ipa_uk": "/ˈprɪstiːn kənˈdɪʃən/",
+      "part_of_speech": "phr.",
+      "meaning_zh": "完好如初、全新無損的狀態",
+      "locale_variant": "BOTH",
+      "equivalent_word": "mint condition",
+      "example_en": "Everything is still in pristine condition inside the box.",
+      "example_zh": "盒內所有物品都完好如初。",
+      "difficulty_level": "intermediate",
+      "audio_url": "/audio/vocab/voc-pristine-condition.mp3"
+    },
+    {
+      "id": "voc-return-window",
+      "word_en": "return window",
+      "base_form": "return window",
+      "ipa_us": "/rɪˈtɜːrn ˈwɪndoʊ/",
+      "ipa_uk": "/rɪˈtɜːrn ˈwɪndoʊ/",
+      "part_of_speech": "n.",
+      "meaning_zh": "退貨期限窗口",
+      "locale_variant": "BOTH",
+      "equivalent_word": "return period",
+      "example_en": "You're well within our 30-day return window.",
+      "example_zh": "您完全在我們 30 天退貨期限內。",
+      "difficulty_level": "intermediate",
+      "audio_url": "/audio/vocab/voc-return-window.mp3"
+    },
+    {
+      "id": "voc-reimbursed",
+      "word_en": "reimbursed",
+      "base_form": "reimbursed",
+      "ipa_us": "/ˌriːɪmˈbɜːrst/",
+      "ipa_uk": "/ˌriːɪmˈbɜːrst/",
+      "part_of_speech": "v./adj.",
+      "meaning_zh": "獲得退款、款項退還",
+      "locale_variant": "BOTH",
+      "equivalent_word": "refunded",
+      "example_en": "How long until I'm reimbursed on my credit card?",
+      "example_zh": "請問大概多久會收到信用卡退款？",
+      "difficulty_level": "intermediate",
+      "audio_url": "/audio/vocab/voc-reimbursed.mp3"
     }
   ],
   "dialogue_turn_vocabulary": [
@@ -5178,6 +6298,106 @@
       "dialogue_turn_id": "turn-cln-8",
       "vocabulary_id": "voc-itemized-receipt",
       "highlight_text": "itemized receipt"
+    },
+    {
+      "dialogue_turn_id": "turn-grc-1",
+      "vocabulary_id": "voc-aisle",
+      "highlight_text": "aisle"
+    },
+    {
+      "dialogue_turn_id": "turn-grc-2",
+      "vocabulary_id": "voc-per-pound",
+      "highlight_text": "per pound"
+    },
+    {
+      "dialogue_turn_id": "turn-grc-4",
+      "vocabulary_id": "voc-bagging-area",
+      "highlight_text": "bagging area"
+    },
+    {
+      "dialogue_turn_id": "turn-grc-6",
+      "vocabulary_id": "voc-barcode",
+      "highlight_text": "barcode"
+    },
+    {
+      "dialogue_turn_id": "turn-grc-7",
+      "vocabulary_id": "voc-coupon",
+      "highlight_text": "coupon"
+    },
+    {
+      "dialogue_turn_id": "turn-elc-2",
+      "vocabulary_id": "voc-proof-of-purchase",
+      "highlight_text": "proof of purchase"
+    },
+    {
+      "dialogue_turn_id": "turn-elc-3",
+      "vocabulary_id": "voc-warranty",
+      "highlight_text": "warranty"
+    },
+    {
+      "dialogue_turn_id": "turn-elc-4",
+      "vocabulary_id": "voc-parts-and-labor",
+      "highlight_text": "parts and labor"
+    },
+    {
+      "dialogue_turn_id": "turn-elc-6",
+      "vocabulary_id": "voc-defective",
+      "highlight_text": "defective"
+    },
+    {
+      "dialogue_turn_id": "turn-elc-8",
+      "vocabulary_id": "voc-prepaid-label",
+      "highlight_text": "prepaid label"
+    },
+    {
+      "dialogue_turn_id": "turn-cos-2",
+      "vocabulary_id": "voc-browsing",
+      "highlight_text": "browsing"
+    },
+    {
+      "dialogue_turn_id": "turn-cos-3",
+      "vocabulary_id": "voc-hypoallergenic",
+      "highlight_text": "hypoallergenic"
+    },
+    {
+      "dialogue_turn_id": "turn-cos-5",
+      "vocabulary_id": "voc-color-matching",
+      "highlight_text": "color-matching"
+    },
+    {
+      "dialogue_turn_id": "turn-cos-6",
+      "vocabulary_id": "voc-tester",
+      "highlight_text": "tester"
+    },
+    {
+      "dialogue_turn_id": "turn-cos-8",
+      "vocabulary_id": "voc-price-match",
+      "highlight_text": "price match"
+    },
+    {
+      "dialogue_turn_id": "turn-ret-1",
+      "vocabulary_id": "voc-wiggle-room",
+      "highlight_text": "wiggle room"
+    },
+    {
+      "dialogue_turn_id": "turn-ret-3",
+      "vocabulary_id": "voc-faulty",
+      "highlight_text": "faulty"
+    },
+    {
+      "dialogue_turn_id": "turn-ret-5",
+      "vocabulary_id": "voc-pristine-condition",
+      "highlight_text": "pristine condition"
+    },
+    {
+      "dialogue_turn_id": "turn-ret-6",
+      "vocabulary_id": "voc-return-window",
+      "highlight_text": "return window"
+    },
+    {
+      "dialogue_turn_id": "turn-ret-7",
+      "vocabulary_id": "voc-reimbursed",
+      "highlight_text": "reimbursed"
     }
   ],
   "cultural_notes": [
@@ -5521,6 +6741,78 @@
       "note_type": "conversation_hack",
       "title_zh": "海外就醫回台理賠必拿 2 份關鍵文件",
       "content_zh": "離開診所前務必向櫃檯索取「明細收據（itemized receipt）」與「英文診斷證明（doctor's note / medical certificate）」，並把藥局領藥收據與藥袋拍照留存。單純一張刷卡簽單無法申請多數台灣旅平險的海外突發疾病理賠！",
+      "sort_order": 2
+    },
+    {
+      "id": "note-grc-1",
+      "scenario_id": "scn-grocery",
+      "dialogue_id": "dlg-grc-1",
+      "note_type": "cultural_etiquette",
+      "title_zh": "美國「10% off」是打九折，結帳道別常聽「Have a good one!」",
+      "content_zh": "美國超市標示 \"25% off\" 指「減去 25%」，也就是台灣的「打七五折」；\"10% off\" 是打九折，千萬別算反！另外，美國店員刷完條碼常親切說 \"Have a good one!\"，等同於 \"Have a nice day!\"，笑著回 \"You too!\" 就非常道地。",
+      "sort_order": 1
+    },
+    {
+      "id": "note-grc-2",
+      "scenario_id": "scn-grocery",
+      "dialogue_id": "dlg-grc-1",
+      "note_type": "conversation_hack",
+      "title_zh": "自助結帳「裝袋區感應」與離開前檢查收據防坑術",
+      "content_zh": "美國自助結帳機旁的 bagging area 裝有精密秤重感應器，太早拿走袋子或放進未刷條碼的自備包都會觸發 \"Unexpected item in the bagging area\" 警鈴。此時把商品拿起來重新放好或招手說 \"This machine isn't working\" 即可；離開前也建議核對收據（checking the receipt），若買到變質（rancid）生鮮，憑收據可至服務台全額退款。",
+      "sort_order": 2
+    },
+    {
+      "id": "note-elc-1",
+      "scenario_id": "scn-electronics",
+      "dialogue_id": "dlg-elc-1",
+      "note_type": "cultural_etiquette",
+      "title_zh": "商品保固要用「warranty」，別一概說成「guarantee」",
+      "content_zh": "在美國 3C 與家電售後場景，針對產品維修或換新的正式書面承諾專稱為 \"warranty\"（如 under warranty / one-year warranty），\"guarantee\" 則偏向較廣泛的滿意保證（如 money-back guarantee）。報修前務必備妥收據與序號（serial number），並留意申報期限。",
+      "sort_order": 1
+    },
+    {
+      "id": "note-elc-2",
+      "scenario_id": "scn-electronics",
+      "dialogue_id": "dlg-elc-1",
+      "note_type": "conversation_hack",
+      "title_zh": "保固條款必問 3 件事：意外損壞、整新品與預付郵資標籤",
+      "content_zh": "美國原廠保固多半排除人為意外損壞（accidental damage，例如摔裂螢幕），也經常不免費提供備用機（loaner），換貨有時會改寄整新品（refurbished unit）。寄回故障品前一定要先問對方是否提供預付郵資標籤（prepaid label），並把原廠配件全部裝回盒內，避免被拒收。",
+      "sort_order": 2
+    },
+    {
+      "id": "note-cos-1",
+      "scenario_id": "scn-cosmetics",
+      "dialogue_id": "dlg-cos-1",
+      "note_type": "cultural_etiquette",
+      "title_zh": "專櫃「tester」與「sample」大不同，免費試色別害羞！",
+      "content_zh": "在 Sephora 或百貨美妝專櫃，陳列在架上現場試色的叫 \"tester\"，而可以帶回家試用一天的分裝小樣叫 \"sample\"。想測試底妝或香水持妝度時，大方禮貌地問 \"May I have a sample to see how it settles on my skin?\" 是美國消費者超常見的做法！",
+      "sort_order": 1
+    },
+    {
+      "id": "note-cos-2",
+      "scenario_id": "scn-cosmetics",
+      "dialogue_id": "dlg-cos-1",
+      "note_type": "conversation_hack",
+      "title_zh": "看懂北美藥妝熱門成分標籤與「3-for-2」促銷陷阱",
+      "content_zh": "敏感肌挑選保養品可鎖定 \"fragrance-free\"（無香精）、\"hypoallergenic\"（低致敏）與 \"cruelty-free\"（無動物實驗）；熱門成分包含 hyaluronic acid（玻尿酸）與 retinol（A醇）。遇 \"3-for-2 offer\"（買二送一）時，通常免費的是三件中價格最低的那一件，結帳前也可順口問 \"Do you price match?\" 省更多。",
+      "sort_order": 2
+    },
+    {
+      "id": "note-ret-1",
+      "scenario_id": "scn-returns",
+      "dialogue_id": "dlg-ret-1",
+      "note_type": "cultural_etiquette",
+      "title_zh": "美式禮貌議價四心法：微笑、做功課、找籌碼、能走人",
+      "content_zh": "在美國一般連鎖百貨多為不二價，但在市集、獨立精品、家具或大量採購時非常歡迎禮貌議價。與其硬邦邦說 \"Give me cheaper\"，不如微笑問 \"Is there any wiggle room on the price?\"，並搭配「付現（pay in cash）」、「多買幾件（buying multiple items）」或「別家更便宜（seen it cheaper elsewhere）」當籌碼，成功率高很多！",
+      "sort_order": 1
+    },
+    {
+      "id": "note-ret-2",
+      "scenario_id": "scn-returns",
+      "dialogue_id": "dlg-ret-1",
+      "note_type": "conversation_hack",
+      "title_zh": "拒絕「store credit」與剛過退貨期限的「裁量權」通融術",
+      "content_zh": "退貨時店員常問要 refund 還是 store credit（僅限該店消費的購物金）。若是觀光客即將回國，千萬別拿 store credit，務必明確說 \"To my card, please.\" 並確認 3–5 個工作天入帳。如果不小心剛過退貨期（just outside the return window），只要包裝全新無損（in pristine condition），可禮貌說 \"I'm hoping you might use your discretion\" 爭取善意通融（goodwill gesture）。",
       "sort_order": 2
     }
   ],
@@ -7212,6 +8504,348 @@
       "survival_tag": "保險理賠",
       "audio_normal_url": "/audio/patterns/pat-cln-2_normal.mp3",
       "audio_slow_url": "/audio/patterns/pat-cln-2_slow.mp3"
+    },
+    {
+      "id": "pat-grc-1",
+      "scenario_id": "scn-grocery",
+      "source_id": "src-mj-self-checkout",
+      "speaker_role": "Shopper",
+      "formula_en": "[ITEM / DEVICE] won't [ACTION]. Can you take a look?",
+      "formula_zh": "這個 [物品／設備] 怎麼弄都無法 [動作]，可以幫我看一下嗎？",
+      "pragmatic_note": "英文口語的 won't 用在物品上代表「頑固不配合」，比直接說 broken 或 bad 自然十倍！",
+      "register": "casual",
+      "slots_json": [
+        {
+          "key": "ITEM / DEVICE",
+          "label_zh": "物品或機器",
+          "choices": [
+            {
+              "en": "This loaf of bread",
+              "zh": "這條麵包"
+            },
+            {
+              "en": "My credit card",
+              "zh": "我的信用卡"
+            },
+            {
+              "en": "The barcode scanner",
+              "zh": "條碼掃描機"
+            }
+          ]
+        },
+        {
+          "key": "ACTION",
+          "label_zh": "卡關動作",
+          "choices": [
+            {
+              "en": "scan",
+              "zh": "掃描過去"
+            },
+            {
+              "en": "go through",
+              "zh": "刷卡過關"
+            },
+            {
+              "en": "turn on",
+              "zh": "開機啟動"
+            }
+          ]
+        }
+      ],
+      "example_en": "This loaf of bread won't scan. Can you take a look?",
+      "example_zh": "這條麵包刷不過，可以幫我看一下嗎？",
+      "is_survival_essential": true,
+      "survival_tag": "自助結帳",
+      "audio_normal_url": "/audio/patterns/pat-grc-1_normal.mp3",
+      "audio_slow_url": "/audio/patterns/pat-grc-1_slow.mp3"
+    },
+    {
+      "id": "pat-grc-2",
+      "scenario_id": "scn-grocery",
+      "source_id": "src-eslvideo-grocery",
+      "speaker_role": "Shopper",
+      "formula_en": "Excuse me, I'm looking for [ITEM]. Which aisle is it in?",
+      "formula_zh": "不好意思，我在找 [商品]。請問它在哪一條走道？",
+      "pragmatic_note": "在 Costco、Walmart 或 Target 迷路找東西時最萬用的開頭句。",
+      "register": "neutral",
+      "slots_json": [
+        {
+          "key": "ITEM",
+          "label_zh": "尋找商品",
+          "choices": [
+            {
+              "en": "brown sugar",
+              "zh": "紅糖"
+            },
+            {
+              "en": "olive oil",
+              "zh": "橄欖油"
+            },
+            {
+              "en": "laundry detergent",
+              "zh": "洗衣精"
+            }
+          ]
+        }
+      ],
+      "example_en": "Excuse me, I'm looking for brown sugar. Which aisle is it in?",
+      "example_zh": "不好意思，我在找紅糖。請問它在哪一條走道？",
+      "is_survival_essential": true,
+      "survival_tag": "超市問路",
+      "audio_normal_url": "/audio/patterns/pat-grc-2_normal.mp3",
+      "audio_slow_url": "/audio/patterns/pat-grc-2_slow.mp3"
+    },
+    {
+      "id": "pat-elc-1",
+      "scenario_id": "scn-electronics",
+      "source_id": "src-linguapro-warranty",
+      "speaker_role": "Customer",
+      "formula_en": "Does the warranty cover [COVERAGE_ITEM], or is it excluded?",
+      "formula_zh": "這份保固有涵蓋 [保固項目] 嗎，還是屬於排除項目？",
+      "pragmatic_note": "購買高價 3C 或申請報修時必問，避免修完才被收取高額工資或人損費用。",
+      "register": "neutral",
+      "slots_json": [
+        {
+          "key": "COVERAGE_ITEM",
+          "label_zh": "保固項目",
+          "choices": [
+            {
+              "en": "accidental damage",
+              "zh": "人為意外損壞"
+            },
+            {
+              "en": "parts and labor",
+              "zh": "零件與人工維修費"
+            },
+            {
+              "en": "international repairs",
+              "zh": "跨國維修服務"
+            }
+          ]
+        }
+      ],
+      "example_en": "Does the warranty cover accidental damage, or is it excluded?",
+      "example_zh": "這份保固有涵蓋人為意外損壞嗎，還是屬於排除項目？",
+      "is_survival_essential": false,
+      "survival_tag": "保固範圍",
+      "audio_normal_url": "/audio/patterns/pat-elc-1_normal.mp3",
+      "audio_slow_url": "/audio/patterns/pat-elc-1_slow.mp3"
+    },
+    {
+      "id": "pat-elc-2",
+      "scenario_id": "scn-electronics",
+      "source_id": "src-linguapro-warranty",
+      "speaker_role": "Customer",
+      "formula_en": "My [PRODUCT] stopped working, and it's still under warranty. Can I get a replacement?",
+      "formula_zh": "我的 [產品] 故障不能用了，目前還在保固期內。可以換一台新的嗎？",
+      "pragmatic_note": "一句話講清故障、保固狀態與換貨訴求，效率最高。",
+      "register": "neutral",
+      "slots_json": [
+        {
+          "key": "PRODUCT",
+          "label_zh": "電子產品",
+          "choices": [
+            {
+              "en": "blender",
+              "zh": "調理機"
+            },
+            {
+              "en": "wireless charger",
+              "zh": "無線充電器"
+            },
+            {
+              "en": "hair dryer",
+              "zh": "吹風機"
+            }
+          ]
+        }
+      ],
+      "example_en": "My blender stopped working, and it's still under warranty. Can I get a replacement?",
+      "example_zh": "我的調理機故障不能用了，目前還在保固期內。可以換一台新的嗎？",
+      "is_survival_essential": true,
+      "survival_tag": "保固換新",
+      "audio_normal_url": "/audio/patterns/pat-elc-2_normal.mp3",
+      "audio_slow_url": "/audio/patterns/pat-elc-2_slow.mp3"
+    },
+    {
+      "id": "pat-cos-1",
+      "scenario_id": "scn-cosmetics",
+      "source_id": "src-cosmetics-dialogues",
+      "speaker_role": "Shopper",
+      "formula_en": "Do you have anything that's [FEATURE] and good for [SKIN_TYPE]?",
+      "formula_zh": "請問你們有 [產品特色] 且適合 [膚質需求] 的產品嗎？",
+      "pragmatic_note": "走進藥妝店或專櫃一開口就能精準篩選商品，省去盲買踩雷。",
+      "register": "neutral",
+      "slots_json": [
+        {
+          "key": "FEATURE",
+          "label_zh": "成分或妝感特色",
+          "choices": [
+            {
+              "en": "fragrance-free",
+              "zh": "無香精"
+            },
+            {
+              "en": "lightweight with SPF",
+              "zh": "輕透且含防曬係數"
+            },
+            {
+              "en": "cruelty-free and hydrating",
+              "zh": "無動物實驗且保濕"
+            }
+          ]
+        },
+        {
+          "key": "SKIN_TYPE",
+          "label_zh": "膚質類型",
+          "choices": [
+            {
+              "en": "sensitive skin",
+              "zh": "敏弱肌"
+            },
+            {
+              "en": "dry skin",
+              "zh": "乾性肌膚"
+            },
+            {
+              "en": "oily skin",
+              "zh": "油性肌膚"
+            }
+          ]
+        }
+      ],
+      "example_en": "Do you have anything that's fragrance-free and good for sensitive skin?",
+      "example_zh": "請問你們有無香精且適合敏弱肌的產品嗎？",
+      "is_survival_essential": false,
+      "survival_tag": "美妝挑選",
+      "audio_normal_url": "/audio/patterns/pat-cos-1_normal.mp3",
+      "audio_slow_url": "/audio/patterns/pat-cos-1_slow.mp3"
+    },
+    {
+      "id": "pat-cos-2",
+      "scenario_id": "scn-cosmetics",
+      "source_id": "src-cosmetics-dialogues",
+      "speaker_role": "Shopper",
+      "formula_en": "May I try a [TEST_ITEM] for this [PRODUCT_TYPE] before I decide?",
+      "formula_zh": "決定購買前，我可以先試用這款 [品項] 的 [試用品／小樣] 嗎？",
+      "pragmatic_note": "用 May I + before I decide 語氣溫柔專業，專櫃人員通常很樂意提供。",
+      "register": "formal",
+      "slots_json": [
+        {
+          "key": "TEST_ITEM",
+          "label_zh": "試用形式",
+          "choices": [
+            {
+              "en": "sample",
+              "zh": "帶回家試用小樣"
+            },
+            {
+              "en": "tester",
+              "zh": "櫃上陳列試用品"
+            },
+            {
+              "en": "color-matching test",
+              "zh": "免費試色服務"
+            }
+          ]
+        },
+        {
+          "key": "PRODUCT_TYPE",
+          "label_zh": "美妝品項",
+          "choices": [
+            {
+              "en": "hydrating serum",
+              "zh": "保濕精華液"
+            },
+            {
+              "en": "lipstick shade",
+              "zh": "口紅色號"
+            },
+            {
+              "en": "mineral foundation",
+              "zh": "礦物粉底液"
+            }
+          ]
+        }
+      ],
+      "example_en": "May I try a sample for this hydrating serum before I decide?",
+      "example_zh": "決定購買前，我可以先試用這款保濕精華液的小樣嗎？",
+      "is_survival_essential": false,
+      "survival_tag": "索取試用",
+      "audio_normal_url": "/audio/patterns/pat-cos-2_normal.mp3",
+      "audio_slow_url": "/audio/patterns/pat-cos-2_slow.mp3"
+    },
+    {
+      "id": "pat-ret-1",
+      "scenario_id": "scn-returns",
+      "source_id": "src-leadfuze-negotiate",
+      "speaker_role": "Shopper",
+      "formula_en": "Is there any wiggle room on the price if I [LEVERAGE]?",
+      "formula_zh": "如果我 [談判籌碼]，請問價格還有議價的彈性空間嗎？",
+      "pragmatic_note": "美式禮貌殺價金句：給對方一個台階（付現、多買幾件）再問 wiggle room，完全不尷尬。",
+      "register": "neutral",
+      "slots_json": [
+        {
+          "key": "LEVERAGE",
+          "label_zh": "議價籌碼",
+          "choices": [
+            {
+              "en": "buy multiple items",
+              "zh": "一次買多件商品"
+            },
+            {
+              "en": "pay in cash today",
+              "zh": "今天直接付現"
+            },
+            {
+              "en": "take the display model",
+              "zh": "直接帶走展示品"
+            }
+          ]
+        }
+      ],
+      "example_en": "Is there any wiggle room on the price if I buy multiple items?",
+      "example_zh": "如果我一次買多件商品，請問價格還有議價的彈性空間嗎？",
+      "is_survival_essential": false,
+      "survival_tag": "禮貌議價",
+      "audio_normal_url": "/audio/patterns/pat-ret-1_normal.mp3",
+      "audio_slow_url": "/audio/patterns/pat-ret-1_slow.mp3"
+    },
+    {
+      "id": "pat-ret-2",
+      "scenario_id": "scn-returns",
+      "source_id": "src-wespeak-returns",
+      "speaker_role": "Shopper",
+      "formula_en": "I'd like to return this — it's [REASON]. Could I get a refund to my card, please?",
+      "formula_zh": "我想退這件商品——因為 [退貨原因]。請問可以退回我的原信用卡嗎？",
+      "pragmatic_note": "先禮貌說原因，再直接講明 \"refund to my card\"，避免被默默退成 store credit。",
+      "register": "neutral",
+      "slots_json": [
+        {
+          "key": "REASON",
+          "label_zh": "退貨原因",
+          "choices": [
+            {
+              "en": "faulty",
+              "zh": "有故障問題"
+            },
+            {
+              "en": "the wrong size",
+              "zh": "尺寸不合"
+            },
+            {
+              "en": "not what I expected",
+              "zh": "跟預期不太一樣"
+            }
+          ]
+        }
+      ],
+      "example_en": "I'd like to return this — it's faulty. Could I get a refund to my card, please?",
+      "example_zh": "我想退這件商品——因為它有故障。請問可以退回我的原信用卡嗎？",
+      "is_survival_essential": true,
+      "survival_tag": "退貨退刷",
+      "audio_normal_url": "/audio/patterns/pat-ret-2_normal.mp3",
+      "audio_slow_url": "/audio/patterns/pat-ret-2_slow.mp3"
     }
   ],
   "expression_groups": [
@@ -7323,6 +8957,26 @@
       "title_en": "Describing Illness, Waits & Peace of Mind Spectrum",
       "title_zh": "表達身體不適、保守起見與費用確認（正式 ➜ 道地口語光譜）",
       "group_type": "synonym_spectrum",
+      "illustration_url": null
+    },
+    {
+      "id": "grp-shopping-checkout",
+      "scenario_id": "scn-grocery",
+      "source_id": "src-mj-self-checkout",
+      "topic_code": "SHP-CHK-01",
+      "title_en": "Supermarket Self-Checkout & Counter Politeness",
+      "title_zh": "超市自助結帳、故障求助與專櫃婉拒（中式直譯 ➜ 美式道地）",
+      "group_type": "standard_vs_native",
+      "illustration_url": null
+    },
+    {
+      "id": "grp-shopping-rights",
+      "scenario_id": "scn-returns",
+      "source_id": "src-wespeak-returns",
+      "topic_code": "SHP-RGT-01",
+      "title_en": "Warranty Claims, Polite Bargaining & Refund Negotiation",
+      "title_zh": "3C 保固換新、禮貌議價與退貨退款（教科書 ➜ 美式實戰）",
+      "group_type": "standard_vs_native",
       "illustration_url": null
     }
   ],
@@ -7937,6 +9591,136 @@
       "sort_order": 5,
       "audio_normal_url": "/audio/expressions/exp-47_normal.mp3",
       "audio_slow_url": "/audio/expressions/exp-47_slow.mp3"
+    },
+    {
+      "id": "exp-48",
+      "group_id": "grp-shopping-checkout",
+      "standard_en": "Excuse me, this machine is bad.",
+      "native_en": "Excuse me, this machine isn't working.",
+      "meaning_zh": "不好意思，這台機器壞掉不動了。",
+      "register_tag": "neutral",
+      "nuance_type": "polite_softener",
+      "idiom_note": "bad 是批評品質很差，設備突然當機或故障一律用 isn't working 最道地。",
+      "sort_order": 1,
+      "audio_normal_url": "/audio/expressions/exp-48_normal.mp3",
+      "audio_slow_url": "/audio/expressions/exp-48_slow.mp3"
+    },
+    {
+      "id": "exp-49",
+      "group_id": "grp-shopping-checkout",
+      "standard_en": "Can you help me see this barcode?",
+      "native_en": "Can you take a look at this?",
+      "meaning_zh": "可以請你幫我看一下這個嗎？",
+      "register_tag": "casual",
+      "nuance_type": "polite_softener",
+      "idiom_note": "help me see 聽起來像「幫我恢復視力」，請店員查看狀況要說 take a look。",
+      "sort_order": 2,
+      "audio_normal_url": "/audio/expressions/exp-49_normal.mp3",
+      "audio_slow_url": "/audio/expressions/exp-49_slow.mp3"
+    },
+    {
+      "id": "exp-50",
+      "group_id": "grp-shopping-checkout",
+      "standard_en": "I have a discount ticket for the milk.",
+      "native_en": "I have a coupon for the milk.",
+      "meaning_zh": "我有一張牛奶的折價券。",
+      "register_tag": "neutral",
+      "nuance_type": "polite_softener",
+      "idiom_note": "discount 是折扣本身，ticket 是車票或門票；超市與餐廳折價券專稱 coupon。",
+      "sort_order": 3,
+      "audio_normal_url": "/audio/expressions/exp-50_normal.mp3",
+      "audio_slow_url": "/audio/expressions/exp-50_slow.mp3"
+    },
+    {
+      "id": "exp-51",
+      "group_id": "grp-shopping-checkout",
+      "standard_en": "I am just looking, thank you.",
+      "native_en": "Thank you, I'm just browsing for now.",
+      "meaning_zh": "謝謝，我先隨便逛逛就好。",
+      "register_tag": "neutral",
+      "nuance_type": "polite_softener",
+      "idiom_note": "美妝與服飾店婉拒店員緊跟時，用 browsing 比 looking 更輕鬆自然。",
+      "sort_order": 4,
+      "audio_normal_url": "/audio/expressions/exp-51_normal.mp3",
+      "audio_slow_url": "/audio/expressions/exp-51_slow.mp3"
+    },
+    {
+      "id": "exp-52",
+      "group_id": "grp-shopping-checkout",
+      "standard_en": "Can I try this color on my face?",
+      "native_en": "Do you have a tester available for this shade?",
+      "meaning_zh": "請問這個色號有試用品可以試嗎？",
+      "register_tag": "neutral",
+      "nuance_type": "polite_softener",
+      "idiom_note": "彩妝色號叫 shade，櫃上試用品叫 tester，帶回家小樣則是 sample。",
+      "sort_order": 5,
+      "audio_normal_url": "/audio/expressions/exp-52_normal.mp3",
+      "audio_slow_url": "/audio/expressions/exp-52_slow.mp3"
+    },
+    {
+      "id": "exp-53",
+      "group_id": "grp-shopping-rights",
+      "standard_en": "Is this product still under guarantee?",
+      "native_en": "It should still be under warranty.",
+      "meaning_zh": "這項產品應該還在保固期內。",
+      "register_tag": "neutral",
+      "nuance_type": "polite_softener",
+      "idiom_note": "3C 與家電保固專用詞是 warranty，比 guarantee 精準專業。",
+      "sort_order": 1,
+      "audio_normal_url": "/audio/expressions/exp-53_normal.mp3",
+      "audio_slow_url": "/audio/expressions/exp-53_slow.mp3"
+    },
+    {
+      "id": "exp-54",
+      "group_id": "grp-shopping-rights",
+      "standard_en": "Give me a new one because it is broken.",
+      "native_en": "Can I get a replacement? Unfortunately, it's defective.",
+      "meaning_zh": "很遺憾它有瑕疵，請問可以幫我換一台新品嗎？",
+      "register_tag": "formal",
+      "nuance_type": "polite_softener",
+      "idiom_note": "用 defective（有瑕疵）取代 broken，並用 Can I get a replacement? 更有說服力。",
+      "sort_order": 2,
+      "audio_normal_url": "/audio/expressions/exp-54_normal.mp3",
+      "audio_slow_url": "/audio/expressions/exp-54_slow.mp3"
+    },
+    {
+      "id": "exp-55",
+      "group_id": "grp-shopping-rights",
+      "standard_en": "Can you give me a cheaper price?",
+      "native_en": "Is there any wiggle room on the price?",
+      "meaning_zh": "請問這個價格還有議價的彈性空間嗎？",
+      "register_tag": "neutral",
+      "nuance_type": "polite_softener",
+      "idiom_note": "wiggle room 原意是「活動空間」，問價格時超級道地又不會讓人反感。",
+      "sort_order": 3,
+      "audio_normal_url": "/audio/expressions/exp-55_normal.mp3",
+      "audio_slow_url": "/audio/expressions/exp-55_slow.mp3"
+    },
+    {
+      "id": "exp-56",
+      "group_id": "grp-shopping-rights",
+      "standard_en": "When will you give my money back to my card?",
+      "native_en": "How long until I'm reimbursed on my card?",
+      "meaning_zh": "請問大概多久會退款入帳到我的信用卡？",
+      "register_tag": "formal",
+      "nuance_type": "polite_softener",
+      "idiom_note": "reimbursed 是客服最常聽懂的「退款入帳」正式用語，也能問多久 show up on my card。",
+      "sort_order": 4,
+      "audio_normal_url": "/audio/expressions/exp-56_normal.mp3",
+      "audio_slow_url": "/audio/expressions/exp-56_slow.mp3"
+    },
+    {
+      "id": "exp-57",
+      "group_id": "grp-shopping-rights",
+      "standard_en": "It is past the deadline, can you still return it for me?",
+      "native_en": "I know that's just outside the return window, but I'm hoping you might use your discretion.",
+      "meaning_zh": "我知道剛過退貨期限，但希望能請您斟酌通融協助處理。",
+      "register_tag": "formal",
+      "nuance_type": "polite_softener",
+      "idiom_note": "高階消費者維權神句：先承認剛過 return window，再請主管 use your discretion，成功率大增。",
+      "sort_order": 5,
+      "audio_normal_url": "/audio/expressions/exp-57_normal.mp3",
+      "audio_slow_url": "/audio/expressions/exp-57_slow.mp3"
     }
   ],
   "exercises": [
@@ -10761,6 +12545,588 @@
       "explanation_zh": "離開診所前務必確認拿到這兩份文件，回國理賠才不會卡關。",
       "time_limit_sec": 3,
       "sort_order": 92
+    },
+    {
+      "id": "quiz-grc-1",
+      "scenario_id": "scn-grocery",
+      "dialogue_id": "dlg-grc-1",
+      "exercise_type": "listening_choice",
+      "prompt_text": "聽音檔，自助結帳機一直嗶嗶叫的原因與店員建議的解決方式是什麼？",
+      "prompt_audio_url": "/audio/turns/turn-grc-4_normal.mp3",
+      "options_json": [
+        "裝袋區偵測到不明物品，把袋子拿起來再放回去即可",
+        "信用卡額度不足，必須改用現金結帳",
+        "折價券已經過期，無法折抵牛奶金額",
+        "商品已經缺貨，需要換另一條走道挑選"
+      ],
+      "correct_answer": "裝袋區偵測到不明物品，把袋子拿起來再放回去即可",
+      "acceptable_answers_json": [],
+      "explanation_zh": "unexpected item in the bagging area 是裝袋感應區誤報，lift it up and put it back down 就能重新秤重排除。",
+      "time_limit_sec": null,
+      "sort_order": 1
+    },
+    {
+      "id": "quiz-grc-2",
+      "scenario_id": "scn-grocery",
+      "dialogue_id": "dlg-grc-1",
+      "exercise_type": "fill_in_blank",
+      "prompt_text": "填入「折價券」的正確美式單字（切勿用 discount ticket）：I have a ______ for the milk.",
+      "prompt_audio_url": "/audio/turns/turn-grc-7_normal.mp3",
+      "options_json": [
+        "coupon",
+        "aisle",
+        "barcode",
+        "receipt"
+      ],
+      "correct_answer": "coupon",
+      "acceptable_answers_json": [
+        "coupon"
+      ],
+      "explanation_zh": "超市與餐廳折價券專稱為 coupon；discount 是折扣本身，ticket 是票券或罰單。",
+      "time_limit_sec": null,
+      "sort_order": 2
+    },
+    {
+      "id": "quiz-grc-3",
+      "scenario_id": "scn-grocery",
+      "dialogue_id": "dlg-grc-1",
+      "exercise_type": "reverse_translation",
+      "prompt_text": "請翻成道地美式英文：「這條麵包刷不過，你可以幫我看一下嗎？」",
+      "prompt_audio_url": null,
+      "options_json": null,
+      "correct_answer": "This bread won't scan. Can you take a look?",
+      "acceptable_answers_json": [
+        "This bread won't scan. Can you take a look?",
+        "This loaf of bread won't scan. Can you take a look?",
+        "This bread won't scan. Could you take a look?"
+      ],
+      "explanation_zh": "刷不過用 won't scan，請人幫忙看用 take a look，兩者都是美國超市超高頻金句。",
+      "time_limit_sec": null,
+      "sort_order": 3
+    },
+    {
+      "id": "quiz-elc-1",
+      "scenario_id": "scn-electronics",
+      "dialogue_id": "dlg-elc-1",
+      "exercise_type": "listening_choice",
+      "prompt_text": "聽音檔，客服說明這款產品的一年保固涵蓋與排除哪些內容？",
+      "prompt_audio_url": "/audio/turns/turn-elc-4_normal.mp3",
+      "options_json": [
+        "涵蓋零件與人工維修費，但排除人為意外損壞",
+        "包含所有摔落損壞，但維修工資需另行付費",
+        "僅提供 30 天換新，不包含零件維修",
+        "必須加購會員才享有免費維修"
+      ],
+      "correct_answer": "涵蓋零件與人工維修費，但排除人為意外損壞",
+      "acceptable_answers_json": [],
+      "explanation_zh": "covers parts and labor 表示含零件與人工費，excludes accidental damage 則是排除人為意外損壞。",
+      "time_limit_sec": null,
+      "sort_order": 1
+    },
+    {
+      "id": "quiz-elc-2",
+      "scenario_id": "scn-electronics",
+      "dialogue_id": "dlg-elc-1",
+      "exercise_type": "fill_in_blank",
+      "prompt_text": "填入「寄回瑕疵品免運費的預付郵資標籤」：We will email you a ______ to return the defective unit.",
+      "prompt_audio_url": "/audio/turns/turn-elc-8_normal.mp3",
+      "options_json": [
+        "prepaid label",
+        "store credit",
+        "color-matching",
+        "bagging area"
+      ],
+      "correct_answer": "prepaid label",
+      "acceptable_answers_json": [
+        "prepaid label"
+      ],
+      "explanation_zh": "prepaid label 指商家已預付郵資的退貨寄件標籤，印出來貼在包裹上就能免費寄回。",
+      "time_limit_sec": null,
+      "sort_order": 2
+    },
+    {
+      "id": "quiz-elc-3",
+      "scenario_id": "scn-electronics",
+      "dialogue_id": "dlg-elc-1",
+      "exercise_type": "reverse_translation",
+      "prompt_text": "請翻成道地英文：「它應該還在保固期內，我可以換一台新的嗎？」",
+      "prompt_audio_url": null,
+      "options_json": null,
+      "correct_answer": "It should still be under warranty. Can I get a replacement?",
+      "acceptable_answers_json": [
+        "It should still be under warranty. Can I get a replacement?",
+        "It's still under warranty. Can I get a replacement?",
+        "It should still be under warranty. Could I get a replacement?"
+      ],
+      "explanation_zh": "產品保固期內說 under warranty，要求換新機說 get a replacement。",
+      "time_limit_sec": null,
+      "sort_order": 3
+    },
+    {
+      "id": "quiz-cos-1",
+      "scenario_id": "scn-cosmetics",
+      "dialogue_id": "dlg-cos-1",
+      "exercise_type": "listening_choice",
+      "prompt_text": "聽音檔，櫃姐特別提醒本週唇部產品有什麼優惠活動？",
+      "prompt_audio_url": "/audio/turns/turn-cos-7_normal.mp3",
+      "options_json": [
+        "本週所有唇部產品都有買二送一（3-for-2）優惠",
+        "消費滿兩百美元贈送免費化妝箱",
+        "口紅全面打五折但不能退換貨",
+        "購買精華液免費送一支口紅正貨"
+      ],
+      "correct_answer": "本週所有唇部產品都有買二送一（3-for-2）優惠",
+      "acceptable_answers_json": [],
+      "explanation_zh": "3-for-2 offer 指帶走三件只付兩件的錢，也就是台灣常說的「買二送一」。",
+      "time_limit_sec": null,
+      "sort_order": 1
+    },
+    {
+      "id": "quiz-cos-2",
+      "scenario_id": "scn-cosmetics",
+      "dialogue_id": "dlg-cos-1",
+      "exercise_type": "fill_in_blank",
+      "prompt_text": "填入「低致敏性的」英文形容詞：For sensitive skin, our fragrance-free and ______ serum is perfect.",
+      "prompt_audio_url": "/audio/turns/turn-cos-3_normal.mp3",
+      "options_json": [
+        "hypoallergenic",
+        "defective",
+        "reimbursed",
+        "faulty"
+      ],
+      "correct_answer": "hypoallergenic",
+      "acceptable_answers_json": [
+        "hypoallergenic"
+      ],
+      "explanation_zh": "hypoallergenic（低致敏性）與 fragrance-free（無香精）是敏弱肌選購歐美保養品的雙大關鍵字。",
+      "time_limit_sec": null,
+      "sort_order": 2
+    },
+    {
+      "id": "quiz-cos-3",
+      "scenario_id": "scn-cosmetics",
+      "dialogue_id": "dlg-cos-1",
+      "exercise_type": "reverse_translation",
+      "prompt_text": "請翻成道地英文：「謝謝，我先隨便逛逛。請問這支口紅色號有試用品嗎？」",
+      "prompt_audio_url": null,
+      "options_json": null,
+      "correct_answer": "Thank you, I'm just browsing for now. Do you have a tester available for this lipstick shade?",
+      "acceptable_answers_json": [
+        "Thank you, I'm just browsing for now. Do you have a tester available for this lipstick shade?",
+        "Thanks, I'm just browsing. Do you have a tester for this lipstick shade?"
+      ],
+      "explanation_zh": "先逛逛用 just browsing，櫃上試用品是 tester，口紅色號是 lipstick shade。",
+      "time_limit_sec": null,
+      "sort_order": 3
+    },
+    {
+      "id": "quiz-ret-1",
+      "scenario_id": "scn-returns",
+      "dialogue_id": "dlg-ret-1",
+      "exercise_type": "listening_choice",
+      "prompt_text": "聽音檔，經理確認耳機退貨符合資格後，提供哪兩種退款選項？",
+      "prompt_audio_url": "/audio/turns/turn-ret-6_normal.mp3",
+      "options_json": [
+        "退回原刷卡信用卡，或是轉成店內購物金（store credit）",
+        "只能換同款耳機，無法退回任何款項",
+        "必須扣除 20% 拆封手續費後退還現金",
+        "需要自行寄回總公司等待一個月審核"
+      ],
+      "correct_answer": "退回原刷卡信用卡，或是轉成店內購物金（store credit）",
+      "acceptable_answers_json": [],
+      "explanation_zh": "back on your card（退刷回原卡）與 store credit（店內購物金）是美國退貨櫃檯最常見的二選一。",
+      "time_limit_sec": null,
+      "sort_order": 1
+    },
+    {
+      "id": "quiz-ret-2",
+      "scenario_id": "scn-returns",
+      "dialogue_id": "dlg-ret-1",
+      "exercise_type": "fill_in_blank",
+      "prompt_text": "填入美式禮貌詢問「議價空間」的道地片語：Is there any ______ on the price?",
+      "prompt_audio_url": "/audio/turns/turn-ret-1_normal.mp3",
+      "options_json": [
+        "wiggle room",
+        "bagging area",
+        "prepaid label",
+        "return window"
+      ],
+      "correct_answer": "wiggle room",
+      "acceptable_answers_json": [
+        "wiggle room"
+      ],
+      "explanation_zh": "Is there any wiggle room on the price? 是探詢折扣彈性最自然、不失禮的美式說法。",
+      "time_limit_sec": null,
+      "sort_order": 2
+    },
+    {
+      "id": "quiz-ret-3",
+      "scenario_id": "scn-returns",
+      "dialogue_id": "dlg-ret-1",
+      "exercise_type": "reverse_translation",
+      "prompt_text": "請翻成道地英文：「請退回我的信用卡，不要購物金。大概多久會入帳？」",
+      "prompt_audio_url": null,
+      "options_json": null,
+      "correct_answer": "To my card, please, instead of store credit. How long until I'm reimbursed?",
+      "acceptable_answers_json": [
+        "To my card, please, instead of store credit. How long until I'm reimbursed?",
+        "Could I get a refund to my card instead of store credit? How long until I'm reimbursed?"
+      ],
+      "explanation_zh": "明確說出 To my card, please, instead of store credit 就能避免拿到用不完的店內購物金。",
+      "time_limit_sec": null,
+      "sort_order": 3
+    },
+    {
+      "id": "q3s-93",
+      "scenario_id": "scn-grocery",
+      "dialogue_id": null,
+      "exercise_type": "quick_response_3s",
+      "prompt_text": "這台自助結帳機不動了，一直對我嗶嗶叫！",
+      "prompt_audio_url": "/audio/qa/q3s-93_q.mp3",
+      "prompt_en": "Hi there, is everything okay at this self-checkout station?",
+      "situation_tag": "超市結帳",
+      "options_json": null,
+      "correct_answer": "Excuse me, this machine isn't working. It keeps beeping at me.",
+      "correct_answer_zh": "不好意思，這台機器不動了，它一直對我嗶嗶叫。",
+      "answer_audio_normal_url": "/audio/qa/q3s-93_a_normal.mp3",
+      "answer_audio_slow_url": "/audio/qa/q3s-93_a_slow.mp3",
+      "answer_audio_zh_url": "/audio/qa/q3s-93_a_zh.mp3",
+      "acceptable_answers_json": [
+        "Excuse me, this machine isn't working. It keeps beeping at me."
+      ],
+      "explanation_zh": "設備故障切記別說 is bad，要說 isn't working 搭配 keeps beeping。",
+      "time_limit_sec": 3,
+      "sort_order": 93
+    },
+    {
+      "id": "q3s-94",
+      "scenario_id": "scn-grocery",
+      "dialogue_id": null,
+      "exercise_type": "quick_response_3s",
+      "prompt_text": "這條麵包條碼刷不過，可以幫我看一下嗎？",
+      "prompt_audio_url": "/audio/qa/q3s-94_q.mp3",
+      "prompt_en": "Need a hand scanning your groceries?",
+      "situation_tag": "超市結帳",
+      "options_json": null,
+      "correct_answer": "Yes, this bread won't scan. Can you take a look?",
+      "correct_answer_zh": "需要，這條麵包刷不過，可以幫我看一下嗎？",
+      "answer_audio_normal_url": "/audio/qa/q3s-94_a_normal.mp3",
+      "answer_audio_slow_url": "/audio/qa/q3s-94_a_slow.mp3",
+      "answer_audio_zh_url": "/audio/qa/q3s-94_a_zh.mp3",
+      "acceptable_answers_json": [
+        "Yes, this bread won't scan. Can you take a look?"
+      ],
+      "explanation_zh": "刷不過用 won't scan，請店員檢查用 take a look，千萬別直翻 help me see。",
+      "time_limit_sec": 3,
+      "sort_order": 94
+    },
+    {
+      "id": "q3s-95",
+      "scenario_id": "scn-grocery",
+      "dialogue_id": null,
+      "exercise_type": "quick_response_3s",
+      "prompt_text": "我有一張折價券，請問這張可以用嗎？",
+      "prompt_audio_url": "/audio/qa/q3s-95_q.mp3",
+      "prompt_en": "Are you ready to pay, or do you have any rewards today?",
+      "situation_tag": "超市結帳",
+      "options_json": null,
+      "correct_answer": "I have a coupon for this. Can I use this coupon here?",
+      "correct_answer_zh": "我有這件商品的折價券，請問可以在這裡使用嗎？",
+      "answer_audio_normal_url": "/audio/qa/q3s-95_a_normal.mp3",
+      "answer_audio_slow_url": "/audio/qa/q3s-95_a_slow.mp3",
+      "answer_audio_zh_url": "/audio/qa/q3s-95_a_zh.mp3",
+      "acceptable_answers_json": [
+        "I have a coupon for this. Can I use this coupon here?"
+      ],
+      "explanation_zh": "折價券是 coupon 不是 discount ticket；掃完折價券再感應卡片結帳即可。",
+      "time_limit_sec": 3,
+      "sort_order": 95
+    },
+    {
+      "id": "q3s-96",
+      "scenario_id": "scn-grocery",
+      "dialogue_id": null,
+      "exercise_type": "quick_response_3s",
+      "prompt_text": "我要用信用卡感應付款。",
+      "prompt_audio_url": "/audio/qa/q3s-96_q.mp3",
+      "prompt_en": "How would you like to pay today, cash or credit card?",
+      "situation_tag": "超市結帳",
+      "options_json": null,
+      "correct_answer": "I'll pay with a credit card. Can I just tap my card here?",
+      "correct_answer_zh": "我用信用卡付款，直接感應這裡就可以了嗎？",
+      "answer_audio_normal_url": "/audio/qa/q3s-96_a_normal.mp3",
+      "answer_audio_slow_url": "/audio/qa/q3s-96_a_slow.mp3",
+      "answer_audio_zh_url": "/audio/qa/q3s-96_a_zh.mp3",
+      "acceptable_answers_json": [
+        "I'll pay with a credit card. Can I just tap my card here?"
+      ],
+      "explanation_zh": "感應付款說 tap my card，結完別忘了拿收據（collect my receipt）。",
+      "time_limit_sec": 3,
+      "sort_order": 96
+    },
+    {
+      "id": "q3s-97",
+      "scenario_id": "scn-electronics",
+      "dialogue_id": null,
+      "exercise_type": "quick_response_3s",
+      "prompt_text": "有，收據在這裡，它應該還在保固期內。",
+      "prompt_audio_url": "/audio/qa/q3s-97_q.mp3",
+      "prompt_en": "I'm sorry to hear it stopped working. Do you have your receipt?",
+      "situation_tag": "3C保固",
+      "options_json": null,
+      "correct_answer": "Yes, here it is. It should still be under warranty.",
+      "correct_answer_zh": "有，收據在這裡。它應該還在保固期內。",
+      "answer_audio_normal_url": "/audio/qa/q3s-97_a_normal.mp3",
+      "answer_audio_slow_url": "/audio/qa/q3s-97_a_slow.mp3",
+      "answer_audio_zh_url": "/audio/qa/q3s-97_a_zh.mp3",
+      "acceptable_answers_json": [
+        "Yes, here it is. It should still be under warranty."
+      ],
+      "explanation_zh": "產品在保固內說 under warranty，並可補充收據與序號（serial number）。",
+      "time_limit_sec": 3,
+      "sort_order": 97
+    },
+    {
+      "id": "q3s-98",
+      "scenario_id": "scn-electronics",
+      "dialogue_id": null,
+      "exercise_type": "quick_response_3s",
+      "prompt_text": "我的手機故障了，請問保固有涵蓋人為意外損壞嗎？",
+      "prompt_audio_url": "/audio/qa/q3s-98_q.mp3",
+      "prompt_en": "Our standard warranty covers parts and labor for one year. Any questions?",
+      "situation_tag": "3C保固",
+      "options_json": null,
+      "correct_answer": "Does this warranty cover accidental damage, or is labor included too?",
+      "correct_answer_zh": "請問這份保固有涵蓋意外損壞嗎？維修工資也包含在內嗎？",
+      "answer_audio_normal_url": "/audio/qa/q3s-98_a_normal.mp3",
+      "answer_audio_slow_url": "/audio/qa/q3s-98_a_slow.mp3",
+      "answer_audio_zh_url": "/audio/qa/q3s-98_a_zh.mp3",
+      "acceptable_answers_json": [
+        "Does this warranty cover accidental damage, or is labor included too?"
+      ],
+      "explanation_zh": "先問清 accidental damage（意外損壞）與 labor included（含工資），避免修完才發現要付大筆費用。",
+      "time_limit_sec": 3,
+      "sort_order": 98
+    },
+    {
+      "id": "q3s-99",
+      "scenario_id": "scn-electronics",
+      "dialogue_id": null,
+      "exercise_type": "quick_response_3s",
+      "prompt_text": "哪一種比較快？我可以直接換一台新品嗎？",
+      "prompt_audio_url": "/audio/qa/q3s-99_q.mp3",
+      "prompt_en": "That sounds like a hardware defect. We can either repair it or replace it.",
+      "situation_tag": "3C保固",
+      "options_json": null,
+      "correct_answer": "Which is faster? Can I get a replacement, and do you provide a prepaid label?",
+      "correct_answer_zh": "哪種比較快？我可以直接換新嗎？你們會提供預付郵資退貨標籤嗎？",
+      "answer_audio_normal_url": "/audio/qa/q3s-99_a_normal.mp3",
+      "answer_audio_slow_url": "/audio/qa/q3s-99_a_slow.mp3",
+      "answer_audio_zh_url": "/audio/qa/q3s-99_a_zh.mp3",
+      "acceptable_answers_json": [
+        "Which is faster? Can I get a replacement, and do you provide a prepaid label?"
+      ],
+      "explanation_zh": "換新機說 get a replacement，寄回瑕疵品前記得索取免運費的 prepaid label。",
+      "time_limit_sec": 3,
+      "sort_order": 99
+    },
+    {
+      "id": "q3s-100",
+      "scenario_id": "scn-electronics",
+      "dialogue_id": null,
+      "exercise_type": "quick_response_3s",
+      "prompt_text": "這次維修保固有給付嗎？等待期間能借備用機嗎？",
+      "prompt_audio_url": "/audio/qa/q3s-100_q.mp3",
+      "prompt_en": "Your laptop is still with our technician waiting for a replacement part.",
+      "situation_tag": "3C保固",
+      "options_json": null,
+      "correct_answer": "Will the repair be covered, and can I get a loaner laptop in the meantime?",
+      "correct_answer_zh": "請問這次維修在保固範圍內嗎？等待期間可以借用備用筆電嗎？",
+      "answer_audio_normal_url": "/audio/qa/q3s-100_a_normal.mp3",
+      "answer_audio_slow_url": "/audio/qa/q3s-100_a_slow.mp3",
+      "answer_audio_zh_url": "/audio/qa/q3s-100_a_zh.mp3",
+      "acceptable_answers_json": [
+        "Will the repair be covered, and can I get a loaner laptop in the meantime?"
+      ],
+      "explanation_zh": "be covered 表示由保固免費給付，loaner 是維修期間的備用機。",
+      "time_limit_sec": 3,
+      "sort_order": 100
+    },
+    {
+      "id": "q3s-101",
+      "scenario_id": "scn-cosmetics",
+      "dialogue_id": null,
+      "exercise_type": "quick_response_3s",
+      "prompt_text": "我是敏弱肌，我需要不會刺激皮膚的無香精產品。",
+      "prompt_audio_url": "/audio/qa/q3s-101_q.mp3",
+      "prompt_en": "What's your skin type? I'd love to help you pick the right skincare.",
+      "situation_tag": "美妝藥妝",
+      "options_json": null,
+      "correct_answer": "I have sensitive skin, so I need something fragrance-free that won't irritate my skin.",
+      "correct_answer_zh": "我是敏弱肌，所以我需要無香精、不會刺激皮膚的產品。",
+      "answer_audio_normal_url": "/audio/qa/q3s-101_a_normal.mp3",
+      "answer_audio_slow_url": "/audio/qa/q3s-101_a_slow.mp3",
+      "answer_audio_zh_url": "/audio/qa/q3s-101_a_zh.mp3",
+      "acceptable_answers_json": [
+        "I have sensitive skin, so I need something fragrance-free that won't irritate my skin."
+      ],
+      "explanation_zh": "表明 sensitive skin＋fragrance-free＋won't irritate my skin，櫃姐馬上就能精準推薦低敏系列。",
+      "time_limit_sec": 3,
+      "sort_order": 101
+    },
+    {
+      "id": "q3s-102",
+      "scenario_id": "scn-cosmetics",
+      "dialogue_id": null,
+      "exercise_type": "quick_response_3s",
+      "prompt_text": "我偏愛輕透自然質地，你們有礦物粉底嗎？",
+      "prompt_audio_url": "/audio/qa/q3s-102_q.mp3",
+      "prompt_en": "Are you looking for a full-coverage foundation or something more natural?",
+      "situation_tag": "美妝藥妝",
+      "options_json": null,
+      "correct_answer": "I prefer something lightweight. Do you have any mineral foundations?",
+      "correct_answer_zh": "我偏愛輕透質地的，請問你們有礦物粉底液嗎？",
+      "answer_audio_normal_url": "/audio/qa/q3s-102_a_normal.mp3",
+      "answer_audio_slow_url": "/audio/qa/q3s-102_a_slow.mp3",
+      "answer_audio_zh_url": "/audio/qa/q3s-102_a_zh.mp3",
+      "acceptable_answers_json": [
+        "I prefer something lightweight. Do you have any mineral foundations?"
+      ],
+      "explanation_zh": "full coverage 是高遮瑕，輕薄自然妝感用 lightweight 表達最準確。",
+      "time_limit_sec": 3,
+      "sort_order": 102
+    },
+    {
+      "id": "q3s-103",
+      "scenario_id": "scn-cosmetics",
+      "dialogue_id": null,
+      "exercise_type": "quick_response_3s",
+      "prompt_text": "好啊太棒了！我常常抓不準適合自己的粉底色號。",
+      "prompt_audio_url": "/audio/qa/q3s-103_q.mp3",
+      "prompt_en": "Would you like a free color-matching service for your skin tone?",
+      "situation_tag": "美妝藥妝",
+      "options_json": null,
+      "correct_answer": "Yes, that would be great! I often have trouble finding the right match.",
+      "correct_answer_zh": "好啊，太棒了！我常常找不到最適合自己膚色的色號。",
+      "answer_audio_normal_url": "/audio/qa/q3s-103_a_normal.mp3",
+      "answer_audio_slow_url": "/audio/qa/q3s-103_a_slow.mp3",
+      "answer_audio_zh_url": "/audio/qa/q3s-103_a_zh.mp3",
+      "acceptable_answers_json": [
+        "Yes, that would be great! I often have trouble finding the right match."
+      ],
+      "explanation_zh": "善用歐美專櫃的 free color-matching service，免費幫你精準配對色號。",
+      "time_limit_sec": 3,
+      "sort_order": 103
+    },
+    {
+      "id": "q3s-104",
+      "scenario_id": "scn-cosmetics",
+      "dialogue_id": null,
+      "exercise_type": "quick_response_3s",
+      "prompt_text": "有試用品嗎？另外你們有跟其他店家同價比價嗎？",
+      "prompt_audio_url": "/audio/qa/q3s-104_q.mp3",
+      "prompt_en": "This lipstick shade is super popular right now—would you like to try it?",
+      "situation_tag": "美妝藥妝",
+      "options_json": null,
+      "correct_answer": "Sure, do you have a tester available? Also, do you price match with other stores?",
+      "correct_answer_zh": "好啊，這支有試用品嗎？另外，你們有提供他店比價嗎？",
+      "answer_audio_normal_url": "/audio/qa/q3s-104_a_normal.mp3",
+      "answer_audio_slow_url": "/audio/qa/q3s-104_a_slow.mp3",
+      "answer_audio_zh_url": "/audio/qa/q3s-104_a_zh.mp3",
+      "acceptable_answers_json": [
+        "Sure, do you have a tester available? Also, do you price match with other stores?"
+      ],
+      "explanation_zh": "櫃上試用品是 tester，帶回家小樣是 sample，同價保證是 price match。",
+      "time_limit_sec": 3,
+      "sort_order": 104
+    },
+    {
+      "id": "q3s-105",
+      "scenario_id": "scn-returns",
+      "dialogue_id": null,
+      "exercise_type": "quick_response_3s",
+      "prompt_text": "我很想買但價格有點高，請問還有議價空間嗎？",
+      "prompt_audio_url": "/audio/qa/q3s-105_q.mp3",
+      "prompt_en": "Let me know if you have any questions about the price on this bag.",
+      "situation_tag": "議價退貨",
+      "options_json": null,
+      "correct_answer": "I'd like to buy it, but the price is a little high. Is there any wiggle room on the price?",
+      "correct_answer_zh": "我很想買，但價格稍微高了一點。請問價格還有議價空間嗎？",
+      "answer_audio_normal_url": "/audio/qa/q3s-105_a_normal.mp3",
+      "answer_audio_slow_url": "/audio/qa/q3s-105_a_slow.mp3",
+      "answer_audio_zh_url": "/audio/qa/q3s-105_a_zh.mp3",
+      "acceptable_answers_json": [
+        "I'd like to buy it, but the price is a little high. Is there any wiggle room on the price?"
+      ],
+      "explanation_zh": "Is there any wiggle room on the price? 是美式禮貌詢問折扣最自然、有風度的說法。",
+      "time_limit_sec": 3,
+      "sort_order": 105
+    },
+    {
+      "id": "q3s-106",
+      "scenario_id": "scn-returns",
+      "dialogue_id": null,
+      "exercise_type": "quick_response_3s",
+      "prompt_text": "我想退這副耳機，它有故障，左耳用了兩天就沒聲音。",
+      "prompt_audio_url": "/audio/qa/q3s-106_q.mp3",
+      "prompt_en": "Hi there, how can I help you at customer service today?",
+      "situation_tag": "議價退貨",
+      "options_json": null,
+      "correct_answer": "Hi, I'd like to return these headphones. They're faulty—the left side stopped working.",
+      "correct_answer_zh": "您好，我想退這副耳機。它故障了，左耳突然沒有聲音。",
+      "answer_audio_normal_url": "/audio/qa/q3s-106_a_normal.mp3",
+      "answer_audio_slow_url": "/audio/qa/q3s-106_a_slow.mp3",
+      "answer_audio_zh_url": "/audio/qa/q3s-106_a_zh.mp3",
+      "acceptable_answers_json": [
+        "Hi, I'd like to return these headphones. They're faulty—the left side stopped working."
+      ],
+      "explanation_zh": "faulty 或 defective 用於說明商品故障瑕疵，並簡明交代具體問題能加速退款。",
+      "time_limit_sec": 3,
+      "sort_order": 106
+    },
+    {
+      "id": "q3s-107",
+      "scenario_id": "scn-returns",
+      "dialogue_id": null,
+      "exercise_type": "quick_response_3s",
+      "prompt_text": "請退回我的信用卡，不要購物金。大概多久會收到退款？",
+      "prompt_audio_url": "/audio/qa/q3s-107_q.mp3",
+      "prompt_en": "You are eligible for a refund—would you like it back on your card or as store credit?",
+      "situation_tag": "議價退貨",
+      "options_json": null,
+      "correct_answer": "To my card, please, instead of store credit. How long until I'm reimbursed?",
+      "correct_answer_zh": "請退回我的信用卡，不要購物金。請問大概多久會收到退款？",
+      "answer_audio_normal_url": "/audio/qa/q3s-107_a_normal.mp3",
+      "answer_audio_slow_url": "/audio/qa/q3s-107_a_slow.mp3",
+      "answer_audio_zh_url": "/audio/qa/q3s-107_a_zh.mp3",
+      "acceptable_answers_json": [
+        "To my card, please, instead of store credit. How long until I'm reimbursed?"
+      ],
+      "explanation_zh": "觀光客退貨記得婉拒 store credit，指定退回原信用卡並確認 reimbursed 入帳天數。",
+      "time_limit_sec": 3,
+      "sort_order": 107
+    },
+    {
+      "id": "q3s-108",
+      "scenario_id": "scn-returns",
+      "dialogue_id": null,
+      "exercise_type": "quick_response_3s",
+      "prompt_text": "我知道剛過退貨期限，但外盒全新完好，希望能請您通融。",
+      "prompt_audio_url": "/audio/qa/q3s-108_q.mp3",
+      "prompt_en": "It looks like you bought this about five weeks ago, just past our 30-day policy.",
+      "situation_tag": "議價退貨",
+      "options_json": null,
+      "correct_answer": "I know that's just outside the return window, but it's in pristine condition—I'm hoping you might use your discretion.",
+      "correct_answer_zh": "我知道剛過退貨期限，但商品外盒完好如初，希望能請您斟酌通融。",
+      "answer_audio_normal_url": "/audio/qa/q3s-108_a_normal.mp3",
+      "answer_audio_slow_url": "/audio/qa/q3s-108_a_slow.mp3",
+      "answer_audio_zh_url": "/audio/qa/q3s-108_a_zh.mp3",
+      "acceptable_answers_json": [
+        "I know that's just outside the return window, but it's in pristine condition—I'm hoping you might use your discretion."
+      ],
+      "explanation_zh": "結合 outside the return window + pristine condition + use your discretion，是高階消費者爭取善意通融的必學句。",
+      "time_limit_sec": 3,
+      "sort_order": 108
     }
   ],
   "users": [
@@ -11050,6 +13416,15 @@
       "is_system": true,
       "default_loop_pattern": "en_normal_en_slow_zh",
       "created_at": "2026-12-08T05:00:00.000Z"
+    },
+    {
+      "id": "pl-shopping-master",
+      "user_id": null,
+      "title_zh": "🛍️ 海外購物與消費自保：超市、3C保固、美妝與退貨磨耳朵",
+      "description_zh": "精選 NotebookLM 新匯入 10 份購物教材之 4 大實戰情境核心對話與 8 組高頻 3 秒快問快答，逛街出國前循環聽熟自助結帳、保固換新、試色比價與原卡退刷必背金句。",
+      "is_system": true,
+      "default_loop_pattern": "en_normal_en_slow_zh",
+      "created_at": "2026-12-13T05:00:00.000Z"
     }
   ],
   "playlist_items": [
@@ -11786,6 +14161,134 @@
       "playlist_id": "pl-travel-advanced",
       "item_type": "exercise",
       "item_id": "q3s-92",
+      "sort_order": 16,
+      "is_system": true
+    },
+    {
+      "id": "pli-shop-t-1",
+      "playlist_id": "pl-shopping-master",
+      "item_type": "dialogue_turn",
+      "item_id": "turn-grc-3",
+      "sort_order": 1,
+      "is_system": true
+    },
+    {
+      "id": "pli-shop-t-2",
+      "playlist_id": "pl-shopping-master",
+      "item_type": "dialogue_turn",
+      "item_id": "turn-grc-5",
+      "sort_order": 2,
+      "is_system": true
+    },
+    {
+      "id": "pli-shop-t-3",
+      "playlist_id": "pl-shopping-master",
+      "item_type": "dialogue_turn",
+      "item_id": "turn-elc-3",
+      "sort_order": 3,
+      "is_system": true
+    },
+    {
+      "id": "pli-shop-t-4",
+      "playlist_id": "pl-shopping-master",
+      "item_type": "dialogue_turn",
+      "item_id": "turn-elc-7",
+      "sort_order": 4,
+      "is_system": true
+    },
+    {
+      "id": "pli-shop-t-5",
+      "playlist_id": "pl-shopping-master",
+      "item_type": "dialogue_turn",
+      "item_id": "turn-cos-2",
+      "sort_order": 5,
+      "is_system": true
+    },
+    {
+      "id": "pli-shop-t-6",
+      "playlist_id": "pl-shopping-master",
+      "item_type": "dialogue_turn",
+      "item_id": "turn-cos-6",
+      "sort_order": 6,
+      "is_system": true
+    },
+    {
+      "id": "pli-shop-t-7",
+      "playlist_id": "pl-shopping-master",
+      "item_type": "dialogue_turn",
+      "item_id": "turn-ret-1",
+      "sort_order": 7,
+      "is_system": true
+    },
+    {
+      "id": "pli-shop-t-8",
+      "playlist_id": "pl-shopping-master",
+      "item_type": "dialogue_turn",
+      "item_id": "turn-ret-7",
+      "sort_order": 8,
+      "is_system": true
+    },
+    {
+      "id": "pli-shop-q-1",
+      "playlist_id": "pl-shopping-master",
+      "item_type": "exercise",
+      "item_id": "q3s-93",
+      "sort_order": 9,
+      "is_system": true
+    },
+    {
+      "id": "pli-shop-q-2",
+      "playlist_id": "pl-shopping-master",
+      "item_type": "exercise",
+      "item_id": "q3s-94",
+      "sort_order": 10,
+      "is_system": true
+    },
+    {
+      "id": "pli-shop-q-3",
+      "playlist_id": "pl-shopping-master",
+      "item_type": "exercise",
+      "item_id": "q3s-97",
+      "sort_order": 11,
+      "is_system": true
+    },
+    {
+      "id": "pli-shop-q-4",
+      "playlist_id": "pl-shopping-master",
+      "item_type": "exercise",
+      "item_id": "q3s-99",
+      "sort_order": 12,
+      "is_system": true
+    },
+    {
+      "id": "pli-shop-q-5",
+      "playlist_id": "pl-shopping-master",
+      "item_type": "exercise",
+      "item_id": "q3s-101",
+      "sort_order": 13,
+      "is_system": true
+    },
+    {
+      "id": "pli-shop-q-6",
+      "playlist_id": "pl-shopping-master",
+      "item_type": "exercise",
+      "item_id": "q3s-104",
+      "sort_order": 14,
+      "is_system": true
+    },
+    {
+      "id": "pli-shop-q-7",
+      "playlist_id": "pl-shopping-master",
+      "item_type": "exercise",
+      "item_id": "q3s-105",
+      "sort_order": 15,
+      "is_system": true
+    },
+    {
+      "id": "pli-shop-q-8",
+      "playlist_id": "pl-shopping-master",
+      "item_type": "exercise",
+      "item_id": "q3s-107",
       "sort_order": 16,
       "is_system": true
     }
